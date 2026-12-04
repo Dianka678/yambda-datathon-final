@@ -14,7 +14,7 @@
     return item;
   }
 
-  function renderWeeks(rows) {
+  function renderWeeks(rows, onFocus = () => {}) {
     const canvas = document.getElementById('weekly-chart');
     const choice = document.getElementById('week-choice');
     const focus = document.getElementById('week-focus');
@@ -95,6 +95,7 @@
       focus.replaceChildren();
       if (!row) {
         focus.append(create('p', 'Для выбранного среза нет недельных данных.'));
+        onFocus(null);
         return;
       }
       focus.append(create('strong', `Неделя ${week + 1}${partial(week) ? ' · неполная' : ''}`));
@@ -103,6 +104,7 @@
         const detail = count ? `${pct(valueOf(count))} · ${count.n_listen_plus.toLocaleString('ru-RU')} из ${count.n_events.toLocaleString('ru-RU')}` : 'нет данных';
         focus.append(create('span', `${names[index]} ${detail}`));
       }
+      onFocus(week);
       draw();
     }
 
