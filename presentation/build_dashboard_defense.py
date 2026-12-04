@@ -329,10 +329,14 @@ def artist_burst(pdf, data, num=9):
         draw(pdf, label, 54, y, 390, 16)
         for x, window in ((477, "day1"), (699, "day2")):
             draw(pdf, percent(100*sample[f"{source}_{window}"]/sample["episodes"]), x, y, 180, 18, color, True)
-    draw(pdf, "Редкий выбор — за предыдущие 30 суток таких глубоких самостоятельных стартов не было. Регулярный — были в трёх и более днях.",
-         54, 395, size=16, color=MUTED)
-    draw(pdf, "Кандидат ML — прогноз возврата к этому артисту во вторые сутки по давности, всплеску и прежней истории.",
-         54, 443, size=15, color=MUTED)
+    draw(pdf, "До всплеска у редкой группы не было таких стартов за 30 суток. У регулярной они были в три дня и больше.",
+         54, 370, size=14, color=MUTED)
+    repeat = [percent(100*data["groups"][cohort]["organic_repeat_days"]/data["groups"][cohort]["episodes"])
+              for cohort in ("isolated", "regular")]
+    draw(pdf, f"В два или больше дней за неделю сами возвращались в {repeat[0]} эпизодов после редкого выбора и в {repeat[1]} после регулярного.",
+         54, 407, size=16, color=REC, bold=True)
+    draw(pdf, "В тесте проверим, помогает ли дольше сохранять вес частых возвратов и быстрее снижать вес единичного всплеска.",
+         54, 448, size=15, color=MUTED)
     pdf.showPage()
 
 
