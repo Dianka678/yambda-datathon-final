@@ -1,0 +1,241 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "artist_sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+  "buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "validation_start": 18000000,
+  "test_start": 22100000,
+  "params": {
+    "depth": 5,
+    "iterations": 240,
+    "learning_rate": 0.08,
+    "thread_count": 4,
+    "random_seed": 20261204
+  },
+  "features": {
+    "general_history": [
+      "seconds_since_any_start",
+      "seconds_since_any_self_selected_start",
+      "starts_1h",
+      "starts_6h",
+      "starts_24h",
+      "starts_7d",
+      "self_selected_24h",
+      "self_selected_7d",
+      "artist_known"
+    ],
+    "plus_artist": [
+      "seconds_since_any_start",
+      "seconds_since_any_self_selected_start",
+      "starts_1h",
+      "starts_6h",
+      "starts_24h",
+      "starts_7d",
+      "self_selected_24h",
+      "self_selected_7d",
+      "artist_known",
+      "seconds_since_self_selected_same_artist",
+      "has_self_selected_same_artist_24h",
+      "has_self_selected_same_artist_7d"
+    ]
+  },
+  "train_n": 1560878,
+  "validation_n": 371034,
+  "test_n": 465672,
+  "test_users": 2795,
+  "validation_brier": {
+    "general_history": 0.053798012688233955,
+    "plus_artist": 0.053708881684969
+  },
+  "test_metrics": {
+    "general_history": {
+      "brier": 0.043738240080550175,
+      "average_precision": 0.9896538187764162,
+      "roc_auc": 0.9791358017860963,
+      "log_loss": 0.15963770972005836,
+      "calibration": [
+        {
+          "n": 95136,
+          "mean_probability": 0.043622154349431286,
+          "observed_share": 0.02349268415741675
+        },
+        {
+          "n": 14817,
+          "mean_probability": 0.14041202630457586,
+          "observed_share": 0.08746709860295607
+        },
+        {
+          "n": 7087,
+          "mean_probability": 0.247294006460573,
+          "observed_share": 0.18851418089459573
+        },
+        {
+          "n": 4179,
+          "mean_probability": 0.3449648499599588,
+          "observed_share": 0.2828427853553482
+        },
+        {
+          "n": 8410,
+          "mean_probability": 0.46308372700999034,
+          "observed_share": 0.4178359096313912
+        },
+        {
+          "n": 11043,
+          "mean_probability": 0.5475827992288747,
+          "observed_share": 0.5388028615412479
+        },
+        {
+          "n": 10314,
+          "mean_probability": 0.650346204778621,
+          "observed_share": 0.6794648051192553
+        },
+        {
+          "n": 13381,
+          "mean_probability": 0.7531350075887702,
+          "observed_share": 0.7888797548763171
+        },
+        {
+          "n": 22119,
+          "mean_probability": 0.8581800256662059,
+          "observed_share": 0.8985939689859397
+        },
+        {
+          "n": 279186,
+          "mean_probability": 0.9781430804889603,
+          "observed_share": 0.9865573488641981
+        }
+      ]
+    },
+    "plus_artist": {
+      "brier": 0.0436814896037308,
+      "average_precision": 0.9896703479527142,
+      "roc_auc": 0.9791423730061047,
+      "log_loss": 0.1595476401011567,
+      "calibration": [
+        {
+          "n": 95265,
+          "mean_probability": 0.04395289671632735,
+          "observed_share": 0.023723298168267463
+        },
+        {
+          "n": 15069,
+          "mean_probability": 0.14068335211177974,
+          "observed_share": 0.0881279447873117
+        },
+        {
+          "n": 7062,
+          "mean_probability": 0.24522980672894235,
+          "observed_share": 0.19017275559331634
+        },
+        {
+          "n": 3975,
+          "mean_probability": 0.3458881963915948,
+          "observed_share": 0.290314465408805
+        },
+        {
+          "n": 8210,
+          "mean_probability": 0.46295325240126756,
+          "observed_share": 0.41571254567600485
+        },
+        {
+          "n": 11285,
+          "mean_probability": 0.5473871425438553,
+          "observed_share": 0.5434647762516615
+        },
+        {
+          "n": 10166,
+          "mean_probability": 0.6510021916771856,
+          "observed_share": 0.6766673224473736
+        },
+        {
+          "n": 13461,
+          "mean_probability": 0.7522477802461175,
+          "observed_share": 0.794146051556348
+        },
+        {
+          "n": 22109,
+          "mean_probability": 0.8576665675508549,
+          "observed_share": 0.8973721109050613
+        },
+        {
+          "n": 279070,
+          "mean_probability": 0.9782930179115904,
+          "observed_share": 0.9866556777869352
+        }
+      ]
+    }
+  },
+  "test_brier_delta_artist_minus_general": {
+    "estimate": -5.675047681937752e-05,
+    "ci95": [
+      -9.610743375979491e-05,
+      -1.6501184549880833e-05
+    ]
+  },
+  "test_recent_artist": {
+    "n": 17208,
+    "users": 1664,
+    "brier": {
+      "general_history": 0.0508912857174916,
+      "plus_artist": 0.05064366971861314
+    }
+  },
+  "association": {
+    "groups": {
+      "chosen_24h": {
+        "n": 17208,
+        "listen_plus": 10501,
+        "share": 0.6102394235239423
+      },
+      "no_choice_24h": {
+        "n": 448362,
+        "listen_plus": 317816,
+        "share": 0.7088379479081635
+      }
+    },
+    "phi": -0.04079833171150254,
+    "paired_users": 1662,
+    "paired_strata": 2868,
+    "paired_difference_pp": 0.425972977974674,
+    "paired_ci95_pp": [
+      -0.8682305353563685,
+      1.7175067321551785
+    ]
+  }
+}
