@@ -17,7 +17,6 @@
 .monitor-head { display:flex; gap:12px; justify-content:space-between; align-items:start; }.monitor-filters { display:flex; flex-wrap:wrap; gap:9px; }
 .monitor-legend { margin:13px 0 4px; }.monitor-summary { margin-top:7px; }
 .signal-highlight { background:#fff3d7; color:#684514; padding:8px 12px; border-radius:7px; }
-.signal-button { margin-top:9px; padding:7px 11px; border:1px solid #cfa966; border-radius:7px; background:#fff8e9; color:#624210; cursor:pointer; }
 .metric-table { overflow-x:auto; }
 .metric-table th,.metric-table td { vertical-align:top; padding:9px; }
 .metric-table th { color:var(--ink); }
@@ -39,9 +38,22 @@
 .retention-score { display:block; font-size:clamp(22px,4vw,35px); color:var(--artist-color); }
 .weekly-artist-bars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; }
 .weekly-artist-bars .mini-row { grid-template-columns:90px minmax(22px,1fr) 48px; }
+.weekly-artist-bars#weekly-artist-chart { display:block; max-width:580px; }
+#weekly-artist-sources { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dashboard-intro { display:block; padding:32px 0 24px; }
+.dashboard-intro h1 { max-width:950px; font-size:clamp(30px,5vw,56px); }
+.dashboard-intro .intro-copy { margin-top:9px; }
+.more-section { margin:0 0 13px; padding:13px 17px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+.more-section > summary { cursor:pointer; font-weight:700; }
+.more-section .filters { max-width:400px; margin:14px 0; }
+.more-section > .section,.more-section > div > .section { margin:17px 0; }
+.journey-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px 0 0; }
+.journey .journey-detail-head { margin-top:7px; padding-top:7px; border-top:0; }
+.ab-result { margin-bottom:14px; }
+#selected-week-journey[hidden] { display:none; }
 .journey-period { display:grid; gap:4px; color:var(--muted); font-size:12px; font-weight:700; }
 .journey-period select { min-height:36px; border:1px solid #a8bfba; border-radius:7px; color:var(--ink); background:var(--paper); padding:5px 7px; max-width:100%; }
 .week-journey-link:not([hidden]) { display:inline-block; margin:6px 0 0 9px; }
 #journey-week-note { margin:0 0 13px; }
 @media (max-width:790px) { .artist-cohorts,.artist-panels { grid-template-columns:1fr; }.monitor-head { flex-direction:column; } }
-@media (max-width:650px) { .ab-evidence,.weekly-artist-bars { grid-template-columns:1fr; } }
+@media (max-width:650px) { .ab-evidence,.weekly-artist-bars,#weekly-artist-sources,.journey-controls { grid-template-columns:1fr; } }

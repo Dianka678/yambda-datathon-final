@@ -68,14 +68,20 @@
     const chosen = current === 'overall' ? data.distribution : data.weekly[current];
     const delta = signals.get(Number(current));
     const note = find('journey-week-note');
-    note.hidden = !delta;
+    note.hidden = current === 'overall';
+    note.classList.toggle('signal-highlight', Boolean(delta));
+    note.textContent = current === 'overall' ? '' : `Неделя исходного старта ${Number(current) + 1}.`;
     if (delta) {
       const points = (n) => Math.abs(n).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
-      note.textContent = `Неделя ${Number(current) + 1}, точка спада. К предыдущей неделе доля глубоких рекомендованных прослушиваний снизилась на ${points(delta.depth)} п. п., а доля самостоятельных стартов выросла на ${points(delta.organic)} п. п. Диаграмма показывает, что включали дальше после стартов этой недели.`;
+      note.textContent = `Неделя исходного старта ${Number(current) + 1}. Самостоятельные старты +${points(delta.organic)} п. п., глубокие старты из рекомендаций −${points(delta.depth)} п. п. к предыдущей неделе.`;
     }
-    const rows = chosen[find('journey-start').value];
+    const source = find('journey-start').value;
+    find('journey-cohort').textContent = source === 'organic'
+      ? 'После трека, который слушатель включил сам.'
+      : 'После трека, который слушатель начал из рекомендаций.';
+    const rows = chosen[source];
     const total = totalOf(rows);
-    find('journey-size').textContent = `Проверили ${number(total)} исходных прослушиваний, после которых в логе есть полные сутки наблюдения.`;
+    find('journey-size').textContent = `${number(total)} исходных стартов с полными сутками наблюдения.`;
     const bar = find('journey-bar');
     const summary = find('journey-summary');
     bar.replaceChildren();
@@ -97,15 +103,14 @@
   }
 
   find('transition').hidden = false;
-  for (const index of [...signals.keys()].sort((a, b) => b - a)) {
-    if (!data.weekly?.[index]) continue;
-    const option = element('option', `Неделя ${index + 1} · меньше глубоких прослушиваний из рекомендаций`);
+  for (const index of Object.keys(data.weekly ?? {}).map(Number).sort((a, b) => b - a)) {
+    const option = element('option', `Неделя ${index + 1}${signals.has(index) ? ' · точка для разбора' : ''}`);
     option.value = String(index);
     periods.append(option);
   }
-  const week = new URLSearchParams(location.search).get('week');
-  if (week && signals.has(Number(week) - 1) && data.weekly?.[Number(week) - 1]) periods.value = String(Number(week) - 1);
-  document.addEventListener('yambda-week-signal', ({ detail }) => {
+  const week = Number(find('week-choice').value);
+  if (find('week-choice').value && data.weekly?.[week]) periods.value = String(week);
+  document.addEventListener('yambda-week-change', ({ detail }) => {
     periods.value = detail !== null && data.weekly?.[detail] ? String(detail) : 'overall';
     render();
   });
