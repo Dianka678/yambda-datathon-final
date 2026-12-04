@@ -14,6 +14,8 @@
   const artistRows = [['same_track', 'Тот же трек'], ['same_artist', 'Другой трек того же артиста'],
     ['different_artist', 'Другой артист'], ['unknown', 'Артист неизвестен']];
   const soundRows = [['similar', 'Похожее звучание'], ['different', 'Другое звучание'], ['unknown', 'Звучание неизвестно']];
+  const periods = find('journey-period');
+  const signals = window.YAMBDA_RECOMMENDATION_SIGNALS ?? new Map();
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -62,7 +64,16 @@
   }
 
   function render() {
-    const rows = data.distribution[find('journey-start').value];
+    const current = periods.value;
+    const chosen = current === 'overall' ? data.distribution : data.weekly[current];
+    const delta = signals.get(Number(current));
+    const note = find('journey-week-note');
+    note.hidden = !delta;
+    if (delta) {
+      const points = (n) => Math.abs(n).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
+      note.textContent = `Неделя ${Number(current) + 1}, точка спада. К предыдущей неделе доля глубоких рекомендованных прослушиваний снизилась на ${points(delta.depth)} п. п., а доля самостоятельных стартов выросла на ${points(delta.organic)} п. п. Диаграмма показывает, что включали дальше после стартов этой недели.`;
+    }
+    const rows = chosen[find('journey-start').value];
     const total = totalOf(rows);
     find('journey-size').textContent = `Проверили ${number(total)} исходных прослушиваний, после которых в логе есть полные сутки наблюдения.`;
     const bar = find('journey-bar');
@@ -86,6 +97,19 @@
   }
 
   find('transition').hidden = false;
+  for (const index of [...signals.keys()].sort((a, b) => b - a)) {
+    if (!data.weekly?.[index]) continue;
+    const option = element('option', `Неделя ${index + 1} · меньше глубоких прослушиваний из рекомендаций`);
+    option.value = String(index);
+    periods.append(option);
+  }
+  const week = new URLSearchParams(location.search).get('week');
+  if (week && signals.has(Number(week) - 1) && data.weekly?.[Number(week) - 1]) periods.value = String(Number(week) - 1);
+  document.addEventListener('yambda-week-signal', ({ detail }) => {
+    periods.value = detail !== null && data.weekly?.[detail] ? String(detail) : 'overall';
+    render();
+  });
+  periods.addEventListener('change', render);
   find('journey-start').addEventListener('change', render);
   find('journey-next').addEventListener('change', render);
   render();

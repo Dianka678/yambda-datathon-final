@@ -26,6 +26,8 @@
     const delta = weekChanges(index);
     return delta && delta.organic > 0 && delta.depth < 0;
   }));
+  const flagDetails = new Map([...flagged].map((index) => [index, weekChanges(index)]));
+  window.YAMBDA_RECOMMENDATION_SIGNALS = flagDetails;
   const artistWeeks = new Map((window.YAMBDA_WEEKLY_ARTIST?.rows ?? []).map((row) => [row.week_index, row]));
 
   function artistContinuation(index) {
@@ -51,6 +53,10 @@
   function weekSummary(index) {
     artistContinuation(index);
     const delta = weekChanges(index);
+    const link = find('selected-week-journey');
+    link.hidden = !flagged.has(index);
+    if (!link.hidden) link.textContent = `Что слушали дальше на ${index + 1}-й неделе ↓`;
+    document.dispatchEvent(new CustomEvent('yambda-week-signal', { detail: flagged.has(index) ? index : null }));
     const summary = find('monitor-summary');
     summary.classList.toggle('signal-highlight', flagged.has(index));
     if (!delta) {
@@ -83,5 +89,11 @@
       choice.value = String(latest);
       choice.dispatchEvent(new Event('change'));
     });
+  }
+  const requestedWeek = new URLSearchParams(location.search).get('week');
+  if (requestedWeek && flagged.has(Number(requestedWeek) - 1)) {
+    const choice = find('week-choice');
+    choice.value = String(Number(requestedWeek) - 1);
+    choice.dispatchEvent(new Event('change'));
   }
 })();

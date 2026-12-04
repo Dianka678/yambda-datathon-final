@@ -1,6 +1,6 @@
 """Regression checks for the 24-hour transition denominator and ties."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import sys
 import unittest
@@ -8,14 +8,14 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from listen_next_start import CUTOFF, DAY, LAST_BIN, count_user
+from listen_next_start import CUTOFF, DAY, LAST_BIN, WEEK, count_user
 
 
 class NextStartTest(unittest.TestCase):
-    def counts(self, events):
+    def counts(self, events, weekly=None):
         rows = [(1, item, t, "listen", source, 70, 150) for t, item, source in events]
         result = {"organic": Counter(), "recommendation": Counter()}
-        anchors = count_user(rows, [10, 20, 10, -1, 30], [0, 1, 0, -1, 1], np.eye(2), result)
+        anchors = count_user(rows, [10, 20, 10, -1, 30], [0, 1, 0, -1, 1], np.eye(2), result, weekly)
         self.assertEqual(anchors, sum(sum(counts.values()) for counts in result.values()))
         return result
 
@@ -35,3 +35,11 @@ class NextStartTest(unittest.TestCase):
     def test_missing_vector_is_not_classified_as_different(self):
         result = self.counts([(CUTOFF, 0, 1), (CUTOFF + 5, 3, 0)])
         self.assertEqual(result["organic"], {("recommendation", "unknown", "unknown"): 1})
+
+    def test_week_follows_the_anchor_and_can_cross_the_cutoff(self):
+        weekly = defaultdict(lambda: {"organic": Counter(), "recommendation": Counter()})
+        result = self.counts([(WEEK - 5, 0, 1), (WEEK, 1, 0), (CUTOFF, 2, 1)], weekly)
+        self.assertEqual(weekly[0]["organic"], {("recommendation", "different_artist", "different"): 1})
+        self.assertEqual(weekly[1]["recommendation"], {("none", "unknown", "unknown"): 1})
+        self.assertEqual(weekly[CUTOFF // WEEK]["organic"], result["organic"])
+        self.assertFalse(result["recommendation"])
