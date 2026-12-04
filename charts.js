@@ -36,6 +36,15 @@
     if (keys.includes(Number(previous)) && previous !== '') choice.value = previous;
     else if (keys.length) choice.value = String(keys.findLast((week) => !partial(week)) ?? keys.at(-1));
 
+    const weekX = (week, width) => keys.at(-1) === keys[0] ? (width + 21) / 2
+      : 39 + (width - 57) * (week - keys[0]) / (keys.at(-1) - keys[0]);
+    function markedWeek(event) {
+      const bounds = canvas.getBoundingClientRect();
+      const offset = event.clientX - bounds.left;
+      return [...flagged].map((week) => [week, Math.abs(weekX(week, bounds.width) - offset)])
+        .filter(([, distance]) => distance <= 12).sort((a, b) => a[1] - b[1])[0]?.[0];
+    }
+
     function draw() {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
@@ -47,7 +56,7 @@
       ctx.scale(dpr, dpr);
       const left = 39, right = width - 18, top = 12, bottom = height - 33;
       const low = keys[0], high = keys.at(-1);
-      const x = (week) => high === low ? (left + right) / 2 : left + (right - left) * (week - low) / (high - low);
+      const x = (week) => weekX(week, width);
       const y = (rate) => bottom - (bottom - top) * rate / 100;
       ctx.font = '12px system-ui';
       ctx.fillStyle = '#516773';
@@ -58,8 +67,12 @@
         ctx.beginPath(); ctx.moveTo(left, y(tick)); ctx.lineTo(right, y(tick)); ctx.stroke();
         ctx.fillText(String(tick), left - 8, y(tick));
       }
-      ctx.fillStyle = '#f4d8a4';
-      for (const week of flagged) ctx.fillRect(x(week) - 3, top, 6, bottom - top);
+      for (const week of flagged) {
+        ctx.fillStyle = '#f4d8a4';
+        ctx.fillRect(x(week) - 3, top, 6, bottom - top);
+        ctx.fillStyle = '#a26413';
+        ctx.beginPath(); ctx.arc(x(week), top, 4, 0, Math.PI * 2); ctx.fill();
+      }
       const focused = Number(choice.value);
       ctx.strokeStyle = '#98b4ae';
       ctx.setLineDash([3, 4]);
@@ -130,6 +143,15 @@
     choice.disabled = !keys.length;
     canvas.hidden = !keys.length;
     choice.onchange = refreshFocus;
+    canvas.onmousemove = flagged.size ? (event) => {
+      canvas.style.cursor = markedWeek(event) === undefined ? '' : 'pointer';
+    } : null;
+    canvas.onclick = flagged.size ? (event) => {
+      const week = markedWeek(event);
+      if (week === undefined) return;
+      choice.value = String(week);
+      refreshFocus();
+    } : null;
     if (canvas.weekObserver) canvas.weekObserver.disconnect();
     canvas.weekObserver = new ResizeObserver(draw);
     canvas.weekObserver.observe(canvas);

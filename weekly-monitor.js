@@ -26,8 +26,30 @@
     const delta = weekChanges(index);
     return delta && delta.organic > 0 && delta.depth < 0;
   }));
+  const artistWeeks = new Map((window.YAMBDA_WEEKLY_ARTIST?.rows ?? []).map((row) => [row.week_index, row]));
+
+  function artistContinuation(index) {
+    const current = artistWeeks.get(index);
+    const previous = artistWeeks.get(index - 1);
+    find('weekly-artist').hidden = !current;
+    if (!current) return;
+    const samples = previous ? [previous, current] : [current];
+    const week = (row) => `Неделя ${row.week_index + 1}${row.partial ? ' · неполная' : ''}`;
+    window.YambdaCharts.comparison(find('weekly-artist-chart'), [
+      ['any', 'Продолжили слушать артиста'], ['recommendation', 'Включили из рекомендаций'], ['organic', 'Включили самостоятельно'],
+    ].map(([key, title]) => ({
+      title,
+      values: samples.map((row) => ({
+        name: week(row), value: 100 * row[key] / row.episodes,
+        color: row === current ? '#096b67' : '#77949c',
+      })),
+    })));
+    find('weekly-artist-note').textContent = samples.map((row) =>
+      `${week(row)}: ${row.any.toLocaleString('ru-RU')} из ${row.episodes.toLocaleString('ru-RU')} эпизодов с продолжением`).join(' · ');
+  }
 
   function weekSummary(index) {
+    artistContinuation(index);
     const delta = weekChanges(index);
     const summary = find('monitor-summary');
     summary.classList.toggle('signal-highlight', flagged.has(index));
