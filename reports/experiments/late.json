@@ -1,0 +1,178 @@
+{
+  "protocol_commit": "6b9f007d85cfc575a8210cf48efc045b302ff00d",
+  "bootstrap_seed": 20261201,
+  "bootstrap_repeats": 10000,
+  "early_d0_reconciled": true,
+  "early": {
+    "groups": {
+      "recommendation": {
+        "n": 82242,
+        "l": 56069,
+        "users": 88,
+        "share": 0.681756280246103
+      },
+      "organic": {
+        "n": 51100,
+        "l": 26836,
+        "users": 95,
+        "share": 0.5251663405088063
+      }
+    },
+    "union_users": 99,
+    "paired_users": 84,
+    "event_diff_pp": 15.658993973729673,
+    "event_bootstrap": {
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        7.692521789276497,
+        23.705018405783903
+      ]
+    },
+    "paired_diff_pp": 7.186420633653665,
+    "paired_bootstrap": {
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        2.2810923795401954,
+        12.304121371263767
+      ]
+    }
+  },
+  "late": {
+    "groups": {
+      "recommendation": {
+        "n": 20160,
+        "l": 14976,
+        "users": 85,
+        "share": 0.7428571428571429
+      },
+      "organic": {
+        "n": 9581,
+        "l": 4845,
+        "users": 97,
+        "share": 0.505688341509237
+      }
+    },
+    "union_users": 102,
+    "paired_users": 80,
+    "event_diff_pp": 23.716880134790586,
+    "event_bootstrap": {
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        14.814299239544743,
+        32.56955589797258
+      ]
+    },
+    "paired_diff_pp": 14.957112270317591,
+    "paired_bootstrap": {
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        8.71145103546717,
+        20.943709389025752
+      ]
+    }
+  },
+  "excluded_late_dated_candidates": {
+    "total": 122,
+    "tied": 122,
+    "undated_history": 0,
+    "unknown_source": 0,
+    "invalid_ratio": 0
+  },
+  "undated_only_pairs_in_full_cohort": 0,
+  "late_thresholds": {
+    ">75": {
+      "recommendation": {
+        "n": 20160,
+        "l": 14359,
+        "users": 85,
+        "share": 0.7122519841269841
+      },
+      "organic": {
+        "n": 9581,
+        "l": 4495,
+        "users": 97,
+        "share": 0.4691577079636781
+      }
+    },
+    ">=90": {
+      "recommendation": {
+        "n": 20160,
+        "l": 14071,
+        "users": 85,
+        "share": 0.6979662698412699
+      },
+      "organic": {
+        "n": 9581,
+        "l": 4347,
+        "users": 97,
+        "share": 0.45371046863584175
+      }
+    }
+  },
+  "late_length_segments": {
+    "lt120": {
+      "recommendation": {
+        "n": 984,
+        "l": 758,
+        "users": 72,
+        "share": 0.7703252032520326
+      },
+      "organic": {
+        "n": 498,
+        "l": 217,
+        "users": 66,
+        "share": 0.4357429718875502
+      }
+    },
+    "120_to_lt240": {
+      "recommendation": {
+        "n": 15067,
+        "l": 11291,
+        "users": 84,
+        "share": 0.7493860755293025
+      },
+      "organic": {
+        "n": 5995,
+        "l": 3118,
+        "users": 95,
+        "share": 0.5201000834028356
+      }
+    },
+    "ge240": {
+      "recommendation": {
+        "n": 4109,
+        "l": 2927,
+        "users": 76,
+        "share": 0.7123387685568264
+      },
+      "organic": {
+        "n": 3088,
+        "l": 1510,
+        "users": 89,
+        "share": 0.4889896373056995
+      }
+    },
+    "zero_or_unknown": {
+      "recommendation": {
+        "n": 0,
+        "l": 0,
+        "users": 0,
+        "share": null
+      },
+      "organic": {
+        "n": 0,
+        "l": 0,
+        "users": 0,
+        "share": null
+      }
+    }
+  },
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "file_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "cutoff": 22100000,
+  "cohort": "sha256(uid) % 100 == 0"
+}

@@ -1,0 +1,254 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "file_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "first_bin": 22100000,
+  "last_bin": 26000000,
+  "horizon_seconds": 604800,
+  "uid_hash_buckets": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "cohort_users": 2036,
+  "eligible_users": 1718,
+  "bootstrap_seed": 20261203,
+  "bootstrap_repeats": 10000,
+  "group_users": {
+    "exact_100": 1714,
+    "above_100": 512
+  },
+  "audit": {
+    "input_rows": 9586467,
+    "rows_missing_or_invalid_keys": 0,
+    "duplicate_extra_rows": 50570,
+    "duplicate_extra_listen_rows": 45742,
+    "first_pairs_with_full_followup": 424183,
+    "excluded_conflict_or_undated": 1149,
+    "excluded_unknown_or_invalid_index_fields": 0,
+    "excluded_under_100": 214240,
+    "eligible_pairs_recovered_by_exact_deduplication": 118
+  },
+  "clean": {
+    "exact_100": {
+      "n": 207313,
+      "returns": 37752,
+      "share": 0.18210146011103984
+    },
+    "above_100": {
+      "n": 1481,
+      "returns": 503,
+      "share": 0.33963538149898714
+    },
+    "crude_gap_pp": 15.75339213879473,
+    "standardized_gap_pp": 12.516141615842159,
+    "strata": [
+      {
+        "stratum": "recommendation_lt120",
+        "exact_100": {
+          "n": 6428,
+          "returns": 991,
+          "share": 0.15416925948973242
+        },
+        "above_100": {
+          "n": 48,
+          "returns": 17,
+          "share": 0.3541666666666667
+        },
+        "gap_pp": 19.999740717693427
+      },
+      {
+        "stratum": "recommendation_120_to_lt240",
+        "exact_100": {
+          "n": 114273,
+          "returns": 19059,
+          "share": 0.16678480480953506
+        },
+        "above_100": {
+          "n": 419,
+          "returns": 115,
+          "share": 0.2744630071599045
+        },
+        "gap_pp": 10.767820235036945
+      },
+      {
+        "stratum": "recommendation_ge240",
+        "exact_100": {
+          "n": 31279,
+          "returns": 4128,
+          "share": 0.13197352856549122
+        },
+        "above_100": {
+          "n": 113,
+          "returns": 37,
+          "share": 0.3274336283185841
+        },
+        "gap_pp": 19.546009975309286
+      },
+      {
+        "stratum": "organic_lt120",
+        "exact_100": {
+          "n": 3000,
+          "returns": 793,
+          "share": 0.2643333333333333
+        },
+        "above_100": {
+          "n": 97,
+          "returns": 32,
+          "share": 0.32989690721649484
+        },
+        "gap_pp": 6.556357388316153
+      },
+      {
+        "stratum": "organic_120_to_lt240",
+        "exact_100": {
+          "n": 36101,
+          "returns": 9258,
+          "share": 0.2564471898285366
+        },
+        "above_100": {
+          "n": 642,
+          "returns": 232,
+          "share": 0.3613707165109034
+        },
+        "gap_pp": 10.492352668236682
+      },
+      {
+        "stratum": "organic_ge240",
+        "exact_100": {
+          "n": 16232,
+          "returns": 3523,
+          "share": 0.21704041399704288
+        },
+        "above_100": {
+          "n": 162,
+          "returns": 70,
+          "share": 0.43209876543209874
+        },
+        "gap_pp": 21.505835143505585
+      }
+    ],
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      8.705569663743207,
+      16.465831558809175
+    ]
+  },
+  "strict_r1": {
+    "exact_100": {
+      "n": 207197,
+      "returns": 37677,
+      "share": 0.18184143592812638
+    },
+    "above_100": {
+      "n": 1479,
+      "returns": 502,
+      "share": 0.3394185260311021
+    },
+    "crude_gap_pp": 15.757709010297575,
+    "standardized_gap_pp": 12.533522346339852,
+    "strata": [
+      {
+        "stratum": "recommendation_lt120",
+        "exact_100": {
+          "n": 6428,
+          "returns": 991,
+          "share": 0.15416925948973242
+        },
+        "above_100": {
+          "n": 48,
+          "returns": 17,
+          "share": 0.3541666666666667
+        },
+        "gap_pp": 19.999740717693427
+      },
+      {
+        "stratum": "recommendation_120_to_lt240",
+        "exact_100": {
+          "n": 114234,
+          "returns": 19031,
+          "share": 0.16659663497732724
+        },
+        "above_100": {
+          "n": 419,
+          "returns": 115,
+          "share": 0.2744630071599045
+        },
+        "gap_pp": 10.786637218257727
+      },
+      {
+        "stratum": "recommendation_ge240",
+        "exact_100": {
+          "n": 31269,
+          "returns": 4123,
+          "share": 0.13185583165435416
+        },
+        "above_100": {
+          "n": 113,
+          "returns": 37,
+          "share": 0.3274336283185841
+        },
+        "gap_pp": 19.55777966642299
+      },
+      {
+        "stratum": "organic_lt120",
+        "exact_100": {
+          "n": 2998,
+          "returns": 792,
+          "share": 0.26417611741160774
+        },
+        "above_100": {
+          "n": 97,
+          "returns": 32,
+          "share": 0.32989690721649484
+        },
+        "gap_pp": 6.57207898048871
+      },
+      {
+        "stratum": "organic_120_to_lt240",
+        "exact_100": {
+          "n": 36056,
+          "returns": 9229,
+          "share": 0.2559629465276237
+        },
+        "above_100": {
+          "n": 640,
+          "returns": 231,
+          "share": 0.3609375
+        },
+        "gap_pp": 10.497455347237633
+      },
+      {
+        "stratum": "organic_ge240",
+        "exact_100": {
+          "n": 16212,
+          "returns": 3511,
+          "share": 0.21656797433999506
+        },
+        "above_100": {
+          "n": 162,
+          "returns": 70,
+          "share": 0.43209876543209874
+        },
+        "gap_pp": 21.55307910921037
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+source,length_segment,listen_rows,ratio_missing_rows,length_missing_rows,length_zero_rows,length_invalid_rows,ratio_missing_over_listen_rows,length_missing_over_listen_rows,N,L,L_over_N,eligible_users
+recommendation,lt120,8217,0,0,0,0,0.0,0.0,3548,2631,0.7415445321307779,78
+recommendation,120_to_lt240,167081,0,0,0,0,0.0,0.0,60002,40861,0.680993966867771,88
+recommendation,ge240,42640,0,0,0,0,0.0,0.0,18692,12577,0.6728546971966617,85
+recommendation,zero_or_unknown,0,0,0,0,0,,,0,0,,0
+organic,lt120,9117,0,0,0,0,0.0,0.0,2017,1219,0.6043629152206247,89
+organic,120_to_lt240,177686,0,0,0,0,0.0,0.0,32908,17693,0.5376504193509177,95
+organic,ge240,64033,0,0,0,0,0.0,0.0,16175,7924,0.48989180834621326,92
+organic,zero_or_unknown,0,0,0,0,0,,,0,0,,0
+unknown,lt120,0,0,0,0,0,,,0,0,,0
+unknown,120_to_lt240,0,0,0,0,0,,,0,0,,0
+unknown,ge240,0,0,0,0,0,,,0,0,,0
+unknown,zero_or_unknown,0,0,0,0,0,,,0,0,,0

@@ -1,0 +1,396 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "hash_buckets": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "cohort_users": 1954,
+  "bootstrap_users": 1712,
+  "cutoff": 22100000,
+  "horizon_seconds": 604800,
+  "landmark_seconds": 86400,
+  "bootstrap_seed": 20261205,
+  "bootstrap_repeats": 10000,
+  "audit": {
+    "input_rows": 9015405,
+    "duplicate_extra_listen_like_dislike": 41458,
+    "first_listen_candidates": 415298,
+    "first_listen_album_multi": 153484,
+    "valid_first_listens": 413972,
+    "first_album_candidates": 202938,
+    "excluded_album_singleton": 118582,
+    "excluded_album_other_track_before_landmark": 6624,
+    "excluded_first_listen_conflict": 1326,
+    "first_listen_artist_missing": 191,
+    "excluded_album_first_bin_conflict": 498,
+    "first_listen_artist_multi": 23,
+    "first_listen_album_missing": 1
+  },
+  "artist_mapping": {
+    "mapping_rows": 9271906,
+    "sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "catalog_items_single": 9269106,
+    "catalog_items_multiple": 1400
+  },
+  "album_mapping": {
+    "mapping_rows": 9651644,
+    "sha256": "559b6576063d96280414574b32292eee7b47ee0b9f2952cb3ae670a5d19125e4",
+    "catalog_items_single": 8075971,
+    "catalog_items_multiple": 577812
+  },
+  "album_no_like_like": {
+    "groups": [
+      {
+        "n": 75874,
+        "outcomes": 3292,
+        "share": 0.043387721749215805
+      },
+      {
+        "n": 1360,
+        "outcomes": 165,
+        "share": 0.1213235294117647
+      }
+    ],
+    "standardized_gap_pp": 7.820947859435705,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      5.948682556447295,
+      9.852822821949417
+    ],
+    "strata": {
+      "recommendation_lt120_2_to_5": [
+        {
+          "n": 734,
+          "outcomes": 30,
+          "share": 0.04087193460490463
+        },
+        {
+          "n": 8,
+          "outcomes": 0,
+          "share": 0.0
+        }
+      ],
+      "recommendation_lt120_6plus": [
+        {
+          "n": 3047,
+          "outcomes": 210,
+          "share": 0.06892024942566459
+        },
+        {
+          "n": 15,
+          "outcomes": 4,
+          "share": 0.26666666666666666
+        }
+      ],
+      "recommendation_120_to_lt240_2_to_5": [
+        {
+          "n": 10600,
+          "outcomes": 356,
+          "share": 0.033584905660377355
+        },
+        {
+          "n": 200,
+          "outcomes": 10,
+          "share": 0.05
+        }
+      ],
+      "recommendation_120_to_lt240_6plus": [
+        {
+          "n": 25455,
+          "outcomes": 1491,
+          "share": 0.058573954036535064
+        },
+        {
+          "n": 466,
+          "outcomes": 82,
+          "share": 0.1759656652360515
+        }
+      ],
+      "recommendation_ge240_2_to_5": [
+        {
+          "n": 3897,
+          "outcomes": 84,
+          "share": 0.02155504234026174
+        },
+        {
+          "n": 73,
+          "outcomes": 4,
+          "share": 0.0547945205479452
+        }
+      ],
+      "recommendation_ge240_6plus": [
+        {
+          "n": 11530,
+          "outcomes": 543,
+          "share": 0.04709453599306158
+        },
+        {
+          "n": 256,
+          "outcomes": 44,
+          "share": 0.171875
+        }
+      ],
+      "organic_lt120_2_to_5": [
+        {
+          "n": 194,
+          "outcomes": 3,
+          "share": 0.015463917525773196
+        },
+        {
+          "n": 4,
+          "outcomes": 0,
+          "share": 0.0
+        }
+      ],
+      "organic_lt120_6plus": [
+        {
+          "n": 1009,
+          "outcomes": 39,
+          "share": 0.03865213082259663
+        },
+        {
+          "n": 15,
+          "outcomes": 0,
+          "share": 0.0
+        }
+      ],
+      "organic_120_to_lt240_2_to_5": [
+        {
+          "n": 2780,
+          "outcomes": 58,
+          "share": 0.020863309352517987
+        },
+        {
+          "n": 45,
+          "outcomes": 1,
+          "share": 0.022222222222222223
+        }
+      ],
+      "organic_120_to_lt240_6plus": [
+        {
+          "n": 9482,
+          "outcomes": 315,
+          "share": 0.033220839485340645
+        },
+        {
+          "n": 171,
+          "outcomes": 11,
+          "share": 0.06432748538011696
+        }
+      ],
+      "organic_ge240_2_to_5": [
+        {
+          "n": 1457,
+          "outcomes": 26,
+          "share": 0.017844886753603295
+        },
+        {
+          "n": 33,
+          "outcomes": 3,
+          "share": 0.09090909090909091
+        }
+      ],
+      "organic_ge240_6plus": [
+        {
+          "n": 5689,
+          "outcomes": 137,
+          "share": 0.024081560907013536
+        },
+        {
+          "n": 74,
+          "outcomes": 6,
+          "share": 0.08108108108108109
+        }
+      ]
+    }
+  },
+  "artist_familiar_unfamiliar": {
+    "groups": [
+      {
+        "n": 242402,
+        "outcomes": 463,
+        "share": 0.0019100502471101723
+      },
+      {
+        "n": 171356,
+        "outcomes": 528,
+        "share": 0.003081304418870655
+      }
+    ],
+    "standardized_gap_pp": 0.11672075178227904,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      0.04967760803038883,
+      0.1931793788572935
+    ],
+    "strata": {
+      "recommendation_lt120": [
+        {
+          "n": 7271,
+          "outcomes": 10,
+          "share": 0.0013753266400770184
+        },
+        {
+          "n": 6694,
+          "outcomes": 16,
+          "share": 0.0023902001792650133
+        }
+      ],
+      "recommendation_120_to_lt240": [
+        {
+          "n": 122372,
+          "outcomes": 243,
+          "share": 0.0019857483738110024
+        },
+        {
+          "n": 89104,
+          "outcomes": 273,
+          "share": 0.003063835518046328
+        }
+      ],
+      "recommendation_ge240": [
+        {
+          "n": 34975,
+          "outcomes": 89,
+          "share": 0.002544674767691208
+        },
+        {
+          "n": 23875,
+          "outcomes": 78,
+          "share": 0.0032670157068062826
+        }
+      ],
+      "organic_lt120": [
+        {
+          "n": 4249,
+          "outcomes": 4,
+          "share": 0.0009413979759943516
+        },
+        {
+          "n": 2420,
+          "outcomes": 7,
+          "share": 0.002892561983471074
+        }
+      ],
+      "organic_120_to_lt240": [
+        {
+          "n": 51282,
+          "outcomes": 86,
+          "share": 0.001677001677001677
+        },
+        {
+          "n": 35883,
+          "outcomes": 127,
+          "share": 0.0035392804392051945
+        }
+      ],
+      "organic_ge240": [
+        {
+          "n": 22253,
+          "outcomes": 31,
+          "share": 0.0013930705972228464
+        },
+        {
+          "n": 13380,
+          "outcomes": 27,
+          "share": 0.002017937219730942
+        }
+      ]
+    }
+  },
+  "audio": {
+    "sample_item_count": 393755,
+    "dimensions": 128,
+    "row_groups": [
+      4,
+      14,
+      24
+    ],
+    "fit_item_count": 20000,
+    "sample_sha256": "d1b5254c537e9ea428c8fe3aa956c2a8d97cfa68fef11472928363158e0d96be",
+    "tracks_per_cluster": [
+      55823,
+      71587,
+      70713,
+      69208,
+      56484,
+      69940
+    ],
+    "omitted_zero_or_invalid_norm": 0,
+    "source_cluster_n_dislikes": {
+      "recommendation": [
+        [
+          3713,
+          6
+        ],
+        [
+          832,
+          1
+        ],
+        [
+          1805,
+          3
+        ],
+        [
+          741,
+          0
+        ],
+        [
+          4427,
+          8
+        ],
+        [
+          1932,
+          2
+        ]
+      ],
+      "organic": [
+        [
+          1773,
+          5
+        ],
+        [
+          496,
+          0
+        ],
+        [
+          1009,
+          1
+        ],
+        [
+          529,
+          2
+        ],
+        [
+          2027,
+          6
+        ],
+        [
+          476,
+          1
+        ]
+      ]
+    }
+  }
+}

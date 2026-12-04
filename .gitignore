@@ -1,0 +1,13 @@
+data/
+artifacts/
+__pycache__/
+.venv/
+.env
+.env.*
+*.dpapi
+*.parquet
+*.dump
+*.joblib
+*.key
+*.pem
+*.log

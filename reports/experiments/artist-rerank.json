@@ -1,0 +1,257 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "hash_buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "cohort_users": 3441,
+  "cutoff": 22100000,
+  "history_window_seconds": 604800,
+  "seed": 20261208,
+  "bootstrap_repeats": 10000,
+  "min_candidates": 5,
+  "train_n_l_by_duration_and_history": [
+    [
+      [
+        62100,
+        45050
+      ],
+      [
+        8058,
+        5582
+      ],
+      [
+        5210,
+        3270
+      ]
+    ],
+    [
+      [
+        1112806,
+        743483
+      ],
+      [
+        218065,
+        138866
+      ],
+      [
+        147056,
+        87417
+      ]
+    ],
+    [
+      [
+        323954,
+        203176
+      ],
+      [
+        78187,
+        48045
+      ],
+      [
+        50129,
+        28700
+      ]
+    ]
+  ],
+  "train_scores_a_b_c": [
+    [
+      0.7151784529653709,
+      0.6561661622446003,
+      0.6189240103300668
+    ],
+    [
+      [
+        0.7254263319179507,
+        0.6675282649084783
+      ],
+      [
+        0.668114482819056,
+        0.6197579455075816
+      ],
+      [
+        0.6271729168627235,
+        0.5981099894174636
+      ]
+    ],
+    [
+      [
+        0.7254263319179507,
+        0.6930029229341184,
+        0.6292877298110239
+      ],
+      [
+        0.668114482819056,
+        0.6368189976220955,
+        0.5944889546890678
+      ],
+      [
+        0.6271729168627235,
+        0.6144940079583201,
+        0.572615270083677
+      ]
+    ]
+  ],
+  "artist_mapping": {
+    "mapping_rows": 9271906,
+    "sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "catalog_items_single": 9269106,
+    "catalog_items_multiple": 1400
+  },
+  "audit": {
+    "input_rows": 16751879,
+    "extra_exact_listens": 90472,
+    "excluded_first_bin_conflict": 11469,
+    "test_candidate_tracks": 468565,
+    "test_days_with_candidates": 33260,
+    "fresh_artist_signals_full_followup": 127092,
+    "signals_with_other_recommended_start": 104118,
+    "signals_with_catalog_alternative_and_other_recommended_start": 102043,
+    "excluded_recommendation_without_unique_artist": 639
+  },
+  "test": {
+    "eligible_users": 2480,
+    "eligible_days": 21400,
+    "top_k": 3,
+    "slots_per_policy": 64200,
+    "policies": {
+      "length": {
+        "listen_plus": 42677,
+        "listen_plus_share": 0.6647507788161994,
+        "equal_user_listen_plus_pct": 63.89508153131563,
+        "seven_day_dislikes": 176,
+        "seven_day_dislikes_per_1000": 2.7414330218068534,
+        "recent_artist_share": 0.10227414330218068,
+        "different_artists_per_day": 2.959252336448598,
+        "equal_user_delta_vs_ever_pp": 0.8536819430475906,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          0.5501318485737376,
+          1.162251821413219
+        ]
+      },
+      "ever": {
+        "listen_plus": 42089,
+        "listen_plus_share": 0.6555919003115265,
+        "equal_user_listen_plus_pct": 63.04139958826805,
+        "seven_day_dislikes": 197,
+        "seven_day_dislikes_per_1000": 3.068535825545171,
+        "recent_artist_share": 0.014626168224299066,
+        "different_artists_per_day": 2.9567289719626166,
+        "equal_user_delta_vs_ever_pp": 0.0,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "recency": {
+        "listen_plus": 42245,
+        "listen_plus_share": 0.6580218068535826,
+        "equal_user_listen_plus_pct": 63.27204322195269,
+        "seven_day_dislikes": 194,
+        "seven_day_dislikes_per_1000": 3.0218068535825546,
+        "recent_artist_share": 0.005529595015576324,
+        "different_artists_per_day": 2.9569158878504673,
+        "equal_user_delta_vs_ever_pp": 0.23064363368464272,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          0.08856816911444106,
+          0.3776689982164269
+        ]
+      },
+      "recent_boost": {
+        "listen_plus": 42653,
+        "listen_plus_share": 0.6643769470404984,
+        "equal_user_listen_plus_pct": 63.804237990491146,
+        "seven_day_dislikes": 170,
+        "seven_day_dislikes_per_1000": 2.64797507788162,
+        "recent_artist_share": 0.37006230529595013,
+        "different_artists_per_day": 2.8903271028037385,
+        "equal_user_delta_vs_ever_pp": 0.7628384022231016,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          0.42868312623645405,
+          1.0946348341820176
+        ]
+      }
+    },
+    "recency_vs_ever_changes": {
+      "days_with_changed_top3": 2717,
+      "promoted_tracks": 3170,
+      "promoted_listen_plus": 2019,
+      "promoted_recent_artist": 0,
+      "demoted_listen_plus": 1863,
+      "days_improved": 491,
+      "days_declined": 346
+    },
+    "recent_boost_vs_length": {
+      "equal_user_delta_pp": -0.09084354082448899,
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        -0.42357246581329205,
+        0.24805475919752348
+      ],
+      "changes": {
+        "days_with_changed_top3": 13986,
+        "promoted_tracks": 23674,
+        "promoted_listen_plus": 14801,
+        "promoted_recent_artist": 17192,
+        "demoted_listen_plus": 14825,
+        "days_improved": 2426,
+        "days_declined": 2499
+      }
+    }
+  },
+  "fresh_signals": {
+    "with_other_recommended_start": 104118,
+    "with_same_artist_start_7d": 9528,
+    "with_same_artist_start_24h": 2949,
+    "median_delay_seconds_if_same_artist_started": 183635.0
+  },
+  "fresh_signals_with_catalog_alternative": {
+    "with_other_recommended_start": 102043,
+    "with_same_artist_start_7d": 9528,
+    "with_same_artist_start_24h": 2949,
+    "median_delay_seconds_if_same_artist_started": 183635.0
+  }
+}

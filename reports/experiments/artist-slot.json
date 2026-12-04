@@ -1,0 +1,101 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "cutoff": 22100000,
+  "artist_mapping": {
+    "mapping_rows": 9271906,
+    "sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "catalog_items_single": 9269106,
+    "catalog_items_multiple": 1400
+  },
+  "length_scores": [
+    0.7151784529653709,
+    0.6561661622446003,
+    0.6189240103300668
+  ],
+  "seed": 20261209,
+  "bootstrap_repeats": 10000,
+  "audit": {
+    "input_rows": 16751879,
+    "extra_exact_listens": 90472,
+    "excluded_first_bin_conflict": 11469,
+    "test_candidate_tracks": 468565,
+    "test_days_with_candidates": 33260,
+    "fresh_artist_signals_full_followup": 127092,
+    "signals_with_other_recommended_start": 104118,
+    "signals_with_catalog_alternative_and_other_recommended_start": 102043,
+    "excluded_recommendation_without_unique_artist": 639
+  },
+  "users": 2480,
+  "days": 21400,
+  "slots_per_rule": 64200,
+  "policies": {
+    "length_baseline": {
+      "listen_plus": 42677,
+      "listen_plus_pct": 66.47507788161994,
+      "equal_user_listen_plus_pct": 63.89508153131563,
+      "dislikes": 176,
+      "dislikes_per_1000": 2.7414330218068534,
+      "fresh_artist_slots": 2177,
+      "fresh_artist_slot_share": 0.033909657320872276,
+      "mean_distinct_artists": 2.959252336448598,
+      "days_with_fresh_artist": 1812
+    },
+    "one_slot": {
+      "listen_plus": 42691,
+      "listen_plus_pct": 66.49688473520249,
+      "equal_user_listen_plus_pct": 63.902928997281606,
+      "dislikes": 172,
+      "dislikes_per_1000": 2.6791277258566977,
+      "fresh_artist_slots": 5226,
+      "fresh_artist_slot_share": 0.08140186915887851,
+      "mean_distinct_artists": 2.9620560747663554,
+      "days_with_fresh_artist": 4861
+    }
+  },
+  "equal_user_delta_pp": 0.007847465965976241,
+  "valid_repeats": 10000,
+  "skipped_repeats": 0,
+  "ci95_pp": [
+    -0.09237350755729548,
+    0.10662793593075445
+  ],
+  "changed_days": 3049,
+  "days_improved": 433,
+  "days_declined": 419,
+  "changed_subset": {
+    "users": 1121,
+    "days": 3049,
+    "policies": {
+      "length_baseline": {
+        "listen_plus": 5314,
+        "listen_plus_pct": 58.09555045370067,
+        "equal_user_listen_plus_pct": 59.88026383845506,
+        "dislikes": 24,
+        "dislikes_per_1000": 2.6238110856018366,
+        "fresh_artist_slots": 0,
+        "fresh_artist_slot_share": 0.0,
+        "mean_distinct_artists": 2.9665464086585764,
+        "days_with_fresh_artist": 0
+      },
+      "one_slot": {
+        "listen_plus": 5328,
+        "listen_plus_pct": 58.248606100360774,
+        "equal_user_listen_plus_pct": 59.78778327790503,
+        "dislikes": 20,
+        "dislikes_per_1000": 2.1865092380015305,
+        "fresh_artist_slots": 3049,
+        "fresh_artist_slot_share": 0.3333333333333333,
+        "mean_distinct_artists": 2.9862249918005905,
+        "days_with_fresh_artist": 3049
+      }
+    },
+    "equal_user_delta_pp": -0.09248056055003627,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      -0.8746919226828184,
+      0.6913875454897122
+    ]
+  }
+}

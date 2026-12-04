@@ -1,0 +1,7 @@
+source,listen_rows,ratio_known_rows,ratio_missing_rows,ratio_invalid_rows,ratio_negative_rows,ratio_nonfinite_rows,ratio_above_100_rows,length_zero_rows,length_missing_rows,length_invalid_rows,length_negative_rows,length_nonfinite_rows,source_missing_rows,source_invalid_rows,duplicate_extra_rows,invalid_item_rows,first_pairs,undated_only_pairs,tied_first_pairs,excluded_pairs,N,L,candidate_pairs,excluded_over_candidates,L_over_N,eligible_users,paired_users,union_users,paired_mean_diff_pp,event_diff_pp
+recommendation,217938,217938,0,0,0,0,479,0,0,0,0,0,0,0,107,0,82368,0,126,126,82242,56069,82368,0.0015297202797202797,0.681756280246103,88,,,,
+organic,250836,250836,0,0,0,0,2188,0,0,0,0,0,0,0,2000,0,51630,0,530,530,51100,26836,51630,0.010265349602944025,0.5251663405088063,95,,,,
+unknown,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,0,,,,
+source_conflict,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,3,3,0,0,3,1.0,,0,,,,
+undated_only,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,0,,,,
+all,468774,468774,0,0,0,0,2667,0,0,0,0,0,0,0,2107,0,134001,0,659,659,133342,82905,134001,0.0049178737472108415,0.6217470864393815,99,84,99,7.1864206336536665,15.658993973729673

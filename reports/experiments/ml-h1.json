@@ -1,0 +1,529 @@
+{
+  "analysis_run_id": "68fb7cc7-bea4-4dcf-9945-a8551fd6e7f0",
+  "feature_run_id": "h1-start-history-multiscale-v2",
+  "model_run_id": "h1-multiscale-model-comparison-v1",
+  "snapshot_sha256": "32ec135ac2335e18f312d70b71baebdf36638e4cbe8591544223852b2c381350",
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.6.1",
+    "numpy": "2.2.6",
+    "catboost": "1.2.8"
+  },
+  "features": {
+    "base": [
+      "prior_user_starts_30d",
+      "prior_track_starts_30d",
+      "seconds_since_user_start"
+    ],
+    "history": [
+      "prior_user_starts_30d",
+      "prior_track_starts_30d",
+      "seconds_since_user_start",
+      "prior_user_starts_1d",
+      "prior_active_bins_7d",
+      "prior_user_organic_30d",
+      "prior_track_starts_7d",
+      "user_recent_fraction",
+      "user_organic_fraction",
+      "track_recent_fraction"
+    ]
+  },
+  "validation_start": 18000000,
+  "test_start": 22100000,
+  "seed": 20261204,
+  "validation_brier": {
+    "baseline": [
+      {
+        "brier": 0.2091929292083657
+      }
+    ],
+    "logistic_base": [
+      {
+        "C": 0.1,
+        "brier": 0.10596048992233587
+      },
+      {
+        "C": 1.0,
+        "brier": 0.1058664295201663
+      },
+      {
+        "C": 10.0,
+        "brier": 0.10585699908375623
+      }
+    ],
+    "logistic_history": [
+      {
+        "C": 0.1,
+        "brier": 0.1055002103332404
+      },
+      {
+        "C": 1.0,
+        "brier": 0.10544986586626132
+      },
+      {
+        "C": 10.0,
+        "brier": 0.10544490037331634
+      }
+    ],
+    "catboost_base": [
+      {
+        "depth": 4,
+        "trees": 202,
+        "learning_rate": 0.04,
+        "brier": 0.06782898495287834
+      },
+      {
+        "depth": 6,
+        "trees": 121,
+        "learning_rate": 0.04,
+        "brier": 0.06775903400966976
+      }
+    ],
+    "catboost_history": [
+      {
+        "depth": 4,
+        "trees": 205,
+        "learning_rate": 0.04,
+        "brier": 0.06716578638148472
+      },
+      {
+        "depth": 6,
+        "trees": 131,
+        "learning_rate": 0.04,
+        "brier": 0.06719941863538688
+      }
+    ],
+    "catboost_no_gap_sensitivity": [
+      {
+        "depth": 4,
+        "trees": 181,
+        "learning_rate": 0.04,
+        "brier": 0.1962158650910404
+      },
+      {
+        "depth": 6,
+        "trees": 114,
+        "learning_rate": 0.04,
+        "brier": 0.1964853797045563
+      }
+    ]
+  },
+  "choice_before_test": "catboost_history",
+  "baseline_probability": 0.6621306655192197,
+  "missing_by_feature": {
+    "prior_user_starts_30d": 0,
+    "prior_track_starts_30d": 0,
+    "seconds_since_user_start": 19,
+    "prior_user_starts_1d": 0,
+    "prior_active_bins_7d": 0,
+    "prior_user_organic_30d": 0,
+    "prior_track_starts_7d": 0,
+    "user_recent_fraction": 28,
+    "user_organic_fraction": 28,
+    "track_recent_fraction": 47367
+  },
+  "chosen_parameters": {
+    "logistic_base": {
+      "C": 10.0,
+      "brier": 0.10585699908375623
+    },
+    "logistic_history": {
+      "C": 10.0,
+      "brier": 0.10544490037331634
+    },
+    "catboost_base": {
+      "depth": 6,
+      "trees": 121,
+      "learning_rate": 0.04,
+      "brier": 0.06775903400966976
+    },
+    "catboost_history": {
+      "depth": 4,
+      "trees": 205,
+      "learning_rate": 0.04,
+      "brier": 0.06716578638148472
+    },
+    "catboost_no_gap_sensitivity": {
+      "depth": 4,
+      "trees": 181,
+      "learning_rate": 0.04,
+      "brier": 0.1962158650910404
+    }
+  },
+  "catboost_feature_importance": {
+    "catboost_base": {
+      "prior_user_starts_30d": 5.80373648750092,
+      "prior_track_starts_30d": 2.143873877555267,
+      "seconds_since_user_start": 92.05238963494381
+    },
+    "catboost_history": {
+      "prior_user_starts_30d": 1.0965437317496962,
+      "prior_track_starts_30d": 0.2391987275501363,
+      "seconds_since_user_start": 85.2843262320125,
+      "prior_user_starts_1d": 0.46106487368454036,
+      "prior_active_bins_7d": 2.2964188364390066,
+      "prior_user_organic_30d": 4.028986382721708,
+      "prior_track_starts_7d": 0.00854342883753873,
+      "user_recent_fraction": 1.5316078013645156,
+      "user_organic_fraction": 4.946258139250392,
+      "track_recent_fraction": 0.10705184638998293
+    },
+    "catboost_no_gap_sensitivity": {
+      "prior_user_starts_30d": 16.84463218967611,
+      "prior_track_starts_30d": 2.6355037055671486,
+      "prior_user_starts_1d": 4.970890676358547,
+      "prior_active_bins_7d": 18.65877319235145,
+      "prior_user_organic_30d": 21.95390306833779,
+      "prior_track_starts_7d": 0.24869820897440392,
+      "user_recent_fraction": 8.608264994230304,
+      "user_organic_fraction": 24.23343818604605,
+      "track_recent_fraction": 1.8458957784582026
+    }
+  },
+  "split": {
+    "train": {
+      "n": 55776,
+      "positive": 36931,
+      "first_bin": 2594640,
+      "last_bin": 17999930
+    },
+    "validation": {
+      "n": 14917,
+      "positive": 10545,
+      "first_bin": 18000120,
+      "last_bin": 22095990
+    },
+    "test": {
+      "n": 20160,
+      "positive": 14976,
+      "first_bin": 22101620,
+      "last_bin": 25995880
+    }
+  },
+  "test": {
+    "baseline": {
+      "brier": 0.1975371723066555,
+      "average_precision": 0.7428571428571429,
+      "roc_auc": 0.5,
+      "log_loss": 0.5852990231639966,
+      "calibration": [
+        {
+          "n": 20160,
+          "mean_probability": 0.6621306655192197,
+          "observed_share": 0.7428571428571429
+        }
+      ]
+    },
+    "logistic_base": {
+      "brier": 0.09166825797043356,
+      "average_precision": 0.8774898582678174,
+      "roc_auc": 0.8598060008152962,
+      "log_loss": 0.4141335651710661,
+      "calibration": [
+        {
+          "n": 1634,
+          "mean_probability": 0.08319600363337147,
+          "observed_share": 0.0795593635250918
+        },
+        {
+          "n": 694,
+          "mean_probability": 0.15273346685012584,
+          "observed_share": 0.0345821325648415
+        },
+        {
+          "n": 619,
+          "mean_probability": 0.2410672459895216,
+          "observed_share": 0.05492730210016155
+        },
+        {
+          "n": 389,
+          "mean_probability": 0.34710007012452915,
+          "observed_share": 0.04884318766066838
+        },
+        {
+          "n": 438,
+          "mean_probability": 0.44465308587687935,
+          "observed_share": 0.06621004566210045
+        },
+        {
+          "n": 490,
+          "mean_probability": 0.549765004727521,
+          "observed_share": 0.12448979591836734
+        },
+        {
+          "n": 670,
+          "mean_probability": 0.6574781004854723,
+          "observed_share": 0.5567164179104478
+        },
+        {
+          "n": 4102,
+          "mean_probability": 0.7640705107177447,
+          "observed_share": 0.961482203803023
+        },
+        {
+          "n": 7163,
+          "mean_probability": 0.8424083658860917,
+          "observed_share": 0.980455116571269
+        },
+        {
+          "n": 3961,
+          "mean_probability": 0.9608114924928431,
+          "observed_share": 0.8429689472355466
+        }
+      ]
+    },
+    "logistic_history": {
+      "brier": 0.09204648134422742,
+      "average_precision": 0.8804202615370198,
+      "roc_auc": 0.8605783721547068,
+      "log_loss": 0.40457806600302293,
+      "calibration": [
+        {
+          "n": 1287,
+          "mean_probability": 0.06825698577050315,
+          "observed_share": 0.07847707847707848
+        },
+        {
+          "n": 1196,
+          "mean_probability": 0.1402915948301566,
+          "observed_share": 0.04933110367892977
+        },
+        {
+          "n": 572,
+          "mean_probability": 0.24832732178033454,
+          "observed_share": 0.04195804195804196
+        },
+        {
+          "n": 493,
+          "mean_probability": 0.3495593229291958,
+          "observed_share": 0.1075050709939148
+        },
+        {
+          "n": 447,
+          "mean_probability": 0.4531178958581847,
+          "observed_share": 0.19686800894854586
+        },
+        {
+          "n": 592,
+          "mean_probability": 0.5547563633587007,
+          "observed_share": 0.46114864864864863
+        },
+        {
+          "n": 1128,
+          "mean_probability": 0.6568211965857358,
+          "observed_share": 0.776595744680851
+        },
+        {
+          "n": 3000,
+          "mean_probability": 0.7574835100956182,
+          "observed_share": 0.9423333333333334
+        },
+        {
+          "n": 6459,
+          "mean_probability": 0.8537504945988855,
+          "observed_share": 0.9735253135160241
+        },
+        {
+          "n": 4986,
+          "mean_probability": 0.9525169442210786,
+          "observed_share": 0.8798636181307662
+        }
+      ]
+    },
+    "catboost_base": {
+      "brier": 0.061107381217180186,
+      "average_precision": 0.9750433968569013,
+      "roc_auc": 0.9477095773505099,
+      "log_loss": 0.22775732181209582,
+      "calibration": [
+        {
+          "n": 3663,
+          "mean_probability": 0.04603275833113691,
+          "observed_share": 0.0616980616980617
+        },
+        {
+          "n": 480,
+          "mean_probability": 0.14061510265161858,
+          "observed_share": 0.10833333333333334
+        },
+        {
+          "n": 289,
+          "mean_probability": 0.24451654109785564,
+          "observed_share": 0.23875432525951557
+        },
+        {
+          "n": 135,
+          "mean_probability": 0.3515802730116906,
+          "observed_share": 0.43703703703703706
+        },
+        {
+          "n": 267,
+          "mean_probability": 0.4559860393155423,
+          "observed_share": 0.5430711610486891
+        },
+        {
+          "n": 519,
+          "mean_probability": 0.5551668084890439,
+          "observed_share": 0.7129094412331407
+        },
+        {
+          "n": 509,
+          "mean_probability": 0.6507056143590706,
+          "observed_share": 0.7544204322200393
+        },
+        {
+          "n": 856,
+          "mean_probability": 0.7567562314406534,
+          "observed_share": 0.8808411214953271
+        },
+        {
+          "n": 1902,
+          "mean_probability": 0.8572546810437952,
+          "observed_share": 0.8937960042060988
+        },
+        {
+          "n": 11540,
+          "mean_probability": 0.9540162920524542,
+          "observed_share": 0.9720103986135182
+        }
+      ]
+    },
+    "catboost_history": {
+      "brier": 0.06260110493126621,
+      "average_precision": 0.9772349829923517,
+      "roc_auc": 0.9489683235975915,
+      "log_loss": 0.2294883840582756,
+      "calibration": [
+        {
+          "n": 3693,
+          "mean_probability": 0.04161059822818893,
+          "observed_share": 0.062279989168697536
+        },
+        {
+          "n": 497,
+          "mean_probability": 0.14037736066141676,
+          "observed_share": 0.1227364185110664
+        },
+        {
+          "n": 255,
+          "mean_probability": 0.2493389231707438,
+          "observed_share": 0.2901960784313726
+        },
+        {
+          "n": 214,
+          "mean_probability": 0.34525895774950327,
+          "observed_share": 0.4953271028037383
+        },
+        {
+          "n": 309,
+          "mean_probability": 0.45233023126036814,
+          "observed_share": 0.6634304207119741
+        },
+        {
+          "n": 402,
+          "mean_probability": 0.55273085893741,
+          "observed_share": 0.6393034825870647
+        },
+        {
+          "n": 634,
+          "mean_probability": 0.6495642220547782,
+          "observed_share": 0.807570977917981
+        },
+        {
+          "n": 624,
+          "mean_probability": 0.7546834151278176,
+          "observed_share": 0.8509615384615384
+        },
+        {
+          "n": 1817,
+          "mean_probability": 0.8605931259280291,
+          "observed_share": 0.8921298844248762
+        },
+        {
+          "n": 11715,
+          "mean_probability": 0.9545109448624393,
+          "observed_share": 0.9713188220230474
+        }
+      ]
+    },
+    "catboost_no_gap_sensitivity": {
+      "brier": 0.19926117939202923,
+      "average_precision": 0.803557609222066,
+      "roc_auc": 0.5820696924235155,
+      "log_loss": 0.585077262584538,
+      "calibration": [
+        {
+          "n": 7,
+          "mean_probability": 0.15742450980007736,
+          "observed_share": 0.2857142857142857
+        },
+        {
+          "n": 12,
+          "mean_probability": 0.26655463410337665,
+          "observed_share": 0.16666666666666666
+        },
+        {
+          "n": 493,
+          "mean_probability": 0.378961176880415,
+          "observed_share": 0.7079107505070994
+        },
+        {
+          "n": 1376,
+          "mean_probability": 0.4530855960411567,
+          "observed_share": 0.654796511627907
+        },
+        {
+          "n": 4259,
+          "mean_probability": 0.5611346756050163,
+          "observed_share": 0.6900680911011975
+        },
+        {
+          "n": 6456,
+          "mean_probability": 0.6455883872234122,
+          "observed_share": 0.7405514250309789
+        },
+        {
+          "n": 5282,
+          "mean_probability": 0.7456227505142187,
+          "observed_share": 0.7614539946989777
+        },
+        {
+          "n": 2196,
+          "mean_probability": 0.8406992006166939,
+          "observed_share": 0.8665755919854281
+        },
+        {
+          "n": 79,
+          "mean_probability": 0.9046353553734848,
+          "observed_share": 0.9746835443037974
+        }
+      ]
+    }
+  },
+  "test_by_track_history": {
+    "no_prior_track_starts": {
+      "n": 10263,
+      "positive_share": 0.7743349897690733,
+      "brier": {
+        "baseline": 0.1873301237687687,
+        "logistic_base": 0.0854273575432649,
+        "logistic_history": 0.08551284021689906,
+        "catboost_base": 0.05778721347848967,
+        "catboost_history": 0.05986481981916868,
+        "catboost_no_gap_sensitivity": 0.18981242293342818
+      }
+    },
+    "has_prior_track_starts": {
+      "n": 9897,
+      "positive_share": 0.7102152167323431,
+      "brier": {
+        "baseline": 0.20812168671954145,
+        "logistic_base": 0.09813995253282944,
+        "logistic_history": 0.09882174242230879,
+        "catboost_base": 0.06455033175796838,
+        "catboost_history": 0.06543858033850648,
+        "catboost_no_gap_sensitivity": 0.20905935939956916
+      }
+    }
+  }
+}

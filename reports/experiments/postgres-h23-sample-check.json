@@ -1,0 +1,136 @@
+{
+  "engine": "PGlite 0.3.15 / PostgreSQL 17.5",
+  "time_units": "relative_seconds_rounded_to_5",
+  "h2": {
+    "hash_bucket": 1,
+    "input_users": 20,
+    "input_rows": 86543,
+    "cells": [
+      {
+        "source": "organic",
+        "activity_group": "high",
+        "n_events": 1335,
+        "n_listen_plus": 744,
+        "n_users": 14
+      },
+      {
+        "source": "organic",
+        "activity_group": "low",
+        "n_events": 22,
+        "n_listen_plus": 7,
+        "n_users": 4
+      },
+      {
+        "source": "recommendation",
+        "activity_group": "high",
+        "n_events": 4503,
+        "n_listen_plus": 2921,
+        "n_users": 15
+      },
+      {
+        "source": "recommendation",
+        "activity_group": "low",
+        "n_events": 50,
+        "n_listen_plus": 19,
+        "n_users": 2
+      }
+    ],
+    "gap": {
+      "contrast_pp": "2.95571060672977747000",
+      "n_matched_users": 1,
+      "matched_contrast_pp": "-40.89646792930230882900"
+    }
+  },
+  "h3": {
+    "hash_bucket": 5,
+    "input_users": 20,
+    "input_rows": 108348,
+    "cells": [
+      {
+        "source": "organic",
+        "length_segment": "120_to_lt240",
+        "playback_group": "above_100",
+        "n_pairs": 1,
+        "n_returns": 0,
+        "n_strict_pairs": 1,
+        "n_strict_returns": 0
+      },
+      {
+        "source": "organic",
+        "length_segment": "120_to_lt240",
+        "playback_group": "exact_100",
+        "n_pairs": 465,
+        "n_returns": 103,
+        "n_strict_pairs": 465,
+        "n_strict_returns": 103
+      },
+      {
+        "source": "organic",
+        "length_segment": "ge240",
+        "playback_group": "exact_100",
+        "n_pairs": 247,
+        "n_returns": 33,
+        "n_strict_pairs": 247,
+        "n_strict_returns": 33
+      },
+      {
+        "source": "organic",
+        "length_segment": "lt120",
+        "playback_group": "exact_100",
+        "n_pairs": 23,
+        "n_returns": 4,
+        "n_strict_pairs": 23,
+        "n_strict_returns": 4
+      },
+      {
+        "source": "recommendation",
+        "length_segment": "120_to_lt240",
+        "playback_group": "above_100",
+        "n_pairs": 2,
+        "n_returns": 1,
+        "n_strict_pairs": 2,
+        "n_strict_returns": 1
+      },
+      {
+        "source": "recommendation",
+        "length_segment": "120_to_lt240",
+        "playback_group": "exact_100",
+        "n_pairs": 1771,
+        "n_returns": 136,
+        "n_strict_pairs": 1771,
+        "n_strict_returns": 136
+      },
+      {
+        "source": "recommendation",
+        "length_segment": "ge240",
+        "playback_group": "above_100",
+        "n_pairs": 1,
+        "n_returns": 0,
+        "n_strict_pairs": 1,
+        "n_strict_returns": 0
+      },
+      {
+        "source": "recommendation",
+        "length_segment": "ge240",
+        "playback_group": "exact_100",
+        "n_pairs": 451,
+        "n_returns": 22,
+        "n_strict_pairs": 451,
+        "n_strict_returns": 22
+      },
+      {
+        "source": "recommendation",
+        "length_segment": "lt120",
+        "playback_group": "exact_100",
+        "n_pairs": 152,
+        "n_returns": 14,
+        "n_strict_pairs": 152,
+        "n_strict_returns": 14
+      }
+    ],
+    "gap": {
+      "standardized_gap_pp": "14.40321477402858034325",
+      "strict_standardized_gap_pp": "14.40321477402858034325"
+    }
+  }
+}

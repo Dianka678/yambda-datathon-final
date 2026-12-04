@@ -1,0 +1,306 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "cohort_users": 3441,
+  "hash_buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "cutoff": 22100000,
+  "horizon_seconds": 604800,
+  "seed": 20261210,
+  "bootstrap_repeats": 10000,
+  "audit": {
+    "input_rows": 16751879,
+    "exact_duplicate_listen_copies": 90472,
+    "valid_first_recommendations_after_warmup": 2599343,
+    "first_recommendations_without_unique_artist_and_album": 1082031,
+    "conflicting_item_bins": 113310
+  },
+  "artist_mapping": {
+    "mapping_rows": 9271906,
+    "sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "catalog_items_single": 9269106,
+    "catalog_items_multiple": 1400
+  },
+  "album_mapping": {
+    "mapping_rows": 9651644,
+    "sha256": "559b6576063d96280414574b32292eee7b47ee0b9f2952cb3ae670a5d19125e4",
+    "catalog_items_single": 8075971,
+    "catalog_items_multiple": 577812
+  },
+  "catalog_artist_album_pairs_with_other_track": 1011626,
+  "completion": {
+    "early": {
+      "at_most_half": {
+        "all_pairs": {
+          "other_album_same_artist": {
+            "n": 25050,
+            "listen_plus": 11793,
+            "share": 0.4707784431137725
+          },
+          "same_album": {
+            "n": 3827,
+            "listen_plus": 1831,
+            "share": 0.4784426443689574
+          }
+        },
+        "matched_pairs": {
+          "other_album_same_artist": {
+            "n": 1311,
+            "listen_plus": 678,
+            "share": 0.517162471395881
+          },
+          "same_album": {
+            "n": 941,
+            "listen_plus": 488,
+            "share": 0.5185972369819342
+          }
+        },
+        "matched_users": 388,
+        "equal_user_same_album_minus_other_pp": 2.560658056147747,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          -2.016485427873959,
+          7.079638913454362
+        ]
+      },
+      "above_half": {
+        "all_pairs": {
+          "other_album_same_artist": {
+            "n": 49136,
+            "listen_plus": 32372,
+            "share": 0.6588244871377401
+          },
+          "same_album": {
+            "n": 8338,
+            "listen_plus": 5614,
+            "share": 0.6733029503478052
+          }
+        },
+        "matched_pairs": {
+          "other_album_same_artist": {
+            "n": 2861,
+            "listen_plus": 2055,
+            "share": 0.7182803215658861
+          },
+          "same_album": {
+            "n": 2106,
+            "listen_plus": 1527,
+            "share": 0.7250712250712251
+          }
+        },
+        "matched_users": 685,
+        "equal_user_same_album_minus_other_pp": 0.378800686815146,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          -2.5736319672135464,
+          3.2893334350935945
+        ]
+      }
+    },
+    "late": {
+      "at_most_half": {
+        "all_pairs": {
+          "other_album_same_artist": {
+            "n": 7454,
+            "listen_plus": 3420,
+            "share": 0.45881405956533405
+          },
+          "same_album": {
+            "n": 1081,
+            "listen_plus": 509,
+            "share": 0.4708603145235893
+          }
+        },
+        "matched_pairs": {
+          "other_album_same_artist": {
+            "n": 324,
+            "listen_plus": 150,
+            "share": 0.46296296296296297
+          },
+          "same_album": {
+            "n": 246,
+            "listen_plus": 119,
+            "share": 0.483739837398374
+          }
+        },
+        "matched_users": 141,
+        "equal_user_same_album_minus_other_pp": -1.5927030022774702,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          -10.037995274032507,
+          6.931358461278669
+        ]
+      },
+      "above_half": {
+        "all_pairs": {
+          "other_album_same_artist": {
+            "n": 15479,
+            "listen_plus": 10297,
+            "share": 0.6652238516700045
+          },
+          "same_album": {
+            "n": 2195,
+            "listen_plus": 1432,
+            "share": 0.6523917995444192
+          }
+        },
+        "matched_pairs": {
+          "other_album_same_artist": {
+            "n": 685,
+            "listen_plus": 514,
+            "share": 0.7503649635036497
+          },
+          "same_album": {
+            "n": 493,
+            "listen_plus": 353,
+            "share": 0.716024340770791
+          }
+        },
+        "matched_users": 254,
+        "equal_user_same_album_minus_other_pp": -0.3988141488141483,
+        "valid_repeats": 10000,
+        "skipped_repeats": 0,
+        "ci95_pp": [
+          -6.008960418409237,
+          5.174040499089711
+        ]
+      }
+    }
+  },
+  "effect_of_initial_depth": {
+    "early": {
+      "all_pairs": {
+        "at_most_half": {
+          "n": 28877,
+          "listen_plus": 13624,
+          "share": 0.4717941614433632
+        },
+        "above_half": {
+          "n": 57474,
+          "listen_plus": 37986,
+          "share": 0.6609249399728573
+        }
+      },
+      "matched_pairs": {
+        "at_most_half": {
+          "n": 10391,
+          "listen_plus": 5457,
+          "share": 0.5251660090462901
+        },
+        "above_half": {
+          "n": 13409,
+          "listen_plus": 8092,
+          "share": 0.6034752777984935
+        }
+      },
+      "matched_users": 1131,
+      "equal_user_deep_minus_shallow_pp": 4.0073378071612185,
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        1.8735815184000457,
+        6.130099551674955
+      ]
+    },
+    "late": {
+      "all_pairs": {
+        "at_most_half": {
+          "n": 8535,
+          "listen_plus": 3929,
+          "share": 0.46033977738722903
+        },
+        "above_half": {
+          "n": 17674,
+          "listen_plus": 11729,
+          "share": 0.6636301912413715
+        }
+      },
+      "matched_pairs": {
+        "at_most_half": {
+          "n": 1898,
+          "listen_plus": 977,
+          "share": 0.5147523709167545
+        },
+        "above_half": {
+          "n": 2013,
+          "listen_plus": 1136,
+          "share": 0.5643318430203677
+        }
+      },
+      "matched_users": 488,
+      "equal_user_deep_minus_shallow_pp": 1.0851191983648858,
+      "valid_repeats": 10000,
+      "skipped_repeats": 0,
+      "ci95_pp": [
+        -2.799786733206616,
+        4.941354038275623
+      ]
+    }
+  },
+  "continuation": {
+    "at_most_half": {
+      "eligible_signals": 23458,
+      "same_artist_start_7d": 3794,
+      "same_artist_start_24h": 1207,
+      "same_artist_listen_plus_7d": 2389,
+      "same_album_start_7d": 789,
+      "same_album_start_24h": 211,
+      "same_album_listen_plus_7d": 436,
+      "median_delay_seconds_observed": {
+        "same_artist": 184467.5,
+        "same_album": 231645.0
+      }
+    },
+    "above_half": {
+      "eligible_signals": 23651,
+      "same_artist_start_7d": 5600,
+      "same_artist_start_24h": 1721,
+      "same_artist_listen_plus_7d": 4417,
+      "same_album_start_7d": 1451,
+      "same_album_start_24h": 315,
+      "same_album_listen_plus_7d": 1030,
+      "median_delay_seconds_observed": {
+        "same_artist": 185645.0,
+        "same_album": 234535.0
+      }
+    }
+  }
+}

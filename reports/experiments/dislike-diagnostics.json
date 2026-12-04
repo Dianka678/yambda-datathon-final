@@ -1,0 +1,391 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "hash_buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "cutoff": 22100000,
+  "horizon_seconds": 604800,
+  "bootstrap_repeats": 10000,
+  "seed": 20261206,
+  "cohort_users": 3441,
+  "eligible_users": 3081,
+  "audit": {
+    "input_rows": 16751879,
+    "recommended_with_artist_and_embedding": 46377,
+    "ambiguous_like_state_bins": 624,
+    "first_bin_conflicts": 2153,
+    "recommended_artist_unmapped_or_multiple": 84
+  },
+  "artist_mapping": {
+    "mapping_rows": 9271906,
+    "sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "catalog_items_single": 9269106,
+    "catalog_items_multiple": 1400
+  },
+  "source": {
+    "groups": [
+      {
+        "n": 233025,
+        "outcomes": 393,
+        "share": 0.001686514322497586
+      },
+      {
+        "n": 482522,
+        "outcomes": 1398,
+        "share": 0.0028972772225929594
+      }
+    ],
+    "standardized_gap_pp": 0.11864327508322262,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      0.04355119630275016,
+      0.2044118469786638
+    ],
+    "strata": {
+      "lt120_lt100": [
+        {
+          "n": 427,
+          "outcomes": 1,
+          "share": 0.00234192037470726
+        },
+        {
+          "n": 740,
+          "outcomes": 1,
+          "share": 0.0013513513513513514
+        }
+      ],
+      "lt120_ge100": [
+        {
+          "n": 11342,
+          "outcomes": 23,
+          "share": 0.002027861047434315
+        },
+        {
+          "n": 23908,
+          "outcomes": 32,
+          "share": 0.0013384641124309855
+        }
+      ],
+      "120_to_lt240_lt100": [
+        {
+          "n": 6474,
+          "outcomes": 6,
+          "share": 0.0009267840593141798
+        },
+        {
+          "n": 7217,
+          "outcomes": 34,
+          "share": 0.004711098794512956
+        }
+      ],
+      "120_to_lt240_ge100": [
+        {
+          "n": 147190,
+          "outcomes": 258,
+          "share": 0.001752836469868877
+        },
+        {
+          "n": 348667,
+          "outcomes": 1053,
+          "share": 0.0030200735945759135
+        }
+      ],
+      "ge240_lt100": [
+        {
+          "n": 2581,
+          "outcomes": 5,
+          "share": 0.0019372336303758234
+        },
+        {
+          "n": 1451,
+          "outcomes": 7,
+          "share": 0.004824259131633356
+        }
+      ],
+      "ge240_ge100": [
+        {
+          "n": 65011,
+          "outcomes": 100,
+          "share": 0.0015382012274845795
+        },
+        {
+          "n": 100539,
+          "outcomes": 271,
+          "share": 0.0026954714091049245
+        }
+      ]
+    }
+  },
+  "artist_unknown_minus_organic": {
+    "groups": [
+      {
+        "n": 133844,
+        "outcomes": 346,
+        "share": 0.002585099070559756
+      },
+      {
+        "n": 202657,
+        "outcomes": 761,
+        "share": 0.003755113319549781
+      }
+    ],
+    "standardized_gap_pp": 0.1078141182309681,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      0.028323797371220504,
+      0.19261100754501034
+    ],
+    "strata": {
+      "lt120_lt100": [
+        {
+          "n": 31,
+          "outcomes": 0,
+          "share": 0.0
+        },
+        {
+          "n": 568,
+          "outcomes": 0,
+          "share": 0.0
+        }
+      ],
+      "lt120_ge100": [
+        {
+          "n": 4731,
+          "outcomes": 9,
+          "share": 0.0019023462270133164
+        },
+        {
+          "n": 11552,
+          "outcomes": 20,
+          "share": 0.0017313019390581717
+        }
+      ],
+      "120_to_lt240_lt100": [
+        {
+          "n": 294,
+          "outcomes": 2,
+          "share": 0.006802721088435374
+        },
+        {
+          "n": 5529,
+          "outcomes": 30,
+          "share": 0.005425935973955507
+        }
+      ],
+      "120_to_lt240_ge100": [
+        {
+          "n": 97263,
+          "outcomes": 277,
+          "share": 0.002847948346236493
+        },
+        {
+          "n": 143276,
+          "outcomes": 546,
+          "share": 0.003810826656243893
+        }
+      ],
+      "ge240_lt100": [
+        {
+          "n": 58,
+          "outcomes": 0,
+          "share": 0.0
+        },
+        {
+          "n": 1109,
+          "outcomes": 6,
+          "share": 0.005410279531109108
+        }
+      ],
+      "ge240_ge100": [
+        {
+          "n": 31467,
+          "outcomes": 58,
+          "share": 0.001843200813550704
+        },
+        {
+          "n": 40623,
+          "outcomes": 159,
+          "share": 0.003914038844989292
+        }
+      ]
+    },
+    "profile_groups": {
+      "organic_history": {
+        "n": 133844,
+        "dislikes": 346,
+        "share": 0.002585099070559756
+      },
+      "recommendation_only": {
+        "n": 145937,
+        "dislikes": 290,
+        "share": 0.0019871588425142356
+      },
+      "unfamiliar": {
+        "n": 202657,
+        "dislikes": 761,
+        "share": 0.003755113319549781
+      }
+    }
+  },
+  "audio_low_minus_high": {
+    "groups": [
+      {
+        "n": 8426,
+        "outcomes": 28,
+        "share": 0.003323047709470686
+      },
+      {
+        "n": 8426,
+        "outcomes": 37,
+        "share": 0.004391170187514835
+      }
+    ],
+    "standardized_gap_pp": 0.12681762843409367,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      -0.10069558043178099,
+      0.37294279402425246
+    ],
+    "strata": {
+      "lt120_no_prior_organic": [
+        {
+          "n": 143,
+          "outcomes": 0,
+          "share": 0.0
+        },
+        {
+          "n": 351,
+          "outcomes": 2,
+          "share": 0.005698005698005698
+        }
+      ],
+      "lt120_prior_organic": [
+        {
+          "n": 106,
+          "outcomes": 1,
+          "share": 0.009433962264150943
+        },
+        {
+          "n": 100,
+          "outcomes": 1,
+          "share": 0.01
+        }
+      ],
+      "120_to_lt240_no_prior_organic": [
+        {
+          "n": 3760,
+          "outcomes": 16,
+          "share": 0.00425531914893617
+        },
+        {
+          "n": 3900,
+          "outcomes": 15,
+          "share": 0.0038461538461538464
+        }
+      ],
+      "120_to_lt240_prior_organic": [
+        {
+          "n": 2558,
+          "outcomes": 9,
+          "share": 0.003518373729476153
+        },
+        {
+          "n": 1696,
+          "outcomes": 8,
+          "share": 0.0047169811320754715
+        }
+      ],
+      "ge240_no_prior_organic": [
+        {
+          "n": 1094,
+          "outcomes": 2,
+          "share": 0.0018281535648994515
+        },
+        {
+          "n": 1536,
+          "outcomes": 8,
+          "share": 0.005208333333333333
+        }
+      ],
+      "ge240_prior_organic": [
+        {
+          "n": 765,
+          "outcomes": 0,
+          "share": 0.0
+        },
+        {
+          "n": 843,
+          "outcomes": 3,
+          "share": 0.0035587188612099642
+        }
+      ]
+    },
+    "profile_groups": {
+      "high_similarity": {
+        "n": 8426,
+        "dislikes": 28,
+        "share": 0.003323047709470686
+      },
+      "middle": {
+        "n": 8425,
+        "dislikes": 27,
+        "share": 0.003204747774480712
+      },
+      "low_similarity": {
+        "n": 8426,
+        "dislikes": 37,
+        "share": 0.004391170187514835
+      }
+    },
+    "similarity_terciles": [
+      0.3512380123138426,
+      0.569682240486145
+    ],
+    "sample_items": 786432,
+    "row_groups": [
+      4,
+      14,
+      24
+    ],
+    "sample_sha256": "d503beb41d7d6635da14c48862cfe78e1ad70b440eb478725be47f1a418300cb",
+    "profile_users": 1210
+  }
+}

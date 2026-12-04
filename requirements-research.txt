@@ -1,0 +1,3 @@
+-r requirements-d0.txt
+numpy==2.2.6
+matplotlib==3.10.3

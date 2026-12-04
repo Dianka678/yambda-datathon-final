@@ -1,0 +1,170 @@
+{
+  "status": "audit_completed",
+  "data_revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "source_path": "flat/50m/multi_event.parquet",
+  "source_hash": {
+    "algorithm": "sha256",
+    "value": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+    "verified_against_expected": true
+  },
+  "source_bytes": 384465869,
+  "schema": [
+    {
+      "name": "uid",
+      "arrow_type": "uint32",
+      "nullable": true,
+      "parquet_physical_type": "INT32",
+      "parquet_logical_type": "Int(bitWidth=32, isSigned=false)"
+    },
+    {
+      "name": "timestamp",
+      "arrow_type": "uint32",
+      "nullable": true,
+      "parquet_physical_type": "INT32",
+      "parquet_logical_type": "Int(bitWidth=32, isSigned=false)"
+    },
+    {
+      "name": "item_id",
+      "arrow_type": "uint32",
+      "nullable": true,
+      "parquet_physical_type": "INT32",
+      "parquet_logical_type": "Int(bitWidth=32, isSigned=false)"
+    },
+    {
+      "name": "is_organic",
+      "arrow_type": "uint8",
+      "nullable": true,
+      "parquet_physical_type": "INT32",
+      "parquet_logical_type": "Int(bitWidth=8, isSigned=false)"
+    },
+    {
+      "name": "played_ratio_pct",
+      "arrow_type": "uint16",
+      "nullable": true,
+      "parquet_physical_type": "INT32",
+      "parquet_logical_type": "Int(bitWidth=16, isSigned=false)"
+    },
+    {
+      "name": "track_length_seconds",
+      "arrow_type": "uint32",
+      "nullable": true,
+      "parquet_physical_type": "INT32",
+      "parquet_logical_type": "Int(bitWidth=32, isSigned=false)"
+    },
+    {
+      "name": "event_type",
+      "arrow_type": "dictionary<values=string, indices=uint32, ordered=0>",
+      "nullable": true,
+      "parquet_physical_type": "BYTE_ARRAY",
+      "parquet_logical_type": "String"
+    }
+  ],
+  "row_groups": 183,
+  "timestamp_unit": "5-second source bins per the Yambda dataset card",
+  "timestamp_unit_reference": "https://huggingface.co/datasets/yandex/yambda/blob/eb2b2586d41846153dfb8d0fd7f63e9509fb5b21/README.md",
+  "file_profile": {
+    "timestamp_min": 0,
+    "timestamp_max": 26000000,
+    "rows": 47790449,
+    "missing_timestamp_rows": 0,
+    "negative_timestamp_rows": 0,
+    "early_rows": 38200039,
+    "late_rows": 9590410
+  },
+  "cutoff_exclusive": 22100000,
+  "batch_size": 65536,
+  "rss_threshold_mib": 1024,
+  "git_commit": null,
+  "script_sha256": "22d48a5d4a9617f1eb087acd6c1c6d10656d9edec0eedb60a2586fe420626812",
+  "python": "3.14.10",
+  "pyarrow": "22.0.0",
+  "command": "python scripts/d0_parquet_audit.py --input data/flat/50m/multi_event.parquet --revision eb2b2586d41846153dfb8d0fd7f63e9509fb5b21 --expected-sha256 b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d --cohort 1 --output data/d0-replay-1pct --cutoff 22100000 --batch-size 65536 --max-rss-mib 1024",
+  "started_at_utc": "2026-11-29T21:40:36.949625+00:00",
+  "sample_rule": "int(SHA256(str(uid).encode(\"ascii\")).hexdigest(), 16) % 100 == 0",
+  "cohort_percent": 1,
+  "cohort_counts": {
+    "missing_uid_rows": 0,
+    "negative_uid_rows": 0,
+    "early_invalid_uid_rows": 0,
+    "sampled_rows": 590351,
+    "users": 10000,
+    "sampled_users": 110,
+    "early_sampled_users": 105,
+    "early_sampled_rows": 478454,
+    "early_invalid_item_rows": 0,
+    "sampled_missing_timestamp_rows": 0,
+    "sampled_negative_timestamp_rows": 0,
+    "sampled_undated_listen_rows": 0,
+    "sampled_undated_listen_invalid_item_rows": 0,
+    "late_sampled_rows": 111897,
+    "early_unknown_event_type_rows": 0,
+    "early_missing_source_rows": 0,
+    "early_invalid_source_rows": 0
+  },
+  "history_and_early_window": {
+    "start_inclusive": 0,
+    "end_exclusive": 22100000
+  },
+  "late_window": {
+    "start_inclusive": 22100000,
+    "outcomes_examined": false
+  },
+  "window_cuts": [
+    7366666,
+    14733333
+  ],
+  "length_segments_seconds": {
+    "lt120": "0 < length < 120",
+    "120_to_lt240": "120 <= length < 240",
+    "ge240": "240 <= length",
+    "zero_or_unknown": "zero, missing, negative or non-finite length"
+  },
+  "early_event_type_levels": [
+    {
+      "value": "dislike",
+      "rows": 970
+    },
+    {
+      "value": "like",
+      "rows": 6244
+    },
+    {
+      "value": "listen",
+      "rows": 468774
+    },
+    {
+      "value": "undislike",
+      "rows": 121
+    },
+    {
+      "value": "unlike",
+      "rows": 2345
+    }
+  ],
+  "early_is_organic_levels": [
+    {
+      "value": 0,
+      "rows": 221784
+    },
+    {
+      "value": 1,
+      "rows": 256670
+    }
+  ],
+  "tie_policy": "exclude all ties at minimum timestamp, including identical rows",
+  "duplicate_policy": "count extra copies across batches by all original columns; nulls equal nulls, NaNs equal NaNs, signed zeroes equal; do not remove rows",
+  "duplicate_columns": [
+    "uid",
+    "item_id",
+    "timestamp",
+    "event_type",
+    "is_organic",
+    "played_ratio_pct",
+    "track_length_seconds"
+  ],
+  "eligibility_policy": "minimum dated listen before cutoff, valid uid and item_id, flag 0 or 1, finite nonnegative ratio; ties and undated listen history excluded; length audited separately; Listen+ is strictly greater than 50",
+  "memory_strategy": "one batch plus exact cohort state in memory; no disk spill",
+  "peak_rss_bytes": 337674240,
+  "elapsed_seconds": 2.787726875001681,
+  "csv_output_bytes": 12949
+}

@@ -1,0 +1,280 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "file_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "cohort_users": 3441,
+  "hash_buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "artist_mapping": {
+    "mapping_rows": 9271906,
+    "sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "catalog_items_single": 9269106,
+    "catalog_items_multiple": 1400
+  },
+  "album_mapping": {
+    "mapping_rows": 9651644,
+    "sha256": "559b6576063d96280414574b32292eee7b47ee0b9f2952cb3ae670a5d19125e4",
+    "catalog_items_single": 8075971,
+    "catalog_items_multiple": 577812
+  },
+  "audio_sample_sha256": "d503beb41d7d6635da14c48862cfe78e1ad70b440eb478725be47f1a418300cb",
+  "audio_track_count": 786432,
+  "audio_row_groups": [
+    4,
+    14,
+    24
+  ],
+  "delay_hours": [
+    1,
+    6,
+    24,
+    72,
+    168
+  ],
+  "timing": {
+    "at_most_half": {
+      "eligible_signals": 23458,
+      "same_artist": {
+        "cumulative_counts": [
+          361,
+          634,
+          1207,
+          2334,
+          3794
+        ],
+        "median_seconds_among_observed": 184467.5
+      },
+      "same_album": {
+        "cumulative_counts": [
+          56,
+          101,
+          211,
+          442,
+          789
+        ],
+        "median_seconds_among_observed": 231645.0
+      }
+    },
+    "above_half": {
+      "eligible_signals": 23651,
+      "same_artist": {
+        "cumulative_counts": [
+          307,
+          755,
+          1721,
+          3457,
+          5600
+        ],
+        "median_seconds_among_observed": 185645.0
+      },
+      "same_album": {
+        "cumulative_counts": [
+          41,
+          113,
+          315,
+          791,
+          1451
+        ],
+        "median_seconds_among_observed": 234535.0
+      }
+    }
+  },
+  "delay_audit": {
+    "input_rows": 16751879,
+    "exact_duplicate_listen_copies": 90472,
+    "conflicting_item_bins": 113310
+  },
+  "audio": {
+    "audit": {
+      "coherent_contexts": 18929,
+      "observed_context_shifts": 966,
+      "shifts_with_recommendation_start": 286,
+      "shifts_with_other_start": 232,
+      "shifts_with_old_start": 97,
+      "shifts_with_new_start": 132
+    },
+    "users_with_starts_after_shift": 189,
+    "starts_after_shift": {
+      "old_context": {
+        "n": 195,
+        "listen_plus": 143,
+        "share": 0.7333333333333333
+      },
+      "new_context": {
+        "n": 349,
+        "listen_plus": 253,
+        "share": 0.7249283667621776
+      },
+      "other": {
+        "n": 863,
+        "listen_plus": 618,
+        "share": 0.7161066048667439
+      }
+    },
+    "starts_after_shift_by_time": {
+      "through_30m": {
+        "old_context": {
+          "n": 5,
+          "listen_plus": 3,
+          "share": 0.6
+        },
+        "new_context": {
+          "n": 17,
+          "listen_plus": 9,
+          "share": 0.5294117647058824
+        },
+        "other": {
+          "n": 45,
+          "listen_plus": 22,
+          "share": 0.4888888888888889
+        }
+      },
+      "30m_to_6h": {
+        "old_context": {
+          "n": 55,
+          "listen_plus": 41,
+          "share": 0.7454545454545455
+        },
+        "new_context": {
+          "n": 147,
+          "listen_plus": 109,
+          "share": 0.7414965986394558
+        },
+        "other": {
+          "n": 278,
+          "listen_plus": 216,
+          "share": 0.7769784172661871
+        }
+      },
+      "6h_to_24h": {
+        "old_context": {
+          "n": 135,
+          "listen_plus": 99,
+          "share": 0.7333333333333333
+        },
+        "new_context": {
+          "n": 185,
+          "listen_plus": 135,
+          "share": 0.7297297297297297
+        },
+        "other": {
+          "n": 540,
+          "listen_plus": 380,
+          "share": 0.7037037037037037
+        }
+      }
+    },
+    "paired_users": 33,
+    "equal_user_old_minus_new_pp": 0.9632034632034621,
+    "valid_repeats": 10000,
+    "skipped_repeats": 0,
+    "ci95_pp": [
+      -12.824765512265511,
+      15.23088023088023
+    ],
+    "last_context_age": {
+      "through_1h": {
+        "low": {
+          "n": 1263,
+          "listen_plus": 516,
+          "share": 0.4085510688836104
+        },
+        "middle": {
+          "n": 389,
+          "listen_plus": 154,
+          "share": 0.39588688946015427
+        },
+        "high": {
+          "n": 803,
+          "listen_plus": 402,
+          "share": 0.5006226650062267
+        }
+      },
+      "1h_to_6h": {
+        "low": {
+          "n": 2986,
+          "listen_plus": 2096,
+          "share": 0.7019423978566645
+        },
+        "middle": {
+          "n": 984,
+          "listen_plus": 663,
+          "share": 0.6737804878048781
+        },
+        "high": {
+          "n": 1876,
+          "listen_plus": 1310,
+          "share": 0.6982942430703625
+        }
+      },
+      "6h_to_24h": {
+        "low": {
+          "n": 7509,
+          "listen_plus": 5189,
+          "share": 0.691037421760554
+        },
+        "middle": {
+          "n": 2292,
+          "listen_plus": 1557,
+          "share": 0.6793193717277487
+        },
+        "high": {
+          "n": 3980,
+          "listen_plus": 2718,
+          "share": 0.6829145728643216
+        }
+      },
+      "24h_to_72h": {
+        "low": {
+          "n": 18023,
+          "listen_plus": 12464,
+          "share": 0.6915607834433779
+        },
+        "middle": {
+          "n": 4893,
+          "listen_plus": 3252,
+          "share": 0.6646229307173513
+        },
+        "high": {
+          "n": 8329,
+          "listen_plus": 5617,
+          "share": 0.6743906831552408
+        }
+      }
+    }
+  }
+}
