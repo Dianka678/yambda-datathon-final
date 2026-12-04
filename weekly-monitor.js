@@ -12,17 +12,31 @@
   const all = (week) => (week.recommendation?.n_events ?? 0) + (week.organic?.n_events ?? 0);
   const change = (value) => `${value > 0 ? '+' : ''}${value.toLocaleString('ru-RU', { maximumFractionDigits: 1 })} п. п.`;
 
-  function weekSummary(index) {
+  function weekChanges(index) {
     const current = byWeek.get(index);
     const previous = byWeek.get(index - 1);
     if (!current || !previous || [current, previous].some((week) =>
-      !week.organic || !week.recommendation || Object.values(week).some((row) => row.is_partial_week))) {
+      !week.organic?.n_events || !week.recommendation?.n_events || Object.values(week).some((row) => row.is_partial_week))) return null;
+    const organic = (week) => week.organic.n_events / all(week);
+    const depth = (week) => week.recommendation.n_listen_plus / week.recommendation.n_events;
+    return { organic: 100 * (organic(current) - organic(previous)), depth: 100 * (depth(current) - depth(previous)) };
+  }
+
+  const flagged = new Set([...byWeek.keys()].filter((index) => {
+    const delta = weekChanges(index);
+    return delta && delta.organic > 0 && delta.depth < 0;
+  }));
+
+  function weekSummary(index) {
+    const delta = weekChanges(index);
+    const summary = find('monitor-summary');
+    summary.classList.toggle('signal-highlight', flagged.has(index));
+    if (!delta) {
       find('monitor-summary').textContent = 'Сравнение с предыдущей неделей показываем, когда обе недели полные и доступны оба источника.';
       return;
     }
-    const organic = (week) => week.organic.n_events / all(week);
-    const depth = (week) => week.recommendation.n_listen_plus / week.recommendation.n_events;
-    find('monitor-summary').textContent = `К предыдущей неделе: доля самостоятельных стартов ${change(100 * (organic(current) - organic(previous)))}; глубина рекомендаций ${change(100 * (depth(current) - depth(previous)))}`;
+    const prefix = flagged.has(index) ? 'Точка для разбора. ' : '';
+    summary.textContent = `${prefix}К предыдущей неделе доля самостоятельных стартов изменилась на ${change(delta.organic)}, доля глубоких стартов из рекомендаций — на ${change(delta.depth)}`;
   }
 
   function render() {
@@ -31,10 +45,21 @@
     find('monitor-description').textContent = mix ? 'Делим первые старты каждого источника на сумму стартов обоих источников за неделю.'
       : 'Для каждого источника делим глубокие первые старты на все его первые старты за неделю.';
     const display = mix ? rows.map((row) => ({ ...row, n_listen_plus: row.n_events, n_events: all(byWeek.get(row.week_index)) })) : rows;
-    window.YambdaCharts.renderWeeks(display, weekSummary);
+    window.YambdaCharts.renderWeeks(display, weekSummary, flagged);
   }
 
   find('weekly').hidden = false;
   find('weekly-mode').addEventListener('change', render);
   render();
+  const latest = Math.max(...flagged);
+  if (Number.isFinite(latest)) {
+    const button = find('latest-week-signal');
+    button.textContent = `Открыть последнюю отмеченную неделю · ${latest + 1}`;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const choice = find('week-choice');
+      choice.value = String(latest);
+      choice.dispatchEvent(new Event('change'));
+    });
+  }
 })();
