@@ -12,13 +12,14 @@
 <body>
   <header class="topbar"><div class="frame topbar-inner">
     <a class="brand" href="#top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Yambda <span>Datathon</span></a>
-    <nav aria-label="Разделы"><a href="#depth">Глубина</a><a href="#experiment">Эксперимент</a><a href="#method">Метод</a></nav>
+    <nav aria-label="Разделы"><a href="#depth">Глубина</a><a href="#experiment">Сигнал и A/B</a><a href="#method">Метод</a></nav>
   </div></header>
   <main class="frame" id="top">
     <section class="intro" aria-labelledby="title">
       <div><p class="eyebrow">YAMBDA 50M · ПЕРВОЕ НАБЛЮДАЕМОЕ ПРОСЛУШИВАНИЕ</p>
         <h1 id="title">Как слушают<br>новые для себя треки</h1>
         <p class="intro-copy">Сравниваем глубину уже начатых рекомендаций и самостоятельных прослушиваний. Listen+ означает, что человек прослушал больше половины трека.</p>
+        <a class="intro-link" href="#experiment">Как это привело к идее A/B-теста <span aria-hidden="true">↓</span></a>
       </div>
       <form class="filters" aria-label="Фильтры главного сравнения">
         <label for="period">Период</label><select id="period"><option value="late">Позднее окно</option><option value="early">Раннее окно</option><option value="overall">Весь период</option></select>
@@ -38,12 +39,37 @@
       </div>
     </section>
     <section id="experiment" class="section" aria-labelledby="experiment-title">
-      <div class="heading"><div><h2 id="experiment-title">Что проверить в рекомендациях</h2><p>Отдельные когорты H16 и H19. Фильтры выше действуют на H1 и графики длины.</p></div></div>
+      <div class="heading product-heading"><div>
+        <h2 id="experiment-title">Что происходит, когда в рекомендациях появляется артист, которого слушатель уже выбирал сам?</h2>
+        <p>Сравнили глубину прослушивания, затем проверили, как один слот для недавно выбранного артиста меняет список рекомендаций.</p>
+      </div></div>
       <div class="signals">
-        <article class="card accent"><p class="eyebrow">H16 · НАБЛЮДАЕМЫЙ СИГНАЛ</p><strong id="artist-value" class="number"></strong><h3>Ранее выбранный артист</h3><p id="artist-detail" class="muted"></p></article>
-        <article class="card"><p class="eyebrow">H19 · ОФЛАЙН-ПРОВЕРКА</p><strong id="slot-value" class="number compact"></strong><h3>Дни со свежим артистом в топ‑3</h3><p id="slot-detail" class="muted"></p></article>
-        <article class="card proposal"><p class="eyebrow">СЛЕДУЮЩИЙ ТЕСТ</p><h3>Один слот другому треку артиста</h3><p>Проверить, чаще ли слушатель начнёт другой трек за 24 часа после самостоятельного выбора. Следить за глубиной, дизлайками и разнообразием.</p></article>
+        <article class="card accent evidence">
+          <p class="eyebrow">H16 · ЧТО УВИДЕЛИ В ИСТОРИИ</p>
+          <h3>Ранее выбранных артистов слушали глубже</h3>
+          <strong id="artist-value" class="number"></strong>
+          <p id="artist-detail" class="muted"></p>
+          <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/weekly-adaptation.md#h16--как-слушают-знакомых-по-самостоятельному-выбору-артистов">Как сравнивали H16</a>
+        </article>
+        <article class="card evidence">
+          <p class="eyebrow">H19 · ЧТО СДЕЛАЛИ ОФЛАЙН</p>
+          <h3>Отдали один из трёх слотов другому треку артиста</h3>
+          <strong id="slot-value" class="number compact"></strong>
+          <p id="slot-detail" class="muted"></p>
+          <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/artist-slot.md">Как собирали топ‑3</a>
+        </article>
+        <article class="card proposal">
+          <p class="eyebrow">ПРЕДЛАГАЕМЫЙ A/B-ТЕСТ</p>
+          <h3>Поможет ли более ранняя рекомендация продолжить слушать артиста?</h3>
+          <p class="ab-intro">После самостоятельного выбора артиста можно поднять один другой его трек в ближайшую тройку рекомендаций.</p>
+          <dl class="ab-plan">
+            <div><dt>Что сравним</dt><dd>Обычная выдача и выдача с одним слотом для другого трека артиста.</dd></div>
+            <div><dt>Что измерим за 24 часа</dt><dd>Как часто после самостоятельного выбора слушатель начинает другой трек этого артиста из рекомендаций. Случаи без старта остаются в расчёте.</dd></div>
+            <div><dt>За чем проследим</dt><dd>Глубина прослушивания, дизлайки и разнообразие артистов.</dd></div>
+          </dl>
+        </article>
       </div>
+      <p class="evidence-note">H16 и H19 используют отдельные выборки. Фильтры периода и длины выше меняют только сравнение H1.</p>
     </section>
     <footer id="method" class="section method"><h2>Как читать данные</h2><p>Первое событие ищем во всей доступной истории пары «пользователь–трек». При совпадении в первом 5-секундном бине пара исключается из H1. Окна разделены на отметке 22 100 000 относительных секунд. Расчётное время — длина, умноженная на процент трека.</p><p>Yambda фиксирует старты. Для оценки влияния изменённой выдачи нужны показы и рандомизированный эксперимент.</p><p id="release" class="release"></p></footer>
   </main>
