@@ -7,7 +7,7 @@
   <title>Рекомендации после самостоятельного выбора · Yambda</title>
   <link rel="stylesheet" href="style.css?v=shared-theme">
   <link rel="stylesheet" href="artist.css?v=shared-theme">
-  <link rel="stylesheet" href="model.css?v=weekly-forecast">
+  <link rel="stylesheet" href="model.css?v=compact">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
@@ -17,7 +17,7 @@
   <script defer src="transitions.js?v=weekly-journey"></script>
   <script defer src="transition-chart.js?v=shared-theme"></script>
   <script defer src="model-data.js?v=weekly-forecast"></script>
-  <script defer src="model-chart.js?v=weekly-forecast"></script>
+  <script defer src="model-chart.js?v=compact"></script>
   <script defer src="dashboard-layout.js?v=model-link"></script>
 </head>
 <body>
@@ -139,7 +139,6 @@
           <p class="ml-axis-label" id="ml-week-y"></p>
           <canvas id="ml-timeline" aria-label="Фактические данные и два прогноза по неделям" role="img"></canvas>
           <p class="ml-axis-label ml-axis-x">Неделя теста</p>
-          <details class="ml-detail"><summary>Точные числа по неделям</summary><div id="ml-week-values" class="metric-table week-table"></div></details>
         </article>
         <article class="ml-card">
           <h3>Ошибка прогноза</h3>
@@ -161,20 +160,9 @@
         <article class="ml-card">
           <h3>Модели и признаки</h3>
           <div id="ml-models" class="ml-models"></div>
-          <details class="ml-detail"><summary>Все метрики моделей</summary><div id="ml-metrics" class="metric-table week-table"></div>
-            <p>ROC-AUC показывает, как модель различает два исхода. AP показывает, насколько высоко она ставит случаи, когда событие произошло. Для обеих метрик больше — лучше.</p>
-          </details>
+          <p id="ml-signal" class="ml-signal muted"></p>
         </article>
       </div>
-      <details class="ml-detail ml-extra" id="ml-calibration-details">
-        <summary>Дополнительно · калибровка прогнозов</summary>
-        <div class="ml-legend" id="ml-legend"></div>
-        <p class="muted">Точки объединяют группы от 100 прогнозов. Пунктир показывает, где вероятность совпала с фактической долей.</p>
-        <p class="ml-axis-label">Фактически произошло, %</p>
-        <canvas id="ml-calibration" aria-label="Фактическая доля против предсказанной вероятности" role="img"></canvas>
-        <p class="ml-axis-label ml-axis-x">Предсказанная вероятность, %</p>
-        <details class="ml-detail"><summary>Точные числа калибровки</summary><div id="ml-cal-values" class="metric-table week-table"></div></details>
-      </details>
       <a class="evidence-link" id="ml-method" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/docs/ml.md">Как проверяли модели</a>
     </section>
     </details>
