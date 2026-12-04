@@ -31,54 +31,33 @@
       question: 'Прослушает ли человек больше половины уже начатого рекомендованного трека?',
       axis: 'Прослушали больше половины, %',
       variants: {
-        constant: ['Одна вероятность для всех', 'Средняя доля глубоких прослушиваний на обучении.'],
-        without: ['Без времени между стартами', 'Переобучили CatBoost без этого интервала. Остальные признаки истории слушателя и трека сохранили.'],
-        with: ['С временем между стартами', 'CatBoost знает, сколько прошло от предыдущего запуска музыки до текущего. Например, старты в 12:00 и 12:03 дают 3 минуты, даже если всё это время звучала музыка.'],
-        logistic: ['Логистическая регрессия', 'Те же расширенные признаки истории слушателя и трека.'],
-        core: ['CatBoost · базовые признаки', 'Время с последнего старта, число стартов слушателя и трека за 30 суток.'],
+        constant: ['Средняя доля на обучении', 'Один прогноз для всех'],
+        without: ['Без времени между стартами', 'CatBoost без интервала между запусками.'],
+        with: ['С временем между стартами', 'История слушателя и трека. Помогло время от предыдущего запуска до текущего.'],
+        logistic: ['Логистическая регрессия', 'История слушателя и трека за сутки, неделю и месяц.'],
       },
+      summary: [['constant', 'Базовый прогноз'], ['logistic', 'Логистическая регрессия'], ['with', 'CatBoost']],
+      signal: 'Свежий самостоятельный выбор и сдвиг источников не улучшили прогноз глубины в отдельной проверке.',
       source: 'docs/ml.md',
     },
     retention: {
       question: 'Включит ли человек музыку в следующие сутки после активного дня?',
       axis: 'Вернулись слушать музыку, %',
       variants: {
-        constant: ['Одна вероятность для всех', 'Средняя доля возвратов на обучении.'],
-        without: ['Без истории за неделю', 'Логистическая регрессия. Время с последнего старта до конца суток и активность за сутки, 1 и 6 часов.'],
-        with: ['С историей за неделю', 'Та же модель. Добавили число стартов и число активных дней за 7 суток.'],
+        constant: ['Средняя доля на обучении', 'Один прогноз для всех'],
+        without: ['Без истории за неделю', 'Давность последнего старта и активность за сутки, 1 и 6 часов.'],
+        with: ['С историей за неделю', 'Добавили число стартов и число активных дней за 7 суток.'],
       },
+      summary: [['constant', 'Базовый прогноз'], ['without', 'Логрег без истории за неделю'], ['with', 'Логрег с историей за неделю']],
+      signal: 'Помогла недельная активность. Свежий самостоятельный выбор отдельно не дал убедительного улучшения.',
       source: 'reports/retention.md',
     },
   };
   const controls = [...find('ml-switch').querySelectorAll('button')];
   let active = location.hash === '#retention' ? 'retention' : 'depth';
 
-  function table(heading, rows) {
-    const grid = make('table');
-    const head = make('thead');
-    const title = make('tr');
-    for (const label of heading) {
-      const cell = make('th', label);
-      cell.scope = 'col';
-      title.append(cell);
-    }
-    head.append(title);
-    const body = make('tbody');
-    for (const row of rows) {
-      const line = make('tr');
-      row.forEach((value, index) => {
-        const cell = make(index ? 'td' : 'th', value);
-        if (!index) cell.scope = 'row';
-        line.append(cell);
-      });
-      body.append(line);
-    }
-    grid.append(head, body);
-    return grid;
-  }
-
-  function chart(id, lines, xTicks, yTicks, diagonal) {
-    const canvas = find(id);
+  function chart(lines, xTicks, yTicks) {
+    const canvas = find('ml-timeline');
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -101,11 +80,6 @@
     }
     ctx.textAlign = 'center';
     for (const tick of xTicks) ctx.fillText(String(tick), x(tick), b + 14);
-    if (diagonal) {
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = colors.constant;
-      ctx.beginPath(); ctx.moveTo(l, b); ctx.lineTo(r, t); ctx.stroke();
-      ctx.setLineDash([]);
-    }
     for (const { color, points, fill, dashed } of lines) {
       if (fill && points.length) {
         ctx.fillStyle = fill;
@@ -129,23 +103,16 @@
 
   function draw() {
     const info = data[active];
-    const axes = [0, 25, 50, 75, 100];
-    chart('ml-calibration', ['constant', 'without', 'with'].map((key) => ({
-      color: colors[key],
-      points: info.models[key].calibration.filter((row) => row.n >= 100).map((row) => [
-        row.mean_probability * 100, row.observed_share * 100,
-      ]),
-    })), axes, axes, true);
     const names = [['actual_pct', 'actual'], ['without_pct', 'without'], ['with_pct', 'with']];
     const all = info.weeks.flatMap((week) => names.map(([key]) => week[key]));
     const low = Math.floor(Math.min(...all) / 5) * 5;
     const high = Math.ceil(Math.max(...all) / 5) * 5;
     const ticks = Array.from({ length: Math.max(2, (high - low) / 5 + 1) }, (_, i) => low + i * 5);
-    chart('ml-timeline', names.map(([value, key]) => ({
+    chart(names.map(([value, key]) => ({
       color: colors[key], fill: key === 'actual' ? theme('actual-soft') : null,
       dashed: key === 'without',
       points: info.weeks.map((row) => [row.week, row[value]]),
-    })), info.weeks.map((row) => row.week), ticks, false);
+    })), info.weeks.map((row) => row.week), ticks);
   }
 
   function matrix(info) {
@@ -192,14 +159,13 @@
 
   function render() {
     const info = data[active];
-    const { question, axis, variants, source } = descriptions[active];
+    const { question, axis, variants, summary, signal, source } = descriptions[active];
     controls.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.model === active)));
     find('ml-question').textContent = question;
     find('ml-context').textContent = `Поздний тест · ${fmt(info.n, 0)} прогнозов. Каждая точка — доля за одну неделю.`;
     find('ml-week-y').textContent = axis;
     find('ml-method').href = `https://github.com/Dianka678/yambda-datathon-final/blob/main/${source}`;
     const keys = ['constant', 'without', 'with'];
-    find('ml-legend').replaceChildren(...legend(keys.map((key) => [key, variants[key][0]])));
     const max = Math.max(...keys.map((key) => info.models[key].brier));
     find('ml-errors').replaceChildren(...keys.map((key) => {
       const value = info.models[key].brier;
@@ -212,32 +178,29 @@
       row.append(make('span', variants[key][0]), make('strong', fmt(value, 5)), bar);
       return row;
     }));
-    find('ml-models').replaceChildren(...['without', 'with'].map((key) => {
+    find('ml-models').replaceChildren(...summary.map(([key, title]) => {
       const item = make('div', undefined, 'ml-model');
-      const [title, copy] = variants[key];
-      item.append(make('strong', title), make('p', copy));
+      const heading = make('div', undefined, 'ml-model-heading');
+      const stats = make('div', undefined, 'ml-model-stats');
+      const model = info.models[key];
+      stats.append(make('span', `ROC-AUC ${fmt(model.roc_auc, 3)}`), make('span', `Brier ${fmt(model.brier, 5)}`));
+      heading.append(make('strong', title), stats);
+      const detail = key === 'constant'
+        ? `${fmt(model.calibration[0].mean_probability * 100, 2)}% · средняя доля на обучении.` : variants[key][1];
+      item.append(heading, make('p', detail));
       return item;
     }));
-    find('ml-metrics').replaceChildren(table(['Вариант', 'Ошибка ↓', 'ROC-AUC ↑', 'AP ↑', 'Признаки'],
-      Object.entries(variants).map(([key, [label, copy]]) => [
-        label, fmt(info.models[key].brier, 5), fmt(info.models[key].roc_auc, 3), fmt(info.models[key].average_precision, 3), copy,
-      ])));
+    find('ml-signal').textContent = signal;
     find('ml-matrix').replaceChildren(matrix(info.correlations));
     find('ml-feature-key').replaceChildren(...info.correlations.features.map((key) => {
       const [short, full] = features[key];
       return make('p', `${short} · ${full}`);
     }));
-    find('ml-cal-values').replaceChildren(table(['Вариант', 'Прогноз, %', 'Факт, %', 'Эпизодов'],
-      keys.flatMap((key) => info.models[key].calibration.map((row) => [
-        variants[key][0], fmt(row.mean_probability * 100), fmt(row.observed_share * 100), fmt(row.n, 0),
-      ]))));
     find('ml-timeline-legend').replaceChildren(...legend([
       ['actual', 'Факт'], ['without', variants.without[0]], ['with', variants.with[0]],
     ]));
-    find('ml-week-values').replaceChildren(table(['Неделя', 'Факт, %', `${variants.without[0]}, %`, `${variants.with[0]}, %`],
-      info.weeks.map((row) => [
-        String(row.week) + (row.partial || row.days < 7 ? ' · неполная' : ''), fmt(row.actual_pct), fmt(row.without_pct), fmt(row.with_pct),
-      ])));
+    find('ml-timeline').setAttribute('aria-description', info.weeks.map((row) =>
+      `Неделя ${row.week}. Факт ${fmt(row.actual_pct)}%, ${variants.without[0]} ${fmt(row.without_pct)}%, ${variants.with[0]} ${fmt(row.with_pct)}%.`).join(' '));
     draw();
   }
 
@@ -252,7 +215,7 @@
     }
   });
   const observer = new ResizeObserver(draw);
-  ['ml-calibration', 'ml-timeline'].forEach((id) => observer.observe(find(id)));
+  observer.observe(find('ml-timeline'));
   find('retention').hidden = false;
   render();
 })();
