@@ -6,12 +6,13 @@
   <meta name="description" content="Как слушатели возвращаются к артистам, которых выбрали самостоятельно">
   <title>Интерес к артисту · Yambda</title>
   <link rel="stylesheet" href="style.css?v=retention">
-  <link rel="stylesheet" href="artist.css?v=retention">
+  <link rel="stylesheet" href="artist.css?v=weekly-artist">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
-  <script defer src="charts.js?v=retention"></script>
-  <script defer src="weekly-monitor.js?v=retention"></script>
+  <script defer src="charts.js?v=weekly-artist"></script>
+  <script defer src="weekly-artist-data.js"></script>
+  <script defer src="weekly-monitor.js?v=weekly-artist"></script>
   <script defer src="transitions.js"></script>
   <script defer src="transition-chart.js?v=retention"></script>
   <script defer src="retention-data.js"></script>
@@ -52,14 +53,21 @@
             <label>Неделя <select id="week-choice" aria-controls="week-focus"></select></label></div>
         </div>
         <div class="legend monitor-legend"><span><i class="rec"></i>Рекомендации</span><span><i class="org"></i>Самостоятельный выбор</span></div>
-        <canvas id="weekly-chart" aria-label="Сравнение по относительным неделям" role="img"></canvas>
+        <canvas id="weekly-chart" aria-label="Сравнение по относительным неделям. Жёлтые точки можно выбрать на графике или в списке недель." role="img"></canvas>
         <div id="week-focus" class="week-focus" aria-live="polite"></div>
         <p class="muted" id="week-note"></p>
         <p id="monitor-summary" class="artist-note monitor-summary" aria-live="polite"></p>
         <button id="latest-week-signal" class="signal-button" type="button" hidden></button>
         <details class="week-table"><summary>Точные числа по неделям</summary><div id="week-table"></div></details>
       </article>
-      <p class="artist-note">Жёлтым отмечены полные недели, когда доля самостоятельных стартов выросла, а доля глубоких стартов из рекомендаций упала. Сравниваем с предыдущей полной неделей. В эти моменты стоит разобрать, какую музыку люди выбирали сами и каким группам могла бы помочь более быстрая адаптация. Доли по неделям описывают выборку в целом. Для переходов отдельных слушателей смотри разбор за 24 часа.</p>
+      <p class="artist-note">Нажми на жёлтую точку или выбери неделю в списке. Точки отмечают полные недели, когда доля самостоятельных стартов выросла, а доля глубоких стартов из рекомендаций упала.</p>
+      <article class="card artist-chart" id="weekly-artist" hidden aria-labelledby="weekly-artist-title">
+        <h3 id="weekly-artist-title">Остались ли слушать того же артиста?</h3>
+        <p class="muted">После того как слушатель сам включил трек и прослушал больше половины, смотрим, включил ли он за сутки другой трек этого артиста.</p>
+        <div id="weekly-artist-chart" class="weekly-artist-bars" aria-live="polite"></div>
+        <p class="artist-note" id="weekly-artist-note"></p>
+        <p class="artist-note">Один эпизод на пару «слушатель–артист» в неделю. Один слушатель может включить продолжение и сам, и из рекомендаций, поэтому доли по источникам пересекаются. Это отдельный срез Yambda за те же недели.</p>
+      </article>
     </section>
     <section id="transition" class="section" aria-labelledby="transition-title" hidden>
       <div class="heading product-heading"><div>
