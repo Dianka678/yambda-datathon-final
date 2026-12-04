@@ -18,7 +18,7 @@ python ml/train_h1.py --input data/ml/h1-features.parquet \
 Для раздела «Модели» добавьте к команде обучения возврата `--ablation-output reports/experiments/retention-features.json`. Затем запустите:
 
 ```bash
-python ml/publish_model_dashboard.py --snapshot data/ml/h1-features.parquet
+python ml/publish_model_dashboard.py --snapshot data/ml/h1-features.parquet --models data/ml/h1-models.joblib
 ```
 
-Публикатор проверяет хеш снимка глубины и сохраняет только агрегаты в `dashboard/model-data.js`.
+Публикатор проверяет хеш снимка глубины, сверяет прогнозы локальных весов с опубликованной ошибкой и сохраняет только агрегаты в `dashboard/model-data.js`.

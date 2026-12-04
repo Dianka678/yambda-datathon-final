@@ -3,7 +3,9 @@
 
   const sources = ['recommendation', 'organic'];
   const names = ['Рекомендации', 'Самостоятельный выбор'];
-  const palette = ['#096b67', '#b04d31'];
+  const style = getComputedStyle(document.documentElement);
+  const theme = (name) => style.getPropertyValue(`--${name}`).trim();
+  const palette = [theme('rec'), theme('org')];
   const pct = (value, digits = 1) => value.toLocaleString('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
   const valueOf = (row) => row ? 100 * row.n_listen_plus / row.n_events : null;
 
@@ -59,22 +61,22 @@
       const x = (week) => weekX(week, width);
       const y = (rate) => bottom - (bottom - top) * rate / 100;
       ctx.font = '12px system-ui';
-      ctx.fillStyle = '#516773';
+      ctx.fillStyle = theme('muted');
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       for (let tick = 0; tick <= 100; tick += 25) {
-        ctx.strokeStyle = '#d6e2df';
+        ctx.strokeStyle = theme('line');
         ctx.beginPath(); ctx.moveTo(left, y(tick)); ctx.lineTo(right, y(tick)); ctx.stroke();
         ctx.fillText(String(tick), left - 8, y(tick));
       }
       for (const week of flagged) {
-        ctx.fillStyle = '#f4d8a4';
+        ctx.fillStyle = theme('signal-mark');
         ctx.fillRect(x(week) - 3, top, 6, bottom - top);
-        ctx.fillStyle = '#a26413';
+        ctx.fillStyle = theme('signal');
         ctx.beginPath(); ctx.arc(x(week), top, 4, 0, Math.PI * 2); ctx.fill();
       }
       const focused = Number(choice.value);
-      ctx.strokeStyle = '#98b4ae';
+      ctx.strokeStyle = theme('selection');
       ctx.setLineDash([3, 4]);
       ctx.beginPath(); ctx.moveTo(x(focused), top); ctx.lineTo(x(focused), bottom); ctx.stroke();
       ctx.setLineDash([]);
@@ -178,5 +180,5 @@
     }));
   }
 
-  window.YambdaCharts = { renderWeeks, comparison };
+  window.YambdaCharts = { renderWeeks, comparison, theme };
 })();

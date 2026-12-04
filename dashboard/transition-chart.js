@@ -8,8 +8,8 @@
   const pct = (count, total) => total ? (count * 100 / total).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%' : '—';
   const totalOf = (rows) => rows.reduce((sum, row) => sum + row.n, 0);
   const routes = [
-    ['recommendation', 'Включили из рекомендаций', '#096b67'], ['organic', 'Выбрали сами', '#b04d31'],
-    ['none', 'Нового старта за сутки нет', '#9aa9ae'], ['ambiguous', 'Порядок стартов неизвестен', '#596875'],
+    ['recommendation', 'Включили из рекомендаций', 'var(--rec)'], ['organic', 'Выбрали сами', 'var(--org)'],
+    ['none', 'Нового старта за сутки нет', 'var(--neutral-light)'], ['ambiguous', 'Порядок стартов неизвестен', 'var(--neutral)'],
   ];
   const artistRows = [['same_track', 'Тот же трек'], ['same_artist', 'Другой трек того же артиста'],
     ['different_artist', 'Другой артист'], ['unknown', 'Артист неизвестен']];
@@ -64,19 +64,22 @@
   }
 
   function render() {
-    const current = periods.value;
+    const current = periods?.value ?? 'overall';
     const chosen = current === 'overall' ? data.distribution : data.weekly[current];
     const delta = signals.get(Number(current));
     const note = find('journey-week-note');
-    note.hidden = current === 'overall';
-    note.classList.toggle('signal-highlight', Boolean(delta));
-    note.textContent = current === 'overall' ? '' : `Неделя исходного старта ${Number(current) + 1}.`;
-    if (delta) {
+    if (note) {
+      note.hidden = current === 'overall';
+      note.classList.toggle('signal-highlight', Boolean(delta));
+      note.textContent = current === 'overall' ? '' : `Неделя исходного старта ${Number(current) + 1}.`;
+    }
+    if (note && delta) {
       const points = (n) => Math.abs(n).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
       note.textContent = `Неделя исходного старта ${Number(current) + 1}. Самостоятельные старты +${points(delta.organic)} п. п., глубокие старты из рекомендаций −${points(delta.depth)} п. п. к предыдущей неделе.`;
     }
     const source = find('journey-start').value;
-    find('journey-cohort').textContent = source === 'organic'
+    const cohort = find('journey-cohort');
+    if (cohort) cohort.textContent = source === 'organic'
       ? 'После трека, который слушатель включил сам.'
       : 'После трека, который слушатель начал из рекомендаций.';
     const rows = chosen[source];
@@ -103,18 +106,20 @@
   }
 
   find('transition').hidden = false;
-  for (const index of Object.keys(data.weekly ?? {}).map(Number).sort((a, b) => b - a)) {
-    const option = element('option', `Неделя ${index + 1}${signals.has(index) ? ' · точка для разбора' : ''}`);
-    option.value = String(index);
-    periods.append(option);
+  if (periods) {
+    for (const index of Object.keys(data.weekly ?? {}).map(Number).sort((a, b) => b - a)) {
+      const option = element('option', `Неделя ${index + 1}${signals.has(index) ? ' · точка для разбора' : ''}`);
+      option.value = String(index);
+      periods.append(option);
+    }
+    const week = Number(find('week-choice').value);
+    if (find('week-choice').value && data.weekly?.[week]) periods.value = String(week);
+    document.addEventListener('yambda-week-change', ({ detail }) => {
+      periods.value = detail !== null && data.weekly?.[detail] ? String(detail) : 'overall';
+      render();
+    });
+    periods.addEventListener('change', render);
   }
-  const week = Number(find('week-choice').value);
-  if (find('week-choice').value && data.weekly?.[week]) periods.value = String(week);
-  document.addEventListener('yambda-week-change', ({ detail }) => {
-    periods.value = detail !== null && data.weekly?.[detail] ? String(detail) : 'overall';
-    render();
-  });
-  periods.addEventListener('change', render);
   find('journey-start').addEventListener('change', render);
   find('journey-next').addEventListener('change', render);
   render();
