@@ -9,6 +9,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from listen_next_start import CUTOFF, DAY, LAST_BIN, WEEK, count_user
+from listen_week_signal import next_choices
 
 
 class NextStartTest(unittest.TestCase):
@@ -43,3 +44,11 @@ class NextStartTest(unittest.TestCase):
         self.assertEqual(weekly[1]["recommendation"], {("none", "unknown", "unknown"): 1})
         self.assertEqual(weekly[CUTOFF // WEEK]["organic"], result["organic"])
         self.assertFalse(result["recommendation"])
+
+    def test_next_source_by_depth_keeps_missing_next_start_in_denominator(self):
+        events = [(WEEK - 10, 3, 1, 45), (WEEK, 3, 0, 50), (WEEK + 5, 1, 0, 50),
+                  (WEEK + 10, 2, 1, 90), (WEEK + 15, 0, 0, 51)]
+        rows = ((1, item, ts, "listen", source, ratio, 200) for ts, item, source, ratio in events)
+        counts = next_choices(rows, WEEK, 2 * WEEK)
+        self.assertEqual(counts["short"], {"organic": 1})
+        self.assertEqual(counts["deep"], {"none": 1})

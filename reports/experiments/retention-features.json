@@ -1,0 +1,51 @@
+{
+  "n_test": 69588,
+  "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "test_first_day_index": 256,
+  "brier_full": 0.15990074898722462,
+  "brier_without_minus_full": {
+    "recency": {
+      "removed": [
+        "minutes_since_listen"
+      ],
+      "estimate": 0.0008259010840235931,
+      "ci95": [
+        0.0006088139222793489,
+        0.0010581943787024738
+      ]
+    },
+    "short_activity": {
+      "removed": [
+        "starts_1h",
+        "starts_6h"
+      ],
+      "estimate": 5.513653157764271e-06,
+      "ci95": [
+        -4.767105969540045e-05,
+        6.187458031397688e-05
+      ]
+    },
+    "day_activity": {
+      "removed": [
+        "starts_24h",
+        "organic_24h"
+      ],
+      "estimate": 0.0004644437584519089,
+      "ci95": [
+        0.00031232786053655954,
+        0.0006123607099829686
+      ]
+    },
+    "week_activity": {
+      "removed": [
+        "starts_7d",
+        "active_days_7d"
+      ],
+      "estimate": 0.019877084130495225,
+      "ci95": [
+        0.01859436475711255,
+        0.021112538888901407
+      ]
+    }
+  }
+}

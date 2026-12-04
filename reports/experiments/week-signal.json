@@ -1,0 +1,273 @@
+{
+  "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "weekly": {
+    "analysis_run_id": "68fb7cc7-bea4-4dcf-9945-a8551fd6e7f0",
+    "comparisons": 41,
+    "pearson_r": -0.04714928006444835,
+    "flags": 7,
+    "changes": [
+      {
+        "week": 2,
+        "organic_share_pp": 5.238224226879923,
+        "recommendation_depth_pp": -8.393906251693139
+      },
+      {
+        "week": 3,
+        "organic_share_pp": -5.863856087408825,
+        "recommendation_depth_pp": -0.7926284251872806
+      },
+      {
+        "week": 4,
+        "organic_share_pp": 6.206441650568295,
+        "recommendation_depth_pp": 12.142341509254539
+      },
+      {
+        "week": 5,
+        "organic_share_pp": -9.212534362893587,
+        "recommendation_depth_pp": -3.4225857257745407
+      },
+      {
+        "week": 6,
+        "organic_share_pp": 13.95975648330275,
+        "recommendation_depth_pp": -4.8774675926211986
+      },
+      {
+        "week": 7,
+        "organic_share_pp": -11.613023921654753,
+        "recommendation_depth_pp": 1.7559158346828974
+      },
+      {
+        "week": 8,
+        "organic_share_pp": 6.587929583303192,
+        "recommendation_depth_pp": -3.271753681392242
+      },
+      {
+        "week": 9,
+        "organic_share_pp": -3.039108731818402,
+        "recommendation_depth_pp": 2.613721718420814
+      },
+      {
+        "week": 10,
+        "organic_share_pp": -10.781296417997288,
+        "recommendation_depth_pp": -5.717888385087477
+      },
+      {
+        "week": 11,
+        "organic_share_pp": 1.6602870374540668,
+        "recommendation_depth_pp": 1.2022569444444464
+      },
+      {
+        "week": 12,
+        "organic_share_pp": 8.602694545234947,
+        "recommendation_depth_pp": 0.1301295660772417
+      },
+      {
+        "week": 13,
+        "organic_share_pp": 5.104942116223748,
+        "recommendation_depth_pp": 1.5495579339227517
+      },
+      {
+        "week": 14,
+        "organic_share_pp": -5.219782383363186,
+        "recommendation_depth_pp": -4.38449848024316
+      },
+      {
+        "week": 15,
+        "organic_share_pp": 3.8636709368416677,
+        "recommendation_depth_pp": 0.41422247175059157
+      },
+      {
+        "week": 16,
+        "organic_share_pp": -4.285782832595009,
+        "recommendation_depth_pp": -6.27926188429856
+      },
+      {
+        "week": 17,
+        "organic_share_pp": 2.9418414886536626,
+        "recommendation_depth_pp": 6.156597767679428
+      },
+      {
+        "week": 18,
+        "organic_share_pp": -4.436123911930362,
+        "recommendation_depth_pp": -6.825750476789039
+      },
+      {
+        "week": 19,
+        "organic_share_pp": -3.0241935483870996,
+        "recommendation_depth_pp": 0.8954887457522487
+      },
+      {
+        "week": 20,
+        "organic_share_pp": 3.71181030551756,
+        "recommendation_depth_pp": 0.34480116079864676
+      },
+      {
+        "week": 21,
+        "organic_share_pp": -0.1502203802912716,
+        "recommendation_depth_pp": -1.8557433645191912
+      },
+      {
+        "week": 22,
+        "organic_share_pp": -1.07943726185451,
+        "recommendation_depth_pp": 6.780550630710924
+      },
+      {
+        "week": 23,
+        "organic_share_pp": -6.861563207165883,
+        "recommendation_depth_pp": -3.765249690911998
+      },
+      {
+        "week": 24,
+        "organic_share_pp": -3.078318924804929,
+        "recommendation_depth_pp": 10.08707122597643
+      },
+      {
+        "week": 25,
+        "organic_share_pp": 4.478864432819374,
+        "recommendation_depth_pp": 1.9443166969610681
+      },
+      {
+        "week": 26,
+        "organic_share_pp": 9.98328803537757,
+        "recommendation_depth_pp": -14.070571491100303
+      },
+      {
+        "week": 27,
+        "organic_share_pp": 6.2433282884992005,
+        "recommendation_depth_pp": -2.01186051137473
+      },
+      {
+        "week": 28,
+        "organic_share_pp": -6.841670940648681,
+        "recommendation_depth_pp": 11.308625938346385
+      },
+      {
+        "week": 29,
+        "organic_share_pp": 8.81596352628084,
+        "recommendation_depth_pp": 4.168177537912332
+      },
+      {
+        "week": 30,
+        "organic_share_pp": -1.9877694804652735,
+        "recommendation_depth_pp": -7.445292249954738
+      },
+      {
+        "week": 31,
+        "organic_share_pp": -6.597926069194599,
+        "recommendation_depth_pp": -1.4885600536323595
+      },
+      {
+        "week": 32,
+        "organic_share_pp": -1.8956853309792188,
+        "recommendation_depth_pp": 8.315071620156367
+      },
+      {
+        "week": 33,
+        "organic_share_pp": 5.629297335353406,
+        "recommendation_depth_pp": -1.8358248754228979
+      },
+      {
+        "week": 34,
+        "organic_share_pp": 5.127421870509297,
+        "recommendation_depth_pp": 0.48902625355317086
+      },
+      {
+        "week": 35,
+        "organic_share_pp": -6.098508053395984,
+        "recommendation_depth_pp": -3.4847808892021104
+      },
+      {
+        "week": 36,
+        "organic_share_pp": -10.49654439645295,
+        "recommendation_depth_pp": 7.155014165785389
+      },
+      {
+        "week": 37,
+        "organic_share_pp": 2.8902921963626094,
+        "recommendation_depth_pp": -3.5382718186145135
+      },
+      {
+        "week": 38,
+        "organic_share_pp": -1.0201158627414941,
+        "recommendation_depth_pp": 7.658354852320059
+      },
+      {
+        "week": 39,
+        "organic_share_pp": -3.68003296444549,
+        "recommendation_depth_pp": -8.627795714873853
+      },
+      {
+        "week": 40,
+        "organic_share_pp": 4.672158883729977,
+        "recommendation_depth_pp": 5.309785394047195
+      },
+      {
+        "week": 41,
+        "organic_share_pp": -0.5365251008861094,
+        "recommendation_depth_pp": -0.045760683141626846
+      },
+      {
+        "week": 42,
+        "organic_share_pp": -8.74968519952048,
+        "recommendation_depth_pp": -2.570098344153149
+      }
+    ]
+  },
+  "week_37_next_after_recommendation": {
+    "short": {
+      "recommendation": 14913,
+      "organic": 1504,
+      "ambiguous": 2346,
+      "none": 187
+    },
+    "deep": {
+      "recommendation": 40113,
+      "ambiguous": 2127,
+      "organic": 681,
+      "none": 463
+    }
+  },
+  "paired_users": 1400,
+  "paired_organic_short_minus_deep_pp": 11.95405768859129,
+  "paired_organic_ci95": [
+    10.624818665200468,
+    13.349168140232646
+  ]
+}
