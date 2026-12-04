@@ -39,5 +39,9 @@
 .retention-score { display:block; font-size:clamp(22px,4vw,35px); color:var(--artist-color); }
 .weekly-artist-bars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; }
 .weekly-artist-bars .mini-row { grid-template-columns:90px minmax(22px,1fr) 48px; }
+.journey-period { display:grid; gap:4px; color:var(--muted); font-size:12px; font-weight:700; }
+.journey-period select { min-height:36px; border:1px solid #a8bfba; border-radius:7px; color:var(--ink); background:var(--paper); padding:5px 7px; max-width:100%; }
+.week-journey-link:not([hidden]) { display:inline-block; margin:6px 0 0 9px; }
+#journey-week-note { margin:0 0 13px; }
 @media (max-width:790px) { .artist-cohorts,.artist-panels { grid-template-columns:1fr; }.monitor-head { flex-direction:column; } }
 @media (max-width:650px) { .ab-evidence,.weekly-artist-bars { grid-template-columns:1fr; } }

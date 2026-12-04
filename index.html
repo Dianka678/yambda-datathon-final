@@ -6,15 +6,15 @@
   <meta name="description" content="Как слушатели возвращаются к артистам, которых выбрали самостоятельно">
   <title>Интерес к артисту · Yambda</title>
   <link rel="stylesheet" href="style.css?v=retention">
-  <link rel="stylesheet" href="artist.css?v=weekly-artist">
+  <link rel="stylesheet" href="artist.css?v=weekly-journey">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
   <script defer src="charts.js?v=weekly-artist"></script>
   <script defer src="weekly-artist-data.js"></script>
-  <script defer src="weekly-monitor.js?v=weekly-artist"></script>
-  <script defer src="transitions.js"></script>
-  <script defer src="transition-chart.js?v=retention"></script>
+  <script defer src="weekly-monitor.js?v=weekly-journey"></script>
+  <script defer src="transitions.js?v=weekly-journey"></script>
+  <script defer src="transition-chart.js?v=weekly-journey"></script>
   <script defer src="retention-data.js"></script>
   <script defer src="retention-chart.js"></script>
 </head>
@@ -58,6 +58,7 @@
         <p class="muted" id="week-note"></p>
         <p id="monitor-summary" class="artist-note monitor-summary" aria-live="polite"></p>
         <button id="latest-week-signal" class="signal-button" type="button" hidden></button>
+        <a id="selected-week-journey" class="evidence-link week-journey-link" href="#transition" hidden></a>
         <details class="week-table"><summary>Точные числа по неделям</summary><div id="week-table"></div></details>
       </article>
       <p class="artist-note">Нажми на жёлтую точку или выбери неделю в списке. Точки отмечают полные недели, когда доля самостоятельных стартов выросла, а доля глубоких стартов из рекомендаций упала.</p>
@@ -73,8 +74,9 @@
       <div class="heading product-heading"><div>
         <h2 id="transition-title">Что слушатель включил дальше?</h2>
         <p>За следующие 24 часа смотрим первый новый старт. Так видно, когда человек продолжил слушать рекомендации, когда сам выбрал музыку и остался ли с тем же артистом. Это помогает выбрать ситуации для теста гибких рекомендаций.</p>
-      </div></div>
+      </div><label class="journey-period">Какие старты смотреть <select id="journey-period"><option value="overall">Всё позднее окно</option></select></label></div>
       <article class="card journey">
+        <p id="journey-week-note" class="artist-note signal-highlight" aria-live="polite" hidden></p>
         <div class="journey-head">
           <div><h3>1. Откуда пришёл следующий старт</h3><p class="muted" id="journey-size"></p></div>
           <label>Как начался исходный трек <select id="journey-start">
@@ -93,7 +95,7 @@
           <p class="evidence-note">Сравнить звук можно, если у обоих треков есть аудиоэмбеддинг. Поэтому доли похожести относятся только к сопоставимым парам.</p>
           <p id="journey-highlight" class="journey-highlight" aria-live="polite"></p><div id="journey-sound" class="journey-detail"></div>
         </details>
-        <p class="evidence-note">Считаем первый старт строго после исходного. Если несколько треков начались в одном 5-секундном интервале, порядок неизвестен. Диаграмма использует все подходящие эпизоды позднего окна.</p>
+        <p class="evidence-note">Считаем первый старт строго после исходного. Если несколько треков начались в одном 5-секундном интервале, порядок неизвестен. При выборе недели к ней относится исходный старт. Следующий трек мог начаться уже на новой неделе, если прошло не больше суток.</p>
         <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/next-start-24h.md">Как считали переходы</a>
       </article>
     </section>
