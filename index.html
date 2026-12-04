@@ -7,6 +7,7 @@
   <title>Рекомендации после самостоятельного выбора · Yambda</title>
   <link rel="stylesheet" href="style.css?v=retention">
   <link rel="stylesheet" href="artist.css?v=focused">
+  <link rel="stylesheet" href="model.css">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
@@ -15,14 +16,14 @@
   <script defer src="weekly-monitor.js?v=focused"></script>
   <script defer src="transitions.js?v=weekly-journey"></script>
   <script defer src="transition-chart.js?v=focused"></script>
-  <script defer src="retention-data.js"></script>
-  <script defer src="retention-chart.js"></script>
-  <script defer src="dashboard-layout.js"></script>
+  <script defer src="model-data.js"></script>
+  <script defer src="model-chart.js"></script>
+  <script defer src="dashboard-layout.js?v=model-link"></script>
 </head>
 <body>
   <header class="topbar"><div class="frame topbar-inner">
     <a class="brand" href="#top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Yambda <span>Datathon</span></a>
-    <nav aria-label="Разделы"><a href="#weekly">По неделям</a><a href="#transition">За 24 часа</a><a href="#ab">A/B-тест</a></nav>
+    <nav aria-label="Разделы"><a href="#weekly">По неделям</a><a href="#transition">За 24 часа</a><a href="#ab">A/B-тест</a><a href="#model-details">Модели</a></nav>
   </div></header>
   <main class="frame" id="top">
     <section class="intro dashboard-intro" aria-labelledby="title">
@@ -125,16 +126,54 @@
     </div>
     </details>
     <details class="more-section" id="model-details">
-      <summary>Прогноз возврата к музыке</summary>
+      <summary>Модели · глубина и возврат</summary>
     <section id="retention" class="section" aria-labelledby="retention-title" hidden>
-      <div class="heading"><div><h2 id="retention-title">Предсказываем возврат к музыке</h2><p>В конце активных суток прогнозируем, включит ли слушатель хотя бы один трек в следующие 24 часа. Проверяем, помогает ли знать, что человек выбирал сам за последние 1 и 6 часов.</p></div></div>
-      <article class="card artist-chart">
-        <div id="retention-overall" class="artist-panels" aria-live="polite"></div>
-        <p id="retention-result" class="artist-note"></p>
-        <div class="metric-table week-table"><table id="retention-weeks"></table></div>
-        <p class="artist-note">Для этой офлайн-проверки отсчёт начинается на границе относительных суток Yambda. В A/B вторые сутки отсчитываются от момента самостоятельного выбора. Недельные сигналы помогают выбрать сегменты для разбора, а эффект раннего слота измеряется в A/B.</p>
-        <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/retention.md">Данные, признаки и воспроизведение</a>
-      </article>
+      <div class="ml-heading">
+        <div><h2 id="retention-title">Что модель предсказывает точнее</h2><p class="muted" id="ml-question" aria-live="polite"></p></div>
+        <div id="ml-switch" role="group" aria-label="Задача модели"><button type="button" data-model="depth" aria-pressed="true">Глубина</button><button type="button" data-model="retention" aria-pressed="false">Возврат</button></div>
+      </div>
+      <div class="ml-grid">
+        <article class="ml-card">
+          <h3>Прогноз и факт</h3><p class="muted" id="ml-context"></p>
+          <div id="ml-legend" class="ml-legend"></div>
+          <p class="ml-axis-label">Фактически произошло, %</p>
+          <canvas id="ml-calibration" aria-label="Фактическая доля против предсказанной вероятности" role="img"></canvas>
+          <p class="ml-axis-label ml-axis-x">Предсказанная вероятность, %</p>
+        </article>
+        <article class="ml-card">
+          <h3>Ошибка прогноза</h3>
+          <p class="muted">Brier учитывает, насколько вероятность далека от факта. Чем меньше число, тем точнее прогноз.</p>
+          <div id="ml-errors" class="ml-errors"></div>
+          <details class="ml-detail"><summary>Пример расчёта</summary>
+            <p>Факт — 1, если событие произошло, и 0, если его не было. При прогнозе 80% ошибка равна 0,04 при успехе и 0,64 при неудаче. Brier усредняет эти ошибки по всем прогнозам.</p>
+          </details>
+        </article>
+        <article class="ml-card">
+          <h3>Связь между признаками</h3>
+          <p class="muted">Спирмен от −1 до +1. Ноль означает слабую связь по порядку значений.</p>
+          <div class="ml-matrix-wrap" id="ml-matrix"></div>
+          <div class="ml-matrix-key"><span>−1</span><span class="ml-spectrum"></span><span>+1</span></div>
+          <details class="ml-detail"><summary>Расшифровка признаков</summary><div id="ml-feature-key" class="ml-feature-key"></div></details>
+          <p class="muted">Матрица показывает, какие признаки меняются вместе. Вклад в прогноз проверяем переобучением модели.</p>
+        </article>
+        <article class="ml-card">
+          <h3>Модели и признаки</h3>
+          <div id="ml-models" class="ml-models"></div>
+          <details class="ml-detail"><summary>Все метрики моделей</summary><div id="ml-metrics" class="metric-table week-table"></div>
+            <p>ROC-AUC показывает, как модель различает два исхода. AP показывает, насколько высоко она ставит случаи, когда событие произошло. Для обеих метрик больше — лучше.</p>
+          </details>
+        </article>
+      </div>
+      <details class="ml-detail ml-extra" id="ml-timeline-wrap" hidden>
+        <summary>Прогноз возврата по неделям</summary>
+        <div id="ml-timeline-legend" class="ml-legend"></div>
+        <p class="ml-axis-label">Доля возврата, %</p>
+        <canvas id="ml-timeline" aria-label="Факт и два прогноза возврата по неделям теста" role="img"></canvas>
+        <p class="ml-axis-label ml-axis-x">Неделя теста</p>
+        <div id="ml-week-values" class="metric-table week-table"></div>
+      </details>
+      <details class="ml-detail ml-extra"><summary>Точные значения графика «Прогноз и факт»</summary><div id="ml-cal-values" class="metric-table week-table"></div></details>
+      <a class="evidence-link" id="ml-method" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/docs/ml.md">Как проверяли модели</a>
     </section>
     </details>
     <footer id="method" class="section method"><h2>Как считали</h2><p>Группы отражают, в сколько разных дней за предыдущие 30 суток человек сам выбирал этого артиста и прослушивал больше половины. На анализ берём один исходный эпизод на пару «слушатель–артист». Длительность звучания рассчитана как длина трека × доля прослушивания.</p><p><a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/artist-interest.md">Методика и числа исследования</a> · <a class="evidence-link" href="h1.html">Исходное сравнение рекомендаций и самостоятельных стартов</a></p></footer>
