@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дашборд первых наблюдаемых прослушиваний Yambda">
+  <title>Первое прослушивание · Yambda</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="frame topbar-inner">
+    <a class="brand" href="#top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Yambda <span>Datathon</span></a>
+    <nav aria-label="Разделы"><a href="#depth">Глубина</a><a href="#experiment">Эксперимент</a><a href="#method">Метод</a></nav>
+  </div></header>
+  <main class="frame" id="top">
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow">YAMBDA 50M · ПЕРВОЕ НАБЛЮДАЕМОЕ ПРОСЛУШИВАНИЕ</p>
+        <h1 id="title">Как слушают<br>новые для себя треки</h1>
+        <p class="intro-copy">Сравниваем глубину уже начатых рекомендаций и самостоятельных прослушиваний. Listen+ означает, что человек прослушал больше половины трека.</p>
+      </div>
+      <form class="filters" aria-label="Фильтры главного сравнения">
+        <label for="period">Период</label><select id="period"><option value="late">Позднее окно</option><option value="early">Раннее окно</option><option value="overall">Весь период</option></select>
+        <label for="length">Длительность трека</label><select id="length"><option value="all">Все треки</option><option value="lt120">Меньше 120 с</option><option value="120_to_lt240">120–239 с</option><option value="ge240">От 240 с</option><option value="unknown">Неизвестна</option></select>
+      </form>
+    </section>
+    <p class="warning" id="failure" hidden role="alert">Агрегаты PostgreSQL не найдены. Загрузите опубликованный снимок рядом с этой страницей.</p>
+    <section id="depth" aria-labelledby="depth-title" class="section">
+      <div class="heading"><h2 id="depth-title">Сравнение источников</h2><p id="selection" aria-live="polite"></p></div>
+      <div id="metrics" class="kpis" aria-live="polite" aria-atomic="true"></div>
+      <div id="scope" class="scope"></div>
+      <div class="heading chart-heading"><div><h2>Процент и секунды</h2><p>Длительность меняет картину. На графиках все группы длины выбранного периода, выделение отвечает фильтру выше.</p></div></div>
+      <div class="legend"><span><i class="rec"></i>Рекомендации</span><span><i class="org"></i>Самостоятельный выбор</span></div>
+      <div class="charts">
+        <article class="card"><h3>Как часто слушали больше половины трека?</h3><p class="muted">Доля первых прослушиваний, %. Один человек может дать несколько событий по разным трекам.</p><div id="ratio-chart" class="chart"></div></article>
+        <article class="card"><h3>Сколько секунд обычно слушали?</h3><p class="muted">Медиана, с. Половина прослушиваний длилась не дольше этого времени, половина — не меньше.</p><div id="time-chart" class="chart"></div></article>
+      </div>
+    </section>
+    <section id="experiment" class="section" aria-labelledby="experiment-title">
+      <div class="heading"><div><h2 id="experiment-title">Что проверить в рекомендациях</h2><p>Отдельные когорты H16 и H19. Фильтры выше действуют на H1 и графики длины.</p></div></div>
+      <div class="signals">
+        <article class="card accent"><p class="eyebrow">H16 · НАБЛЮДАЕМЫЙ СИГНАЛ</p><strong id="artist-value" class="number"></strong><h3>Ранее выбранный артист</h3><p id="artist-detail" class="muted"></p></article>
+        <article class="card"><p class="eyebrow">H19 · ОФЛАЙН-ПРОВЕРКА</p><strong id="slot-value" class="number compact"></strong><h3>Дни со свежим артистом в топ‑3</h3><p id="slot-detail" class="muted"></p></article>
+        <article class="card proposal"><p class="eyebrow">СЛЕДУЮЩИЙ ТЕСТ</p><h3>Один слот другому треку артиста</h3><p>Проверить, чаще ли слушатель начнёт другой трек за 24 часа после самостоятельного выбора. Следить за глубиной, дизлайками и разнообразием.</p></article>
+      </div>
+    </section>
+    <footer id="method" class="section method"><h2>Как читать данные</h2><p>Первое событие ищем во всей доступной истории пары «пользователь–трек». При совпадении в первом 5-секундном бине пара исключается из H1. Окна разделены на отметке 22 100 000 относительных секунд. Расчётное время — длина, умноженная на процент трека.</p><p>Yambda фиксирует старты. Для оценки влияния изменённой выдачи нужны показы и рандомизированный эксперимент.</p><p id="release" class="release"></p></footer>
+  </main>
+</body>
+</html>
