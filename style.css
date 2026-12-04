@@ -37,6 +37,17 @@ h3 { font-size:18px; line-height:1.25; }
 .number { display:block; font-size:clamp(30px,4.1vw,48px); line-height:1.14; letter-spacing:-.055em; font-weight:760; margin:5px 0 6px; font-variant-numeric:tabular-nums; }
 .number.compact { font-size:clamp(24px,3vw,36px); }
 .scope { color:var(--muted); font-size:14px; margin-top:10px; }
+.timeline { margin-top:18px; }
+.timeline-head { display:flex; align-items:start; justify-content:space-between; gap:14px; }
+.timeline-head h3 { font-size:22px; margin-bottom:4px; }
+.timeline-head label { display:flex; flex-direction:column; font-size:12px; font-weight:700; min-width:135px; }
+.timeline-head select { margin-top:3px; min-height:33px; border:1px solid #a8bfba; border-radius:6px; background:#f7faf9; color:var(--ink); }
+.timeline-legend { margin:12px 0 4px; }
+#weekly-chart { width:100%; height:238px; display:block; }
+#weekly-chart[hidden] { display:none; }
+.week-focus { display:flex; flex-wrap:wrap; gap:5px 18px; padding:8px 11px; background:var(--soft); border-radius:8px; font-size:13px; margin-bottom:7px; }
+.week-table { margin-top:10px; font-size:13px; color:var(--muted); }.week-table summary { cursor:pointer; }.week-table table { width:100%; border-collapse:collapse; margin-top:7px; }
+.week-table th,.week-table td { padding:6px 8px; text-align:left; border-bottom:1px solid var(--line); }
 .chart-heading { margin-top:32px; }
 .legend { display:flex; flex-wrap:wrap; gap:16px; color:var(--muted); font-size:13px; margin-bottom:11px; }
 .legend span { display:flex; gap:6px; align-items:center; }.legend i { width:12px; height:8px; border-radius:3px; }
@@ -59,8 +70,14 @@ h3 { font-size:18px; line-height:1.25; }
 .ab-plan div { border-top:1px solid #6c9596; padding-top:9px; }
 .ab-plan dt { font-size:14px; font-weight:750; }.ab-plan dd { color:#d5e8e9; font-size:14px; margin:4px 0 0; }
 .evidence-note { color:var(--muted); font-size:13px; margin-top:9px; }
+.taste { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+.taste[hidden] { display:none; }.taste h3 { margin-bottom:6px; }.taste p + p { margin-top:7px; }
+.slot-chart,.taste-chart { display:grid; gap:12px; }.slot-chart { margin-bottom:9px; }
+.mini-group { display:grid; gap:4px; font-size:13px; }.mini-row { display:grid; grid-template-columns:140px minmax(45px,1fr) 53px; gap:7px; align-items:center; color:var(--muted); }
+.mini-row strong { text-align:right; color:var(--ink); font-variant-numeric:tabular-nums; }
+.mini-track { height:10px; background:#edf1ef; border-radius:5px; overflow:hidden; }.mini-track i { height:100%; display:block; border-radius:5px; }
 .method { border-top:1px solid var(--line); padding-top:20px; color:var(--muted); font-size:14px; }
 .method h2 { color:var(--ink); margin-bottom:10px; }.method p { max-width:900px; margin:7px 0; }.release { overflow-wrap:anywhere; font-size:12px; }
 .warning { padding:15px; border:1px solid var(--org); border-radius:8px; }
-@media (max-width:780px) { .intro { grid-template-columns:1fr; gap:20px; padding-top:30px; }.filters { grid-template-columns:1fr 1fr; }.filters label { grid-row:1; }.filters select + label { margin:0; }.kpis,.signals,.ab-plan { grid-template-columns:1fr; }.charts { grid-template-columns:1fr; }.heading { align-items:flex-start; flex-direction:column; } }
-@media (max-width:500px) { .frame { width:calc(100% - 28px); }.topbar-inner { min-height:56px; }.brand { font-size:17px; }.brand > span:last-child { display:none; }nav { gap:12px; font-size:12px; }.card { padding:16px; } }
+@media (max-width:780px) { .intro { grid-template-columns:1fr; gap:20px; padding-top:30px; }.filters { grid-template-columns:1fr 1fr; }.filters label { grid-row:1; }.filters select + label { margin:0; }.kpis,.signals,.ab-plan,.taste { grid-template-columns:1fr; }.charts { grid-template-columns:1fr; }.heading { align-items:flex-start; flex-direction:column; } }
+@media (max-width:500px) { .frame { width:calc(100% - 28px); }.topbar-inner { min-height:56px; }.brand { font-size:17px; }.brand > span:last-child { display:none; }nav { gap:12px; font-size:12px; }.card { padding:16px; }.timeline-head { flex-direction:column; }.mini-row { grid-template-columns:115px minmax(35px,1fr) 43px; font-size:12px; } }

@@ -2,6 +2,8 @@
   'use strict';
 
   const release = window.YAMBDA_RELEASE;
+  const weekly = window.YAMBDA_WEEKS;
+  const charts = window.YambdaCharts;
   const el = (id) => document.getElementById(id);
   if (!release) {
     el('failure').hidden = false;
@@ -77,12 +79,31 @@
     const secondsCap = Math.max(1, ...Object.keys(segments).flatMap((key) => sources.map((source) => median(get(period, key, source)) ?? 0)));
     chart(el('ratio-chart'), period, segment, share, 100, '%');
     chart(el('time-chart'), period, segment, median, secondsCap * 1.05, ' с');
+    if (weekly?.analysis_run_id === release.analysis_run_id) {
+      charts.renderWeeks(weekly.rows.filter((row) => row.period_key === period && row.length_segment === segment));
+    } else {
+      el('dynamics').hidden = true;
+    }
   }
 
   el('artist-value').textContent = `${signed(release.h16.lift_pp)} п. п.`;
   el('artist-detail').textContent = `Разница в доле стартов, где прослушали больше половины. Сравнили треки сопоставимой длины у одних и тех же ${fmt(release.h16.users)} слушателей. Интервал 95% от ${signed(release.h16.ci[0])} до ${signed(release.h16.ci[1])} п. п.`;
   el('slot-value').textContent = `${fmt(release.h19.baseline_pct, 2)}% → ${fmt(release.h19.one_slot_pct, 2)}%`;
   el('slot-detail').textContent = `Так изменилась доля дней, когда в смоделированном топ‑3 был недавно выбранный артист. Проверили ${fmt(release.h19.days)} пользовательских дней. Улучшение глубины прослушивания пока не установлено.`;
+  charts.comparison(el('slot-chart'), [{ title: 'Дни с недавно выбранным артистом в топ‑3', values: [
+    { name: 'Базовый список', value: release.h19.baseline_pct, color: '#516773' },
+    { name: 'С одним слотом', value: release.h19.one_slot_pct, color: '#096b67' },
+  ] }], 2);
+  if (weekly?.analysis_run_id === release.analysis_run_id && weekly.taste) {
+    const { taste } = weekly;
+    charts.comparison(el('taste-chart'), ['Первые 24 часа', 'Следующие 24 часа'].map((title, index) => ({ title, values: [
+      { name: 'Редкое звучание', value: taste.rare[index], color: '#b04d31' },
+      { name: 'Привычное звучание', value: taste.habitual[index], color: '#096b67' },
+    ] })));
+    el('taste-detail').textContent = `У ${fmt(taste.users)} слушателей доля повторного самостоятельного выбора редкого звучания упала на ${fmt(taste.drop_difference_pp, 1)} п. п. сильнее. В позднем окне всего ${fmt(taste.late_users)} слушателей. Для глубины рекомендаций данных недостаточно.`;
+  } else {
+    el('taste-chart').closest('article').hidden = true;
+  }
   el('release').textContent = `Релиз PostgreSQL ${release.analysis_run_id} · ${release.metric_version} · ${release.cohort}`;
   el('period').addEventListener('change', render);
   el('length').addEventListener('change', render);
