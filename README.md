@@ -6,9 +6,9 @@
 |---|---|
 | Дашборд с фильтрами | [Открыть онлайн](https://dianka678.github.io/yambda-datathon-final/) · [локальный запуск](dashboard/README.md) |
 | База данных | [Схема, импорт и запрос](sql/demo/README.md) · [как показать и обосновать устройство](docs/database-defense.md) |
-| Эксперименты | [Реестр H1–H24](reports/hypotheses-register.md) · [профиль данных и очистка](reports/dataset-profile.md) |
+| Эксперименты | [Свежий выбор и адаптация рекомендаций](reports/adaptive-depth.md) · [реестр H1–H24](reports/hypotheses-register.md) · [профиль данных и очистка](reports/dataset-profile.md) |
 | Модель | [Архитектура, признаки и метрики](docs/ml.md) · [воспроизведение](ml/README.md) |
-| Презентация | [PDF](presentation/yambda-defense.pdf) · [текст защиты и подводки](presentation/pitch-notes.md) |
+| Презентация | [Новый черновик PDF](presentation/yambda-adaptive-draft.pdf) · [предыдущая версия](presentation/yambda-defense.pdf) · [текст защиты](presentation/pitch-notes.md) |
 
 На защите начинаем с H1, поясняем проценты и секунды через H4, затем разбираем H16 и H19. Гипотеза для A/B — **если после самостоятельного выбора артиста поднять другой его трек в топ-3, больше слушателей прослушают свыше половины другого трека этого артиста из рекомендаций за 24 часа**. Отдельно проверили, помогает ли свежий самостоятельный выбор [предсказать возврат к музыке на следующие сутки](reports/retention.md).
 
