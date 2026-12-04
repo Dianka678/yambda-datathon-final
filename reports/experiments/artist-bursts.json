@@ -1,0 +1,151 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "artist_sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+  "buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "cutoff_seconds": 22100000,
+  "burst_seconds": 21600,
+  "groups": {
+    "isolated": {
+      "episodes": 11303,
+      "recommendation_day1": 758,
+      "recommendation_day2": 565,
+      "recommendation_week": 2611,
+      "recommendation_repeat_days": 1072,
+      "organic_day1": 6772,
+      "organic_day2": 1584,
+      "organic_week": 7819,
+      "organic_repeat_days": 2872,
+      "depth_seconds": {
+        "recommendation_day1": {
+          "n": 1415,
+          "median": 150.0
+        },
+        "recommendation_day2": {
+          "n": 1032,
+          "median": 148.5
+        },
+        "organic_day1": {
+          "n": 51212,
+          "median": 172.125
+        },
+        "organic_day2": {
+          "n": 8552,
+          "median": 165.0
+        }
+      }
+    },
+    "occasional": {
+      "episodes": 8070,
+      "recommendation_day1": 715,
+      "recommendation_day2": 597,
+      "recommendation_week": 2403,
+      "recommendation_repeat_days": 1102,
+      "organic_day1": 4575,
+      "organic_day2": 1639,
+      "organic_week": 6099,
+      "organic_repeat_days": 3075,
+      "depth_seconds": {
+        "recommendation_day1": {
+          "n": 1408,
+          "median": 160.0
+        },
+        "recommendation_day2": {
+          "n": 1074,
+          "median": 165.0
+        },
+        "organic_day1": {
+          "n": 30180,
+          "median": 170.0
+        },
+        "organic_day2": {
+          "n": 7187,
+          "median": 155.0
+        }
+      }
+    },
+    "regular": {
+      "episodes": 9416,
+      "recommendation_day1": 993,
+      "recommendation_day2": 901,
+      "recommendation_week": 3361,
+      "recommendation_repeat_days": 1737,
+      "organic_day1": 5571,
+      "organic_day2": 3382,
+      "organic_week": 8200,
+      "organic_repeat_days": 6030,
+      "depth_seconds": {
+        "recommendation_day1": {
+          "n": 1839,
+          "median": 145.0
+        },
+        "recommendation_day2": {
+          "n": 1573,
+          "median": 155.0
+        },
+        "organic_day1": {
+          "n": 29318,
+          "median": 165.0
+        },
+        "organic_day2": {
+          "n": 13208,
+          "median": 165.0
+        }
+      }
+    }
+  },
+  "paired": {
+    "recommendation": {
+      "users": 1268,
+      "extra_day1_to_day2_drop_pp": 0.3594360061152504,
+      "ci95_pp": [
+        -1.3277407913617438,
+        1.992996722747808
+      ]
+    },
+    "organic": {
+      "users": 1268,
+      "extra_day1_to_day2_drop_pp": 12.385076843033282,
+      "ci95_pp": [
+        9.324233601075477,
+        15.478090871884621
+      ]
+    }
+  }
+}

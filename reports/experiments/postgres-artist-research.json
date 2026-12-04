@@ -1,0 +1,15 @@
+{
+  "event_rows": 16751879,
+  "catalog_rows": 544687,
+  "release": {
+    "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+    "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+    "artist_sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+    "event_rows": 16751879,
+    "catalog_rows": 544687
+  },
+  "switch_population": {
+    "switches": 45141,
+    "listeners": 2790
+  }
+}

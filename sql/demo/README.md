@@ -18,6 +18,22 @@ erDiagram
 
 ## Запуск на Windows
 
+### Широкая когорта артистов
+
+В локальной базе отдельно загружены **16 751 879 событий** бакетов 65–99 и **544 687 связей треков с артистами**. Таблицы research_artist.events, research_artist.item_artist и research_artist.release отделены от релиза H1. Частичный индекс по слушателю и времени используется для прослушиваний. Представление artist_single отдаёт однозначное соответствие. [Схема](006_artist_research.sql) · [SQL сверки](artist_switch_count.sql) · [Агрегаты](../../reports/experiments/postgres-artist-research.json)
+
+Для повторной загрузки из корня проекта используйте те же настройки подключения, что ниже для H1:
+
+~~~bash
+python scripts/load_artist_research.py --input data/flat/50m/multi_event.parquet \
+  --artist data/catalog/artist_item_mapping.parquet --psql /path/to/psql \
+  --output reports/experiments/postgres-artist-research.json
+~~~
+
+Команда проверяет хеши, загружает строки через COPY, сверяет объём и повторяет SQL проверки. Повторный запуск использует подтверждённый снимок. SQL воспроизвёл **45 141 переключение у 2 790 слушателей**.
+
+### Демонстрационная когорта H1
+
 Нужны установленные бинарники PostgreSQL 16 или новее, PowerShell 7, Python и закреплённый Parquet по пути `data/flat/50m/multi_event.parquet`. Запуск создаёт отдельный кластер внутри игнорируемого `data/postgres-demo/` и требует SCRAM-аутентификацию на loopback. Пароль администратора генерируется локально и хранится в зашифрованном DPAPI-файле, доступном тому же пользователю Windows. Укажите свой каталог `bin`.
 
 ```powershell
