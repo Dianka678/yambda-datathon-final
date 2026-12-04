@@ -1,6 +1,6 @@
 # Технические материалы к защите по дашборду
 
-[Презентация PDF](../presentation/yambda-dashboard-defense.pdf) · [Живое демо 37-й недели](https://dianka678.github.io/yambda-datathon-final/?week=37#weekly) · [Сверка по ТЗ](defense-readiness.md)
+[Презентация PDF](../presentation/yambda-datathon-defense.pdf) · [Живое демо 37-й недели](https://dianka678.github.io/yambda-datathon-final/?week=37#weekly) · [Сверка по ТЗ](defense-readiness.md)
 
 ## Вопрос и сценарий показа
 

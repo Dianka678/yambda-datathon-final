@@ -14,6 +14,15 @@ BG, WHITE, INK, MUTED, REC, ORG, FACT, LINE = map(
 )
 BOARD = "https://dianka678.github.io/yambda-datathon-final/"
 REPO = "https://github.com/Dianka678/yambda-datathon-final/blob/main/"
+OPENING_STYLE = False
+
+
+def use_opening_style():
+    global BG, WHITE, INK, MUTED, REC, ORG, FACT, LINE, OPENING_STYLE
+    BG, WHITE, INK, MUTED, REC, ORG, FACT, LINE = map(
+        HexColor, ("#efe5d5", "#fff9ee", "#2b2521", "#665951", "#52634d", "#985339", "#446080", "#d7c9b9")
+    )
+    OPENING_STYLE = True
 
 
 def read(relative):
@@ -33,19 +42,22 @@ def percent(value, digits=1):
     return number(value, digits) + "%"
 
 
-def draw(pdf, value, x, y, width=842, size=18, color=INK, bold=False):
-    return text(pdf, value, x, y, width, size, color, bold)
+def draw(pdf, value, x, y, width=842, size=18, color=None, bold=False):
+    return text(pdf, value, x, y, width, size, INK if color is None else color, bold)
 
 
-def box(pdf, x, top, width, height, tone=WHITE):
-    pdf.setFillColor(tone)
+def box(pdf, x, top, width, height, tone=None):
+    pdf.setFillColor(WHITE if tone is None else tone)
     pdf.setStrokeColor(LINE)
     pdf.roundRect(x, H-top-height, width, height, 11, fill=1, stroke=1)
 
 
 def base(pdf, n, title, subtitle=None, source=None, appendix=False):
-    pdf.setFillColor(BG)
-    pdf.rect(0, 0, W, H, stroke=0, fill=1)
+    if OPENING_STYLE:
+        pdf.linearGradient(0, 0, W, H, [HexColor("#e3d6c2"), BG, HexColor("#faf6ee")])
+    else:
+        pdf.setFillColor(BG)
+        pdf.rect(0, 0, W, H, stroke=0, fill=1)
     pdf.setFillColor(REC)
     pdf.roundRect(54, H-38, 43, 4, 2, fill=1, stroke=0)
     draw(pdf, title, 54, 48, size=31, bold=True)
@@ -116,6 +128,19 @@ def chart(pdf, labels, series, ticks, x=83, top=192, width=550, height=193, valu
 
 
 def cover(pdf):
+    if OPENING_STYLE:
+        pdf.linearGradient(0, 0, W, H, [HexColor("#201b17"), HexColor("#332c26"), HexColor("#55504b")])
+        pdf.drawImage(str(ROOT/"presentation/assets/opening-motif.png"), 545, -24, width=470, height=470, mask="auto")
+        white, cream = HexColor("#ffffff"), HexColor("#e9dbcb")
+        draw(pdf, "Yambda Datathon", 55, 57, 435, 16, cream, True)
+        draw(pdf, "Когда рекомендовать\nдругой трек\nвыбранного артиста?", 53, 127, 530, 42, white, True)
+        draw(pdf, "Ищем, что изменить в рекомендациях, когда люди чаще выбирают музыку сами, а рекомендованные треки слушают менее глубоко.",
+             56, 318, 476, 18, cream)
+        draw(pdf, "Как скоро после самостоятельного выбора слушатель начинает другие треки этого артиста?",
+             56, 400, 476, 15, cream)
+        draw(pdf, "Исследование на Yambda 50M", 56, 461, 465, 14, cream)
+        pdf.showPage()
+        return
     pdf.setFillColor(BG)
     pdf.rect(0, 0, W, H, stroke=0, fill=1)
     draw(pdf, "Yambda Datathon", 56, 48, size=17, color=REC, bold=True)
@@ -161,7 +186,7 @@ def data_and_method(pdf, audit, pg_count):
     pdf.showPage()
 
 
-def weekly(pdf, data):
+def weekly(pdf, data, num=4):
     weeks = {}
     for row in data["rows"]:
         if row["period_key"] == "overall" and row["length_segment"] == "all" and not row["is_partial_week"]:
@@ -176,7 +201,7 @@ def weekly(pdf, data):
 
     comparisons = [i for i in weeks if i-1 in weeks]
     both = [i for i in comparisons if all(rate(i, s) < rate(i-1, s) for s in ("organic", "recommendation"))]
-    base(pdf, 4, "37-я неделя даёт повод разобрать рекомендации",
+    base(pdf, num, "37-я неделя даёт повод разобрать рекомендации",
          "Жёлтая точка отмечает неделю, когда выросла доля самостоятельных стартов и упала глубина рекомендаций.",
          ("Открыть 37-ю неделю и нажать на жёлтую точку", BOARD+"?week=37#weekly"))
     for i, (label, before, after, color) in enumerate((
@@ -195,8 +220,8 @@ def weekly(pdf, data):
     pdf.showPage()
 
 
-def transitions(pdf, switch):
-    base(pdf, 5, "Что включают сразу после смены артиста",
+def transitions(pdf, switch, num=5):
+    base(pdf, num, "Что включают сразу после смены артиста",
          f"Позднее окно · {number(switch['switches'])} случаев, когда слушатель сам выбрал другого артиста.",
          ("Открыть переходы за 24 часа", BOARD+"#transition"))
     first = switch["first_next"]
@@ -214,7 +239,7 @@ def transitions(pdf, switch):
          54, 395, size=18, color=MUTED)
     pdf.showPage()
 
-    base(pdf, 6, "Самостоятельное продолжение начинается раньше",
+    base(pdf, num+1, "Самостоятельное продолжение начинается раньше",
          "Доля всех переключений, после которых начался другой трек нового артиста, %.",
          ("Расчёт времени и правила отбора", REPO+"reports/switch-followup.md"))
     result = switch["cumulative_other_track_same_artist"]
@@ -231,8 +256,8 @@ def transitions(pdf, switch):
     pdf.showPage()
 
 
-def prediction(pdf, model, next_artist):
-    base(pdf, 7, "Как предсказываем глубину уже начатого трека",
+def prediction(pdf, model, next_artist, num=7):
+    base(pdf, num, "Как предсказываем глубину уже начатого трека",
          "Факт и две модели на одних рекомендованных стартах. По вертикали доля прослушиваний больше половины, %.",
          ("Открыть графики и признаки моделей", BOARD+"#model-details"))
     depth = model["depth"]
@@ -250,7 +275,7 @@ def prediction(pdf, model, next_artist):
          660, 347, 235, 16, MUTED)
     pdf.showPage()
 
-    base(pdf, 8, "Кого слушатель выберет сам следующим",
+    base(pdf, num+1, "Кого слушатель выберет сам следующим",
          f"Назвали трёх артистов заранее. Проверка на {number(next_artist['known_outcomes'])} эпизодах с известным следующим выбором.",
          ("Методика и контрольные агрегаты", REPO+"reports/next-organic-artist.md"))
     hits = next_artist["hits"]
@@ -287,8 +312,8 @@ def experiment_slide(pdf, slot, num):
     pdf.showPage()
 
 
-def artist_burst(pdf, data):
-    base(pdf, 9, "Как долго держится интерес к артисту",
+def artist_burst(pdf, data, num=9):
+    base(pdf, num, "Как долго держится интерес к артисту",
          "Два разных трека артиста включили сами и прослушали больше половины за шесть часов.",
          ("Методика, медианы и недельные возвраты", REPO+"reports/artist-bursts.md"))
     draw(pdf, "Первое окно · до 24 часов", 477, 183, 204, 14, MUTED)
