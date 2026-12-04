@@ -7,6 +7,7 @@
 .ml-card { min-width:0; padding:16px; border:1px solid #e8e4f3; border-radius:13px; background:linear-gradient(#fff,#faf9ff); }
 .ml-card h3 { margin-bottom:5px; }
 .ml-card p.muted { font-size:13px; }
+.ml-formula { margin:7px 0; color:#463886; font-size:14px; }
 .ml-legend { display:flex; flex-wrap:wrap; gap:6px 13px; margin:10px 0; color:#45405c; font-size:12px; }
 .ml-legend span { display:flex; align-items:center; gap:5px; }
 .ml-legend i { width:10px; height:10px; border-radius:50%; }

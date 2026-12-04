@@ -7,7 +7,7 @@
   <title>Рекомендации после самостоятельного выбора · Yambda</title>
   <link rel="stylesheet" href="style.css?v=retention">
   <link rel="stylesheet" href="artist.css?v=focused">
-  <link rel="stylesheet" href="model.css">
+  <link rel="stylesheet" href="model.css?v=plain-language">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
@@ -17,7 +17,7 @@
   <script defer src="transitions.js?v=weekly-journey"></script>
   <script defer src="transition-chart.js?v=focused"></script>
   <script defer src="model-data.js"></script>
-  <script defer src="model-chart.js"></script>
+  <script defer src="model-chart.js?v=plain-language"></script>
   <script defer src="dashboard-layout.js?v=model-link"></script>
 </head>
 <body>
@@ -142,10 +142,11 @@
         </article>
         <article class="ml-card">
           <h3>Ошибка прогноза</h3>
-          <p class="muted">Brier учитывает, насколько вероятность далека от факта. Чем меньше число, тем точнее прогноз.</p>
+          <p class="ml-formula"><strong>Ошибка = среднее значение (вероятность − факт)²</strong></p>
+          <p class="muted">Вероятность от 0 до 1. Факт равен 1, если событие было, и 0, если его не было. Меньше — точнее.</p>
           <div id="ml-errors" class="ml-errors"></div>
           <details class="ml-detail"><summary>Пример расчёта</summary>
-            <p>Факт — 1, если событие произошло, и 0, если его не было. При прогнозе 80% ошибка равна 0,04 при успехе и 0,64 при неудаче. Brier усредняет эти ошибки по всем прогнозам.</p>
+            <p>Модель предсказала 80% вероятности. Если событие произошло, ошибка равна (0,8 − 1)² = 0,04. Если событие не произошло, ошибка равна (0,8 − 0)² = 0,64. Складываем ошибки всех прогнозов и делим на число прогнозов.</p>
           </details>
         </article>
         <article class="ml-card">
