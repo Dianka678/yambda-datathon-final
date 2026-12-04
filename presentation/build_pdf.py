@@ -62,41 +62,55 @@ def cover(pdf):
     if motif.is_file():
         pdf.drawImage(str(motif), 502, -22, width=500, height=500, mask="auto")
     accent = HexColor("#e9dbcb")
-    text(pdf, "YAMBDA / ДАТАТОН", 58, 56, 450, 15, accent, True)
-    text(pdf, "Как слушают\nтрек впервые?", 55, 162, 500, 53, HexColor("#ffffff"), True)
-    text(pdf, "Сравнение рекомендаций и самостоятельного выбора", 58, 315, 440, 22, accent)
+    for idx, height in enumerate((9, 18, 26, 15, 8)):
+        pdf.setFillColor(accent)
+        pdf.roundRect(58 + idx * 9, H - 67 - height / 2, 4, height, 2, fill=1, stroke=0)
+    text(pdf, "YAMBDA / ДАТАТОН", 109, 55, 405, 16, accent, True)
+    text(pdf, "Длительность\nпервого\nпрослушивания", 55, 133, 520, 50, HexColor("#ffffff"), True)
+    text(pdf, "Как слушают рекомендации и треки, которые включили сами", 58, 347, 440, 22, accent)
     text(pdf, "Исследование на Yambda 50M", 58, 451, 490, 15, accent)
     pdf.showPage()
 
 
 def database(pdf):
-    page(pdf, 5, "Как из события получается цифра на дашборде",
-         "590 351 событие когорты H1 в PostgreSQL 16.2. Полный файл Yambda использован для EDA.")
-    columns = [
-        ("Партия и события", "core.load_batch хранит ревизию и SHA. Ключ события — batch_id + source_row."),
-        ("Правило первого старта", "analytics.first_listen ищет первую запись пары и проверяет неоднозначность бина."),
-        ("Публикация", "bi.h1_kpi хранит готовые срезы. Триггер требует четыре базовые строки перед публикацией."),
-        ("Дашборд и ML", "BI читает агрегаты. Отдельная витрина ML выгружает историю до момента прогноза."),
-    ]
-    for index, (title, body) in enumerate(columns):
-        x = 54 + index * 217
+    page(pdf, 6, "Как устроена база PostgreSQL",
+         "В базе 590 351 событие. Каждая версия анализа знает, из каких партий брать данные.")
+    for x, top, title, body in (
+        (54, 199, "Партия загрузки", "Один файл и правило выборки\nКлюч: batch_id"),
+        (568, 199, "События", "Одна строка на событие\nКлюч: batch_id + source_row"),
+        (54, 370, "Связь версии с партиями", "Список партий для расчёта\nКлюч: analysis_run_id + batch_id"),
+        (568, 370, "Версия анализа", "Окно, граница и правила расчёта\nКлюч: analysis_run_id"),
+    ):
         pdf.setFillColor(HexColor("#e6d9c8"))
-        pdf.roundRect(x, 179, 196, 157, 8, fill=1, stroke=0)
-        text(pdf, title, x + 12, 219, 172, 16, GREEN, True)
-        text(pdf, body, x + 12, 255, 172, 14)
-        if index != 3:
-            pdf.setStrokeColor(GREEN)
-            pdf.line(x + 198, 254, x + 214, 254)
-            pdf.line(x + 214, 254, x + 209, 258)
-            pdf.line(x + 214, 254, x + 209, 250)
-    text(pdf, "Проверка базы на показе", 54, 397, 840, 18, GREEN, True)
-    text(pdf, "Открываем поздний срез SQL и тот же срез дашборда. В обоих 14 976 из 20 160 и 4 845 из 9 581.",
-         54, 427, 840, 17)
+        pdf.roundRect(x, H - top - 111, 333, 111, 8, fill=1, stroke=0)
+        text(pdf, title, x + 17, top + 12, 300, 21, GREEN, True)
+        text(pdf, body, x + 17, top + 50, 300, 17)
+    pdf.setStrokeColor(GREEN)
+    pdf.setLineWidth(2)
+    for start_x, start_y, end_x, end_y in ((387, 283, 568, 283), (222, 230, 222, 170), (568, 112, 387, 112)):
+        pdf.line(start_x, start_y, end_x, end_y)
+    text(pdf, "1 партия → много событий", 401, 218, 154, 13, MUTED)
+    text(pdf, "выбранные\nпартии", 243, 316, 115, 13, MUTED)
+    text(pdf, "1 версия → много партий", 402, 387, 152, 13, MUTED)
+    pdf.showPage()
+
+
+def database_queries(pdf):
+    page(pdf, 7, "Как база быстро отдаёт проверенные цифры",
+         "PyArrow и Python помогли исследовать Parquet. PostgreSQL хранит версию расчёта и готовит релиз для дашборда.")
+    for top, title, body in (
+        (199, "Обычное представление", "Единое правило: найти самый ранний старт пары, проверить неоднозначность, затем рассчитать Listen+."),
+        (280, "Материализованная витрина", "Хранит 24 готовых среза с числителями, медианой и охватом. Обновляется одним пакетом после загрузки."),
+        (361, "Триггер публикации", "Включается при выпуске релиза. Проверяет наличие обоих источников в двух окнах и допустимость числителей."),
+    ):
+        text(pdf, title, 54, top, 315, 19, GREEN, True)
+        text(pdf, body, 360, top, 540, 17)
+    text(pdf, "Контрольный SQL и дашборд: 14 976 из 20 160 и 4 845 из 9 581.", 54, 454, 840, 17, INK, True)
     pdf.showPage()
 
 
 def ml_design(pdf):
-    page(pdf, 8, "Что можно предсказать по истории старта",
+    page(pdf, 10, "Что можно предсказать по истории старта",
          "Цель — вероятность того, что уже начатый рекомендованный трек прослушают больше половины.")
     for x, title, body in (
         (54, "Что знает модель", "Прежние старты слушателя и трека, давность прошлого старта и доля недавней активности. Текущий процент нужен только как метка."),
@@ -112,8 +126,9 @@ def ml_design(pdf):
 
 def ml_results(pdf, results):
     n = f"{results['split']['test']['n']:,}".replace(",", " ")
-    page(pdf, 9, "Как модели прошли поздний тест", f"{n} рекомендованных первых стартов. Ниже Brier означает точнее прогноз вероятности.")
-    names = {"baseline": "Константа по обучению", "logistic_base": "Логрег · базовые признаки", "logistic_history": "Логрег · окна истории",
+    page(pdf, 11, "Как модели прошли поздний тест", f"{n} рекомендованных первых стартов. Ниже Brier означает точнее прогноз вероятности.")
+    baseline_pct = f"{results['baseline_probability'] * 100:.1f}".replace(".", ",")
+    names = {"baseline": f"Одинаковый прогноз всем: {baseline_pct}%", "logistic_base": "Логрег · базовые признаки", "logistic_history": "Логрег · окна истории",
              "catboost_base": "CatBoost · базовые признаки", "catboost_history": "CatBoost · окна истории"}
     keys = [key for key in names if key in results["test"]]
     fields = (("brier", "Brier ↓"), ("average_precision", "AP ↑"), ("roc_auc", "ROC-AUC ↑"))
@@ -132,7 +147,7 @@ def ml_results(pdf, results):
     selected = results["choice_before_test"]
     gain = results["test"]["baseline"]["brier"] - results["test"][selected]["brier"]
     delta = f"{abs(gain):.4f}".replace(".", ",")
-    explanation = f"Выбранный на валидации вариант {'снизил' if gain >= 0 else 'увеличил'} Brier на тесте на {delta} относительно константы."
+    explanation = f"Базовый прогноз всем даёт {baseline_pct}%. Это доля Listen+ в обучении. CatBoost снизил ошибку Brier на {delta}."
     text(pdf, explanation, 54, 416, 842, 15, MUTED)
     diagnostic = results["test"].get("catboost_no_gap_sensitivity")
     if diagnostic:
@@ -143,8 +158,8 @@ def ml_results(pdf, results):
 
 
 def test_plan(pdf):
-    page(pdf, 11, "Следующий тест проверит раннее продолжение",
-         "После самостоятельного выбора артиста поднимаем другой его трек в топ-3 рекомендаций.")
+    page(pdf, 13, "Следующий тест проверит раннее продолжение",
+         "Гипотеза: если после самостоятельного выбора артиста поднять другой его трек в топ-3, слушатель чаще включит другой трек этого артиста в течение суток.")
     text(pdf, "Главный результат эксперимента", 54, 215, 830, 20, GREEN, True)
     text(pdf, "Доля самостоятельных выборов, после которых за 24 часа начался другой трек этого артиста из рекомендаций.",
          54, 253, 800, 24, bold=True)
@@ -163,15 +178,16 @@ def main():
     pdf = canvas.Canvas(str(args.output), pagesize=(W, H), pageCompression=1)
     pdf.setTitle("Yambda | Первое прослушивание и продолжение по артисту")
     cover(pdf)
-    for number, file in enumerate(("01-eda.png", "02-h1.png", "03-h4.png"), start=2):
+    for number, file in enumerate(("01-eda.png", "07-h1-people.png", "02-h1.png", "03-h4.png"), start=2):
         figure(pdf, number, file)
     if not args.preview:
         database(pdf)
-        figure(pdf, 6, "04-h16.png")
-        figure(pdf, 7, "05-h19.png")
+        database_queries(pdf)
+        figure(pdf, 8, "04-h16.png")
+        figure(pdf, 9, "05-h19.png")
         ml_design(pdf)
         ml_results(pdf, json.loads((ROOT / "reports/experiments/ml-h1.json").read_text(encoding="utf-8")))
-        figure(pdf, 10, "06-ml-calibration.png")
+        figure(pdf, 12, "06-ml-calibration.png")
         test_plan(pdf)
     pdf.save()
 

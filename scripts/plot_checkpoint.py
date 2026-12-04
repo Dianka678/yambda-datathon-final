@@ -90,15 +90,32 @@ def h1():
                      "На графике доля прослушиваний. Один человек может включить несколько разных треков.\n"
                      "При равном весе слушателей разница составляет +14,96 п. п. Источник: срез H1 в PostgreSQL.")
     vals = [late["groups"][s] for s in SOURCES]
-    for y, row, label, color in zip([1, 0], vals, SOURCE_LABELS, COLORS, strict=True):
-        value = row["share"] * 100
-        counts = f"{row['l']:,} из {row['n']:,}".replace(",", " ")
+    source_bars(ax, [(row["l"], row["n"]) for row in vals])
+    return fig
+
+
+def source_bars(ax, totals):
+    for y, (success, total), label, color in zip([1, 0], totals, SOURCE_LABELS, COLORS, strict=True):
+        value = 100 * success / total
+        counts = f"{success:,} из {total:,}".replace(",", " ")
         ax.barh(y, 100, color="#e6ddce", height=.35)
         ax.barh(y, value, color=color, height=.35)
         ax.text(0, y + .23, label, va="bottom", fontsize=15, color=DARK, weight="bold")
-        ax.text(value + 2, y, f"{number(value, 2)}%", va="center", fontsize=19, color=DARK, weight="bold")
+        interior = value > 86
+        ax.text(value - 2 if interior else value + 2, y, f"{number(value, 2)}%",
+                va="center", ha="right" if interior else "left", fontsize=19,
+                color="white" if interior else DARK, weight="bold")
         ax.text(0, y - .235, counts, va="top", fontsize=13, color=MUTED)
     ax.set(xlim=(0, 105), ylim=(-.47, 1.53), xticks=[], yticks=[])
+
+
+def user_reach():
+    sample = data("h1-user-reach")["sources"]
+    fig, ax = figure("Сколько людей слушали больше половины трека?",
+                     "Считаем человека, если хотя бы один его первый старт прошёл половину трека · позднее окно",
+                     "Каждого слушателя считаем один раз внутри источника. У слушателей было разное число первых стартов.\n"
+                     "Это доля людей с хотя бы одним таким случаем. На следующем слайде — основной результат H1 по событиям.")
+    source_bars(ax, [(sample[source]["n_users_with_listen_plus"], sample[source]["n_users"]) for source in SOURCES])
     return fig
 
 
@@ -166,7 +183,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, make_figure in (("01-eda", eda), ("02-h1", h1), ("03-h4", h4), ("04-h16", h16), ("05-h19", h19)):
+    for name, make_figure in (("01-eda", eda), ("02-h1", h1), ("03-h4", h4), ("04-h16", h16),
+                              ("05-h19", h19), ("07-h1-people", user_reach)):
         chart = make_figure()
         chart.savefig(args.output / f"{name}.png", dpi=150, facecolor=BG)
         plt.close(chart)

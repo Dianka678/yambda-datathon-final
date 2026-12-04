@@ -81,7 +81,8 @@ def plot_calibration(results, destination):
     fig, ax = plt.subplots(figsize=(9.6, 5.4), facecolor="#f3eee4")
     ax.set_facecolor("#f3eee4")
     ax.plot([0, 100], [0, 100], color="#796b5f", linestyle="--", label="Прогноз совпадает с фактом")
-    for key, name, color in (("baseline", "Константа по обучению", "#9b573a"),
+    baseline_pct = f"{results['baseline']['calibration'][0]['mean_probability'] * 100:.1f}".replace(".", ",")
+    for key, name, color in (("baseline", f"Один прогноз всем: {baseline_pct}%", "#9b573a"),
                              ("logistic_history", "Логистическая регрессия", "#46638a"),
                              ("catboost_history", "CatBoost", "#4c5954")):
         if key not in results:
@@ -93,8 +94,8 @@ def plot_calibration(results, destination):
     ax.set_title("Как часто слушали больше половины трека", loc="left", fontweight="bold", pad=14)
     ax.grid(alpha=.2)
     ax.legend(loc="upper left", frameon=False)
-    fig.text(.08, .02, "Точка — группа похожих прогнозов, минимум 100 прослушиваний. Listen+ — больше половины трека.", fontsize=9, color="#455d76")
-    fig.tight_layout(rect=(0, .05, 1, 1))
+    fig.text(.08, .016, "Базовый прогноз равен доле Listen+ в обучающих данных. Точка модели — группа от 100 похожих прогнозов.", fontsize=9, color="#5e5148")
+    fig.tight_layout(rect=(0, .06, 1, 1))
     destination.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(destination, dpi=150)
     plt.close(fig)

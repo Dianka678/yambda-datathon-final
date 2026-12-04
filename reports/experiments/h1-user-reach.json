@@ -1,0 +1,14 @@
+{
+  "period": "late",
+  "sources": {
+    "organic": {
+      "n_users": 97,
+      "n_users_with_listen_plus": 85
+    },
+    "recommendation": {
+      "n_users": 85,
+      "n_users_with_listen_plus": 80
+    }
+  },
+  "analysis_run_id": "68fb7cc7-bea4-4dcf-9945-a8551fd6e7f0"
+}
