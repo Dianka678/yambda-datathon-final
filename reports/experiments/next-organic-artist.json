@@ -1,0 +1,67 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "artist_sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+  "buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "cutoff_seconds": 22100000,
+  "horizon_seconds": 86400,
+  "history_seconds": 604800,
+  "shortlist_size": 3,
+  "exclusions": {
+    "no_organic": 18837,
+    "unknown_artist": 1926
+  },
+  "known_outcomes": 24220,
+  "users": 2389,
+  "hits": {
+    "popular": 338,
+    "history": 4223,
+    "history_and_current_artist": 4391
+  },
+  "changed_lists": {
+    "n": 5241,
+    "history": 725,
+    "history_and_current_artist": 893
+  },
+  "adding_current_artist_delta_pp": 0.6936416184971098,
+  "adding_current_artist_ci95_pp": [
+    0.5029041947251157,
+    0.8841077987223595
+  ]
+}
