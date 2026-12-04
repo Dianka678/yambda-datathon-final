@@ -80,9 +80,9 @@
   }
 
   el('artist-value').textContent = `${signed(release.h16.lift_pp)} п. п.`;
-  el('artist-detail').textContent = `Разница Listen+ внутри ${fmt(release.h16.users)} слушателей и групп длины. Интервал 95% от ${signed(release.h16.ci[0])} до ${signed(release.h16.ci[1])} п. п.`;
+  el('artist-detail').textContent = `Разница в доле стартов, где прослушали больше половины. Сравнили треки сопоставимой длины у одних и тех же ${fmt(release.h16.users)} слушателей. Интервал 95% от ${signed(release.h16.ci[0])} до ${signed(release.h16.ci[1])} п. п.`;
   el('slot-value').textContent = `${fmt(release.h19.baseline_pct, 2)}% → ${fmt(release.h19.one_slot_pct, 2)}%`;
-  el('slot-detail').textContent = `Офлайн-оценка на ${fmt(release.h19.days)} пользовательских днях. Интервал изменения Listen+ включает ноль.`;
+  el('slot-detail').textContent = `Так изменилась доля дней, когда в смоделированном топ‑3 был недавно выбранный артист. Проверили ${fmt(release.h19.days)} пользовательских дней. Улучшение глубины прослушивания пока не установлено.`;
   el('release').textContent = `Релиз PostgreSQL ${release.analysis_run_id} · ${release.metric_version} · ${release.cohort}`;
   el('period').addEventListener('change', render);
   el('length').addEventListener('change', render);
