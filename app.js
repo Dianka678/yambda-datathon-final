@@ -91,14 +91,14 @@
   el('slot-value').textContent = `${fmt(release.h19.baseline_pct, 2)}% → ${fmt(release.h19.one_slot_pct, 2)}%`;
   el('slot-detail').textContent = `Так изменилась доля дней, когда в смоделированном топ‑3 был недавно выбранный артист. Проверили ${fmt(release.h19.days)} пользовательских дней. Улучшение глубины прослушивания пока не установлено.`;
   charts.comparison(el('slot-chart'), [{ title: 'Дни с недавно выбранным артистом в топ‑3', values: [
-    { name: 'Базовый список', value: release.h19.baseline_pct, color: '#516773' },
-    { name: 'С одним слотом', value: release.h19.one_slot_pct, color: '#096b67' },
+    { name: 'Базовый список', value: release.h19.baseline_pct, color: 'var(--neutral)' },
+    { name: 'С одним слотом', value: release.h19.one_slot_pct, color: 'var(--rec)' },
   ] }], 2);
   if (weekly?.analysis_run_id === release.analysis_run_id && weekly.taste) {
     const { taste } = weekly;
     charts.comparison(el('taste-chart'), ['Первые 24 часа', 'Следующие 24 часа'].map((title, index) => ({ title, values: [
-      { name: 'Редкое звучание', value: taste.rare[index], color: '#b04d31' },
-      { name: 'Привычное звучание', value: taste.habitual[index], color: '#096b67' },
+      { name: 'Редкое звучание', value: taste.rare[index], color: 'var(--org)' },
+      { name: 'Привычное звучание', value: taste.habitual[index], color: 'var(--rec)' },
     ] })));
     el('taste-detail').textContent = `У ${fmt(taste.users)} слушателей доля повторного самостоятельного выбора редкого звучания упала на ${fmt(taste.drop_difference_pp, 1)} п. п. сильнее. В позднем окне всего ${fmt(taste.late_users)} слушателей. Для глубины рекомендаций данных недостаточно.`;
   } else {

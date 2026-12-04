@@ -2,36 +2,36 @@
 .artist-intro .filters p { font-size:12px; color:var(--muted); }
 .artist-cohorts,.artist-panels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
 .artist-cohort { border-top:4px solid var(--artist-color); }
-.artist-new { --artist-color:#4b6c93; }.artist-occasional { --artist-color:#b04d31; }.artist-regular { --artist-color:#096b67; }
+.artist-new { --artist-color:var(--neutral); }.artist-occasional { --artist-color:var(--org); }.artist-regular { --artist-color:var(--rec); }
 .artist-cohort h3+p { margin-top:6px; }.artist-cohort .number { color:var(--artist-color); }
 .artist-chart { margin-top:12px; }
-.artist-panel { padding:10px; border-radius:10px; background:#f6f9f8; }
+.artist-panel { padding:10px; border-radius:10px; background:var(--field); }
 .artist-panel h3 { font-size:16px; margin-bottom:7px; }
 .artist-measure { padding:5px 0; }.artist-measure-head { display:flex; justify-content:space-between; gap:6px; font-size:13px; align-items:baseline; }
 .artist-measure-head strong { color:var(--artist-color); white-space:nowrap; }
-.artist-track { height:8px; border-radius:6px; background:#e4ebe8; margin:4px 0 0; overflow:hidden; }
+.artist-track { height:8px; border-radius:6px; background:var(--track); margin:4px 0 0; overflow:hidden; }
 .artist-track i { display:block; height:100%; background:var(--artist-color); border-radius:6px; }
 .artist-measure small,.artist-note { color:var(--muted); font-size:12px; }.artist-note { margin-top:9px; }
 .depth-heading label,.monitor-head label { display:grid; gap:5px; color:var(--muted); font-size:12px; font-weight:700; }
-.depth-heading select,.monitor-head select { min-height:37px; border:1px solid #a8bfba; border-radius:7px; color:var(--ink); background:var(--paper); padding:5px 8px; }
+.depth-heading select,.monitor-head select { min-height:37px; border:1px solid var(--control-line); border-radius:7px; color:var(--ink); background:var(--paper); padding:5px 8px; }
 .monitor-head { display:flex; gap:12px; justify-content:space-between; align-items:start; }.monitor-filters { display:flex; flex-wrap:wrap; gap:9px; }
 .monitor-legend { margin:13px 0 4px; }.monitor-summary { margin-top:7px; }
-.signal-highlight { background:#fff3d7; color:#684514; padding:8px 12px; border-radius:7px; }
+.signal-highlight { background:var(--signal-soft); color:var(--signal-ink); padding:8px 12px; border-radius:7px; }
 .metric-table { overflow-x:auto; }
 .metric-table th,.metric-table td { vertical-align:top; padding:9px; }
 .metric-table th { color:var(--ink); }
 .ab-evidence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0; }
 .ab-evidence > div { padding:10px 12px; border:1px solid var(--line); border-radius:8px; }
 .ab-evidence p { font-size:13px; margin-top:5px; }
-#ab { background:#f4fbf8; color:var(--ink); border-color:#bad8ce; }
-#ab .eyebrow { color:#096b67; }
+#ab { background:var(--field); color:var(--ink); border-color:var(--line); }
+#ab .eyebrow { color:var(--rec); }
 #ab .ab-intro { color:var(--ink); }
-#ab .ab-evidence > div { background:#fff; }
-#ab .metric-table table { background:#fff; }
-#ab .metric-table thead { background:#e2f1eb; }
+#ab .ab-evidence > div { background:var(--paper); }
+#ab .metric-table table { background:var(--paper); }
+#ab .metric-table thead { background:var(--soft); }
 #ab .metric-table th,#ab .metric-table td { color:var(--ink); }
-.journey-track { height:6px; margin:6px 0; background:#e5eeeb; border-radius:6px; overflow:hidden; }
-.journey-track i { display:block; height:100%; background:#096b67; }
+.journey-track { height:6px; margin:6px 0; background:var(--track); border-radius:6px; overflow:hidden; }
+.journey-track i { display:block; height:100%; background:var(--rec); }
 .journey-row small { color:var(--muted); }
 .journey-audio { margin-top:12px; padding:10px 0; border-top:1px solid var(--line); }
 .journey-audio summary { cursor:pointer; font-weight:700; }
@@ -52,7 +52,7 @@
 .ab-result { margin-bottom:14px; }
 #selected-week-journey[hidden] { display:none; }
 .journey-period { display:grid; gap:4px; color:var(--muted); font-size:12px; font-weight:700; }
-.journey-period select { min-height:36px; border:1px solid #a8bfba; border-radius:7px; color:var(--ink); background:var(--paper); padding:5px 7px; max-width:100%; }
+.journey-period select { min-height:36px; border:1px solid var(--control-line); border-radius:7px; color:var(--ink); background:var(--paper); padding:5px 7px; max-width:100%; }
 .week-journey-link:not([hidden]) { display:inline-block; margin:6px 0 0 9px; }
 #journey-week-note { margin:0 0 13px; }
 @media (max-width:790px) { .artist-cohorts,.artist-panels { grid-template-columns:1fr; }.monitor-head { flex-direction:column; } }

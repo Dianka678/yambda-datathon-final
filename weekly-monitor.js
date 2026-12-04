@@ -41,7 +41,7 @@
       title,
       values: samples.map((row) => ({
         name: week(row), value: 100 * row[key] / row.episodes,
-        color: row === current ? '#096b67' : '#77949c',
+        color: row === current ? 'var(--rec)' : 'var(--neutral)',
       })),
     });
     window.YambdaCharts.comparison(find('weekly-artist-chart'), [group(['any', 'Доля эпизодов с другим треком артиста, %'])]);

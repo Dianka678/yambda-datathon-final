@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Как слушатели возвращаются к артистам, которых выбрали самостоятельно">
   <title>Рекомендации после самостоятельного выбора · Yambda</title>
-  <link rel="stylesheet" href="style.css?v=retention">
-  <link rel="stylesheet" href="artist.css?v=focused">
-  <link rel="stylesheet" href="model.css?v=plain-language">
+  <link rel="stylesheet" href="style.css?v=shared-theme">
+  <link rel="stylesheet" href="artist.css?v=shared-theme">
+  <link rel="stylesheet" href="model.css?v=weekly-forecast">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
-  <script defer src="charts.js?v=weekly-artist"></script>
+  <script defer src="charts.js?v=shared-theme"></script>
   <script defer src="weekly-artist-data.js"></script>
-  <script defer src="weekly-monitor.js?v=focused"></script>
+  <script defer src="weekly-monitor.js?v=shared-theme"></script>
   <script defer src="transitions.js?v=weekly-journey"></script>
-  <script defer src="transition-chart.js?v=focused"></script>
-  <script defer src="model-data.js"></script>
-  <script defer src="model-chart.js?v=plain-language"></script>
+  <script defer src="transition-chart.js?v=shared-theme"></script>
+  <script defer src="model-data.js?v=weekly-forecast"></script>
+  <script defer src="model-chart.js?v=weekly-forecast"></script>
   <script defer src="dashboard-layout.js?v=model-link"></script>
 </head>
 <body>
@@ -134,11 +134,12 @@
       </div>
       <div class="ml-grid">
         <article class="ml-card">
-          <h3>Прогноз и факт</h3><p class="muted" id="ml-context"></p>
-          <div id="ml-legend" class="ml-legend"></div>
-          <p class="ml-axis-label">Фактически произошло, %</p>
-          <canvas id="ml-calibration" aria-label="Фактическая доля против предсказанной вероятности" role="img"></canvas>
-          <p class="ml-axis-label ml-axis-x">Предсказанная вероятность, %</p>
+          <h3>Факт и прогноз по неделям</h3><p class="muted" id="ml-context"></p>
+          <div id="ml-timeline-legend" class="ml-legend"></div>
+          <p class="ml-axis-label" id="ml-week-y"></p>
+          <canvas id="ml-timeline" aria-label="Фактические данные и два прогноза по неделям" role="img"></canvas>
+          <p class="ml-axis-label ml-axis-x">Неделя теста</p>
+          <details class="ml-detail"><summary>Точные числа по неделям</summary><div id="ml-week-values" class="metric-table week-table"></div></details>
         </article>
         <article class="ml-card">
           <h3>Ошибка прогноза</h3>
@@ -165,15 +166,15 @@
           </details>
         </article>
       </div>
-      <details class="ml-detail ml-extra" id="ml-timeline-wrap" hidden>
-        <summary>Прогноз возврата по неделям</summary>
-        <div id="ml-timeline-legend" class="ml-legend"></div>
-        <p class="ml-axis-label">Доля возврата, %</p>
-        <canvas id="ml-timeline" aria-label="Факт и два прогноза возврата по неделям теста" role="img"></canvas>
-        <p class="ml-axis-label ml-axis-x">Неделя теста</p>
-        <div id="ml-week-values" class="metric-table week-table"></div>
+      <details class="ml-detail ml-extra" id="ml-calibration-details">
+        <summary>Дополнительно · калибровка прогнозов</summary>
+        <div class="ml-legend" id="ml-legend"></div>
+        <p class="muted">Точки объединяют группы от 100 прогнозов. Пунктир показывает, где вероятность совпала с фактической долей.</p>
+        <p class="ml-axis-label">Фактически произошло, %</p>
+        <canvas id="ml-calibration" aria-label="Фактическая доля против предсказанной вероятности" role="img"></canvas>
+        <p class="ml-axis-label ml-axis-x">Предсказанная вероятность, %</p>
+        <details class="ml-detail"><summary>Точные числа калибровки</summary><div id="ml-cal-values" class="metric-table week-table"></div></details>
       </details>
-      <details class="ml-detail ml-extra"><summary>Точные значения графика «Прогноз и факт»</summary><div id="ml-cal-values" class="metric-table week-table"></div></details>
       <a class="evidence-link" id="ml-method" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/docs/ml.md">Как проверяли модели</a>
     </section>
     </details>

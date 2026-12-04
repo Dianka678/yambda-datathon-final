@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Дашборд первых наблюдаемых прослушиваний Yambda">
   <title>Первое прослушивание · Yambda</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=shared-theme">
+  <link rel="stylesheet" href="artist.css?v=shared-theme">
   <script defer src="data.js"></script>
   <script defer src="weeks.js"></script>
   <script defer src="transitions.js"></script>
-  <script defer src="charts.js"></script>
-  <script defer src="transition-chart.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="charts.js?v=shared-theme"></script>
+  <script defer src="transition-chart.js?v=shared-theme"></script>
+  <script defer src="app.js?v=shared-theme"></script>
 </head>
 <body>
   <header class="topbar"><div class="frame topbar-inner">
@@ -67,13 +68,14 @@
         </div>
         <div id="journey-bar" class="journey-bar" aria-hidden="true"></div>
         <div id="journey-summary" class="journey-summary" aria-live="polite"></div>
-        <div class="journey-head journey-detail-head"><div><h3>Тот же трек, тот же артист или новый?</h3><p class="muted">Разбивка внутри выбранного источника следующего старта.</p></div>
+        <div class="journey-head journey-detail-head"><div><h3>Тот же трек, тот же артист или новый?</h3><p class="muted" id="journey-detail-size"></p></div>
           <label>Следующий трек слушатель <select id="journey-next">
             <option value="recommendation">Начал из рекомендаций</option><option value="organic">Включил сам</option>
           </select></label>
         </div>
         <p id="journey-highlight" class="journey-highlight" aria-live="polite"></p>
         <div id="journey-detail" class="journey-detail"></div>
+        <details class="journey-audio"><summary>Разбивка по звучанию</summary><div id="journey-sound" class="journey-detail"></div></details>
         <p class="evidence-note">Отдельная выборка, позднее окно. Без аудиоданных звучание остаётся неизвестным. Фильтры H1 на эту диаграмму не влияют.</p>
         <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/next-start-24h.md">Как считали переходы</a>
       </article>
