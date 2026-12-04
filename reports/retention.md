@@ -35,11 +35,14 @@
 
 Короткий сигнал изменил Brier на −0,00000444. 95% интервал от −0,00002310 до +0,00001436 включает ноль. Убедительного улучшения прогноза возврата на следующие сутки не установлено. Для общего прогноза активности базовая модель уже информативна. Пользу свежего выбора для конкретного слота и глубины проверяем отдельно в A/B. [Агрегаты прогноза](experiments/retention.json)
 
+При переобучении без числа стартов и числа активных дней за неделю ошибка Brier выросла с **0,15990 до 0,17978**. 95% интервал разницы от +0,01859 до +0,02111. При удалении давности последнего старта ошибка выросла на 0,00083, без суточных счётчиков — на 0,00046. Удаление счётчиков за 1 и 6 часов дало неопределённую разницу. [Диагностика признаков и прогноз по неделям](experiments/retention-features.json)
+
 ## Воспроизведение
 
 ```bash
 python -m pip install -r requirements-ml.txt
 python ml/train_retention.py --input data/flat/50m/multi_event.parquet \
   --artist data/catalog/artist_item_mapping.parquet \
-  --output reports/experiments/retention.json --dashboard dashboard/retention-data.js
+  --output reports/experiments/retention.json --dashboard dashboard/retention-data.js \
+  --ablation-output reports/experiments/retention-features.json
 ```

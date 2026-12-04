@@ -14,6 +14,9 @@ from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from model_diagnostics import feature_correlations
+from train_h1 import metrics
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from d0_parquet_audit import FILE_SHA256, REVISION, file_digest, valid_id
 from listen_catalog import label_for, single_labels
@@ -96,6 +99,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("input", "artist", "output", "dashboard"):
         parser.add_argument(f"--{key}", type=Path, required=True)
+    parser.add_argument("--ablation-output", type=Path)
     args = parser.parse_args()
     if file_digest(args.input) != FILE_SHA256:
         raise ValueError("Expected the pinned Yambda flat/50m event file")
@@ -136,6 +140,40 @@ def main():
     payload = json.dumps(result, indent=2)
     args.output.write_text(payload + "\n", encoding="utf-8")
     args.dashboard.write_text(f"window.YAMBDA_RETENTION = {payload};\n", encoding="utf-8")
+    if args.ablation_output:
+        full = models["activity"].predict_proba(features[test, :len(BASELINE)])[:, 1]
+        groups = (
+            ("recency", ("minutes_since_listen",)),
+            ("short_activity", ("starts_1h", "starts_6h")),
+            ("day_activity", ("starts_24h", "organic_24h")),
+            ("week_activity", ("starts_7d", "active_days_7d")),
+        )
+        ablation = {}
+        reduced_week = None
+        for key, names in groups:
+            keep = [i for i, name in enumerate(BASELINE) if name not in names]
+            model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))
+            model.fit(features[train][:, keep], actual[train])
+            reduced = model.predict_proba(features[test][:, keep])[:, 1]
+            ablation[key] = {"removed": names, **brier_delta_interval(actual[test], full, reduced, users[test])}
+            if key == "week_activity":
+                reduced_week = reduced
+        diagnostics = summarize(days[test], users[test], actual[test], {
+            "constant": np.full(int(test.sum()), prevalence), "without": reduced_week, "with": full,
+        })
+        diagnostics["models"] = {
+            key: metrics(actual[test], prediction) for key, prediction in (
+                ("constant", np.full(int(test.sum()), prevalence)), ("without", reduced_week), ("with", full))
+        }
+        diagnostics["correlations"] = feature_correlations({
+            name: features[test, index] for index, name in enumerate(BASELINE)
+            if name != "starts_1h"
+        })
+        args.ablation_output.write_text(json.dumps({
+            "n_test": int(test.sum()), "event_sha256": FILE_SHA256, "test_first_day_index": TEST_DAY,
+            "brier_full": float(np.mean((full - actual[test]) ** 2)), "brier_without_minus_full": ablation,
+            "dashboard_diagnostics": diagnostics,
+        }, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
