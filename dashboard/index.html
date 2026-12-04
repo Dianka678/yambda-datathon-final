@@ -7,6 +7,8 @@
   <title>Первое прослушивание · Yambda</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
+  <script defer src="weeks.js"></script>
+  <script defer src="charts.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -31,6 +33,17 @@
       <div class="heading"><h2 id="depth-title">Сравнение источников</h2><p id="selection" aria-live="polite"></p></div>
       <div id="metrics" class="kpis" aria-live="polite" aria-atomic="true"></div>
       <div id="scope" class="scope"></div>
+      <article id="dynamics" class="card timeline">
+        <div class="timeline-head">
+          <div><h3>Как менялась глубина по неделям?</h3><p class="muted">Доля первых прослушиваний больше половины трека, %. Недели отсчитываются от начала лога.</p></div>
+          <label>Смотреть неделю <select id="week-choice" aria-controls="week-focus"></select></label>
+        </div>
+        <div class="legend timeline-legend"><span><i class="rec"></i>Рекомендации</span><span><i class="org"></i>Самостоятельный выбор</span></div>
+        <canvas id="weekly-chart" aria-label="Доли по источникам и относительным неделям" role="img"></canvas>
+        <div id="week-focus" class="week-focus" aria-live="polite"></div>
+        <p class="muted" id="week-note"></p>
+        <details class="week-table"><summary>Точные числа по неделям</summary><div id="week-table"></div></details>
+      </article>
       <div class="heading chart-heading"><div><h2>Процент и секунды</h2><p>Длительность меняет картину. На графиках все группы длины выбранного периода, выделение отвечает фильтру выше.</p></div></div>
       <div class="legend"><span><i class="rec"></i>Рекомендации</span><span><i class="org"></i>Самостоятельный выбор</span></div>
       <div class="charts">
@@ -40,8 +53,8 @@
     </section>
     <section id="experiment" class="section" aria-labelledby="experiment-title">
       <div class="heading product-heading"><div>
-        <h2 id="experiment-title">Что происходит, когда в рекомендациях появляется артист, которого слушатель уже выбирал сам?</h2>
-        <p>Сравнили глубину прослушивания, затем проверили, как один слот для недавно выбранного артиста меняет список рекомендаций.</p>
+        <h2 id="experiment-title">Как рекомендациям быстрее подстраиваться под слушателя?</h2>
+        <p>Человек сам включил артиста и, возможно, хочет услышать ещё один его трек прямо сейчас. Если потом он переключается на другое звучание, попробуем быстрее адаптировать рекомендации к новому выбору.</p>
       </div></div>
       <div class="signals">
         <article class="card accent evidence">
@@ -55,8 +68,19 @@
           <p class="eyebrow">H19 · ЧТО СДЕЛАЛИ ОФЛАЙН</p>
           <h3>Отдали один из трёх слотов другому треку артиста</h3>
           <strong id="slot-value" class="number compact"></strong>
+          <div id="slot-chart" class="slot-chart" aria-label="Сравнение двух офлайн-выдач"></div>
           <p id="slot-detail" class="muted"></p>
           <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/artist-slot.md">Как собирали топ‑3</a>
+        </article>
+        <article class="card taste">
+          <div>
+            <p class="eyebrow">H24 · КАК МЕНЯЛСЯ ИНТЕРЕС</p>
+            <h3>Интерес к редкому звучанию угасал быстрее</h3>
+            <p class="muted">После короткой серии похожих треков сравнили, как часто слушатель снова сам включал похожий трек и слушал больше половины. Редкое звучание — то, которое он раньше так не слушал в наблюдаемой истории.</p>
+            <p id="taste-detail" class="muted"></p>
+            <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/temporary-taste.md">Как проверяли H24</a>
+          </div>
+          <div id="taste-chart" class="taste-chart"></div>
         </article>
         <article class="card proposal">
           <p class="eyebrow">ПРЕДЛАГАЕМЫЙ A/B-ТЕСТ</p>
@@ -67,9 +91,10 @@
             <div><dt>Что измерим за 24 часа</dt><dd>Как часто после самостоятельного выбора слушатель начинает другой трек этого артиста из рекомендаций. Случаи без старта остаются в расчёте.</dd></div>
             <div><dt>За чем проследим</dt><dd>Глубина прослушивания, дизлайки и разнообразие артистов.</dd></div>
           </dl>
+          <p class="ab-intro"><strong>Отдельная проверка гибкости.</strong> Сравнить, помогает ли быстрее снижать вес короткого всплеска редкого звучания, сохраняя вес того, к чему слушатель возвращается в разные дни.</p>
         </article>
       </div>
-      <p class="evidence-note">H16 и H19 используют отдельные выборки. Фильтры периода и длины выше меняют только сравнение H1.</p>
+      <p class="evidence-note">H16, H19 и H24 используют отдельные выборки. Yambda показывает действия и похожесть звучания. Настроение слушателя в данных не размечено. Фильтры выше меняют только H1.</p>
     </section>
     <footer id="method" class="section method"><h2>Как читать данные</h2><p>Первое событие ищем во всей доступной истории пары «пользователь–трек». При совпадении в первом 5-секундном бине пара исключается из H1. Окна разделены на отметке 22 100 000 относительных секунд. Расчётное время — длина, умноженная на процент трека.</p><p>Yambda фиксирует старты. Для оценки влияния изменённой выдачи нужны показы и рандомизированный эксперимент.</p><p id="release" class="release"></p></footer>
   </main>
