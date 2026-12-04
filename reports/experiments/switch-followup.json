@@ -1,0 +1,81 @@
+{
+  "revision": "eb2b2586d41846153dfb8d0fd7f63e9509fb5b21",
+  "event_sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "artist_sha256": "cf1110aa2413ed70008ec9232d395660b2181ffda731002fb74da54e87b6f25d",
+  "buckets": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "cutoff_seconds": 22100000,
+  "horizon_seconds": 86400,
+  "switches": 45141,
+  "users": 2790,
+  "first_next": {
+    "organic": {
+      "same_artist": 4986,
+      "different_artist": 28093,
+      "same_track": 2688,
+      "unknown": 19
+    },
+    "ambiguous": {
+      "unknown": 4092
+    },
+    "recommendation": {
+      "different_artist": 4288,
+      "same_artist": 51,
+      "same_track": 6,
+      "unknown": 1
+    },
+    "none": {
+      "unknown": 917
+    }
+  },
+  "cumulative_other_track_same_artist": {
+    "rec_3600s": 723,
+    "organic_3600s": 8459,
+    "rec_21600s": 1656,
+    "organic_21600s": 9951,
+    "rec_86400s": 3374,
+    "organic_86400s": 11711
+  },
+  "both_sources": {
+    "n": 1365,
+    "recommendation_later": 1109,
+    "recommendation_earlier": 254,
+    "tied_bin": 2,
+    "median_recommendation_minus_organic_seconds": 13965
+  }
+}
