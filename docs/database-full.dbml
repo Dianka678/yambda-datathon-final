@@ -1,0 +1,534 @@
+// Полная схема по sql/demo/001_schema.sql, 006_artist_research.sql и sql/analysis/001–005.
+// Файл предназначен для визуализации в dbdiagram.io. VIEW показаны как Table с явной пометкой типа.
+// Ref fk_* — реальные FK PostgreSQL. Ref logical_* — логические связи чтения без SQL-ограничений.
+// PK и UNIQUE указаны только там, где они объявлены в SQL. Не генерировать миграции из этой визуализации.
+
+Project yambda_datathon {
+  database_type: 'PostgreSQL'
+  Note: 'Исходные события, версии расчета, аналитические VIEW, BI-кэши и признаки ML. VIEW и MATERIALIZED VIEW изображены как Table с пометками. Синие fk_ показывают физические ограничения. Серые logical_ показывают связи чтения. Производные поля Python не являются столбцами БД.'
+}
+
+
+Table core.load_batch [headercolor: #526C57] {
+  batch_id uuid [pk]
+  data_revision text [not null]
+  source_sha256 text [not null]
+  sample_rule text [not null]
+  n_rows bigint [not null]
+  loaded_at timestamptz [not null, default: `now()`]
+  Note: 'TABLE. Партия импорта. CHECK n_rows > 0.'
+}
+
+Table core.event [headercolor: #526C57] {
+  batch_id uuid [not null]
+  source_row bigint [not null]
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  event_type text
+  is_organic smallint
+  played_ratio_pct integer
+  track_length_seconds bigint
+  indexes {
+    (batch_id, source_row) [pk]
+  }
+  Note: 'TABLE. Исходные события. CHECK source_row >= 0 и source_time_bin >= 0 при известном времени. Исходные повторы доступны для аудита.'
+}
+
+Table analytics.analysis_run [headercolor: #526C57] {
+  analysis_run_id uuid [pk]
+  history_start_bin bigint [not null]
+  cutoff_bin bigint [not null]
+  last_observed_bin bigint [not null]
+  week_anchor bigint [not null]
+  Note: 'TABLE. Версия анализа. CHECK 0 <= history_start_bin <= cutoff_bin <= last_observed_bin. Временные поля хранят относительные секунды с точностью 5 секунд.'
+}
+
+Table analytics.run_batch [headercolor: #526C57] {
+  analysis_run_id uuid [not null]
+  batch_id uuid [not null]
+  indexes {
+    (analysis_run_id, batch_id) [pk]
+  }
+  Note: 'TABLE. Связь версии расчета с партиями данных.'
+}
+
+Table bi.h1_release [headercolor: #526C57] {
+  analysis_run_id uuid [pk]
+  published_at timestamptz [not null, default: `now()`]
+  Note: 'TABLE. Опубликованные версии. BEFORE INSERT OR UPDATE guard_h1_release вызывает bi.check_h1_release и проверяет четыре базовых среза и границы числителей.'
+}
+
+Table research_artist.events [headercolor: #526C57] {
+  source_row bigint [pk]
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  event_type text
+  is_organic smallint
+  played_ratio_pct integer
+  track_length_seconds bigint
+  Note: 'TABLE. События широкой когорты. DDL не задает FK на каталог. Загрузчик создает частичный индекс research_events_user_time по (uid, source_time_bin) WHERE event_type = listen. Частичное условие описано здесь, поскольку обычный DBML index не передает его полностью.'
+}
+
+Table research_artist.item_artist [headercolor: #526C57] {
+  item_id bigint [not null]
+  artist_id bigint [not null]
+  Note: 'TABLE. Связи треков и артистов из каталога. В DDL не заданы PK и UNIQUE, поэтому они здесь не добавлены.'
+}
+
+Table research_artist.release [headercolor: #526C57] {
+  revision text [pk]
+  event_sha256 text [not null]
+  artist_sha256 text [not null]
+  event_rows bigint [not null]
+  catalog_rows bigint [not null]
+  Note: 'TABLE. Версия источников широкой когорты. CHECK event_rows > 0 и catalog_rows > 0. Связь с событиями задается процессом загрузки, FK отсутствует.'
+}
+
+Table analytics.event_identity [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  batch_id uuid
+  source_row bigint
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  event_type text
+  is_organic smallint
+  played_ratio_pct integer
+  track_length_seconds bigint
+  raw_copies bigint
+  Note: 'VIEW. Источник core.event и run_batch. Одна строка на точное событие внутри версии. raw_copies сохраняет число исходных копий.'
+}
+
+Table analytics.listen_clean [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  source text
+  played_ratio_pct integer
+  track_length_seconds bigint
+  is_listen_plus boolean
+  playback_segment text
+  length_segment text
+  Note: 'VIEW. Пригодные listen из event_identity. Процент выше 100 сохраняется.'
+}
+
+Table analytics.reaction_clean [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  source text
+  reaction_type text
+  Note: 'VIEW. Реакции like, unlike, dislike, undislike после фильтров пригодности.'
+}
+
+Table analytics.listen_bin [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  distinct_events bigint
+  raw_events bigint
+  is_organic smallint
+  played_ratio_pct integer
+  track_length_seconds bigint
+  batch_id uuid
+  source_row bigint
+  Note: 'VIEW. Группировка event_identity по версии, слушателю, треку и времени, включая неоднозначную историю.'
+}
+
+Table analytics.first_listen [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  item_id bigint
+  source_time_bin bigint
+  source text
+  played_ratio_pct integer
+  track_length_seconds bigint
+  is_eligible boolean
+  exclusion_reason text
+  is_listen_plus boolean
+  batch_id uuid
+  source_row bigint
+  n_raw_first_bin bigint
+  n_distinct_first_bin bigint
+  is_eligible_after_dedup boolean
+  exclusion_after_dedup text
+  next_listen_bin bigint
+  Note: 'VIEW. Первый наблюдаемый listen пары по всей доступной истории. Строгая политика H1 исключает ничьи первого бина. Альтернативная пригодность нужна для чувствительности после дедупликации.'
+}
+
+Table analytics.listen_plus_by_user [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  period_key text
+  uid bigint
+  source text
+  n_events bigint
+  n_listen_plus bigint
+  Note: 'VIEW. Агрегат first_listen по слушателю, источнику и временному окну.'
+}
+
+Table analytics.listen_plus_by_source [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  period_key text
+  source text
+  n_events bigint
+  n_listen_plus bigint
+  n_users bigint
+  Note: 'VIEW. Суммы listen_plus_by_user по источнику.'
+}
+
+Table analytics.listen_plus_paired [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  period_key text
+  n_users_union bigint
+  n_paired_users bigint
+  mean_diff_pp numeric
+  Note: 'VIEW. Разница долей источников внутри слушателя с равным весом парных слушателей.'
+}
+
+Table analytics.user_listen_history_30d [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  source_time_bin bigint
+  prior_listens_30d bigint
+  bins_since_previous_listen bigint
+  has_full_history_30d boolean
+  seconds_since_previous_listen bigint
+  Note: 'VIEW. Прошлые 30 суток из listen_bin, текущий временной бин исключен. Поле bins_since_previous_listen содержит разницу относительных секунд.'
+}
+
+Table analytics.activity_by_user [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  source text
+  activity_group text
+  n_events bigint
+  n_listen_plus bigint
+  Note: 'VIEW. Поздние пригодные first_listen с полным окном истории. Граница активности 30 прошлых запусков.'
+}
+
+Table analytics.activity_by_source [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  source text
+  activity_group text
+  n_events bigint
+  n_listen_plus bigint
+  n_users bigint
+  Note: 'VIEW. Агрегаты activity_by_user по группе активности и источнику.'
+}
+
+Table analytics.activity_gap [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  low_gap_pp numeric
+  high_gap_pp numeric
+  contrast_pp numeric
+  n_matched_users bigint
+  matched_contrast_pp numeric
+  Note: 'VIEW. Различия источников и контраст между группами активности.'
+}
+
+Table analytics.track_return_7d [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  item_id bigint
+  source text
+  source_time_bin bigint
+  length_segment text
+  playback_group text
+  returned_7d boolean
+  eligible_under_strict_policy boolean
+  Note: 'VIEW. Возврат к треку за 7 суток после первого listen с глубиной >=100. Только полное будущее окно.'
+}
+
+Table analytics.return_by_user [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  source text
+  length_segment text
+  playback_group text
+  n_pairs bigint
+  n_returns bigint
+  n_strict_pairs bigint
+  n_strict_returns bigint
+  Note: 'VIEW. Возвраты по слушателю и срезам, строгая политика хранится отдельно.'
+}
+
+Table analytics.return_by_stratum [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  source text
+  length_segment text
+  playback_group text
+  n_pairs bigint
+  n_returns bigint
+  n_strict_pairs bigint
+  n_strict_returns bigint
+  n_users bigint
+  Note: 'VIEW. Суммы return_by_user внутри среза.'
+}
+
+Table analytics.return_gap [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  n_above_100 bigint
+  standardized_gap_pp numeric
+  strict_standardized_gap_pp numeric
+  Note: 'VIEW. Стандартизованная разница возвратов выше 100 против ровно 100 процентов.'
+}
+
+Table bi.track_week_kpi [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  item_id bigint
+  source text
+  week_key bigint
+  n_listens bigint
+  n_listen_plus bigint
+  n_played_zero bigint
+  n_played_exact_100 bigint
+  n_played_above_100 bigint
+  n_like_events bigint
+  n_unlike_events bigint
+  n_dislike_events bigint
+  n_undislike_events bigint
+  like_event_balance bigint
+  week_start_bin bigint
+  week_end_bin_exclusive bigint
+  is_partial_week boolean
+  Note: 'VIEW. Недельные счетчики треков из listen_clean и reaction_clean. Баланс событий лайков не является состоянием лайка.'
+}
+
+Table bi.track_week_kpi_cache [headercolor: #B66E46] {
+  analysis_run_id uuid
+  item_id bigint
+  source text
+  week_key bigint
+  n_listens bigint
+  n_listen_plus bigint
+  n_played_zero bigint
+  n_played_exact_100 bigint
+  n_played_above_100 bigint
+  n_like_events bigint
+  n_unlike_events bigint
+  n_dislike_events bigint
+  n_undislike_events bigint
+  like_event_balance bigint
+  week_start_bin bigint
+  week_end_bin_exclusive bigint
+  is_partial_week boolean
+  indexes {
+    (analysis_run_id, item_id, week_key, source) [unique, name: 'track_week_kpi_cache_key']
+    (analysis_run_id, week_key, source) [name: 'track_week_kpi_cache_period']
+  }
+  Note: 'MATERIALIZED VIEW. Опциональный кэш track_week_kpi, первоначально WITH NO DATA. Обновляется REFRESH.'
+}
+
+Table analytics.pair_listen_counts [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  uid bigint
+  item_id bigint
+  n_listens bigint
+  n_organic bigint
+  n_recommendation bigint
+  n_unresolved_source bigint
+  has_undated_listen boolean
+  Note: 'VIEW. Один наблюдаемый старт пары за бин. Источник определяется согласованностью, неоднозначные источники считаются отдельно.'
+}
+
+Table analytics.first_listen_depth_by_length [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  period_key text
+  length_segment text
+  source text
+  n_events bigint
+  n_users bigint
+  n_listen_plus bigint
+  n_with_seconds bigint
+  median_played_ratio_pct double
+  median_played_seconds_est double
+  Note: 'VIEW. Глубина первых пригодных listen по длине. Расчет секунд length * ratio / 100.'
+}
+
+Table bi.h1_kpi [headercolor: #B66E46] {
+  analysis_run_id uuid
+  period_key text
+  length_segment text
+  source text
+  n_events bigint
+  n_listen_plus bigint
+  n_users bigint
+  n_with_seconds bigint
+  median_ratio_pct double
+  median_seconds double
+  n_users_union bigint
+  n_paired_users bigint
+  paired_gap_pp numeric
+  indexes {
+    (analysis_run_id, period_key, length_segment, source) [unique, name: 'h1_kpi_key']
+  }
+  Note: 'MATERIALIZED VIEW. Кэш H1. Гранулярность версия, окно, длина, источник. WITH NO DATA до первого REFRESH.'
+}
+
+Table bi.h1_dashboard [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  period_key text
+  length_segment text
+  source text
+  n_events bigint
+  n_listen_plus bigint
+  n_users bigint
+  n_with_seconds bigint
+  median_ratio_pct double
+  median_seconds double
+  n_users_union bigint
+  n_paired_users bigint
+  paired_gap_pp numeric
+  Note: 'VIEW. JOIN h1_kpi и h1_release. Чтение только опубликованных версий. Доступ dashboard_reader.'
+}
+
+Table bi.h1_weekly [headercolor: #B66E46] {
+  analysis_run_id uuid
+  period_key text
+  length_segment text
+  week_index bigint
+  source text
+  n_events bigint
+  n_listen_plus bigint
+  n_users bigint
+  is_partial_week boolean
+  indexes {
+    (analysis_run_id, period_key, length_segment, week_index, source) [unique, name: 'h1_weekly_key']
+  }
+  Note: 'MATERIALIZED VIEW. Недельные H1-агрегаты first_listen, включая overall и all. WITH NO DATA до первого REFRESH.'
+}
+
+Table bi.h1_dashboard_weekly [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  period_key text
+  length_segment text
+  week_index bigint
+  source text
+  n_events bigint
+  n_listen_plus bigint
+  n_users bigint
+  is_partial_week boolean
+  Note: 'VIEW. JOIN h1_weekly и h1_release. Опубликованные недельные срезы. Доступ dashboard_reader.'
+}
+
+Table ml.h1_training [headercolor: #7A87A3] {
+  analysis_run_id uuid
+  batch_id uuid
+  source_row bigint
+  prediction_time_bin bigint
+  target integer
+  prior_user_starts_30d bigint
+  seconds_since_user_start bigint
+  prior_track_starts_30d bigint
+  prior_user_starts_1d bigint
+  prior_active_bins_7d bigint
+  prior_user_organic_30d bigint
+  prior_track_starts_7d bigint
+  Note: 'VIEW. Первые пригодные рекомендованные старты после полных 30 суток истории. Только события строго до текущего бина для признаков. target = процент >50. Доступ ml_reader. Производные доли, log1p, заполнение и масштабирование выполняются в Python.'
+}
+
+Table research_artist.artist_single [headercolor: #7A87A3] {
+  item_id bigint
+  artist_id bigint
+  Note: 'VIEW. Группировка item_artist по item_id с HAVING min(artist_id)=max(artist_id). Одна однозначная связь на трек.'
+}
+
+Table research_artist.listen_bins [headercolor: #7A87A3] {
+  uid bigint
+  source_time_bin bigint
+  item_id bigint
+  is_organic smallint
+  one_start boolean
+  Note: 'VIEW. DISTINCT запусков events, затем группировка по слушателю и времени. one_start отмечает однозначный запуск.'
+}
+
+Ref fk_event_batch: core.event.batch_id > core.load_batch.batch_id [color: #315CA8]
+Ref fk_run_batch_run: analytics.run_batch.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #315CA8]
+Ref fk_run_batch_batch: analytics.run_batch.batch_id > core.load_batch.batch_id [color: #315CA8]
+Ref fk_release_run: bi.h1_release.analysis_run_id - analytics.analysis_run.analysis_run_id [color: #315CA8]
+
+// Логические связи. Кардинальность относится к данным представления, SQL FK отсутствует.
+Ref logical_identity_event: analytics.event_identity.(batch_id, source_row) > core.event.(batch_id, source_row) [color: #9AA2AD]
+Ref logical_identity_run: analytics.event_identity.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_listen_run: analytics.listen_clean.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_reaction_run: analytics.reaction_clean.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_first_run: analytics.first_listen.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_first_bin: analytics.first_listen.(analysis_run_id, uid, item_id, source_time_bin) - analytics.listen_bin.(analysis_run_id, uid, item_id, source_time_bin) [color: #9AA2AD]
+Ref logical_pair_run: analytics.pair_listen_counts.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_history_run: analytics.user_listen_history_30d.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_h1_user_run: analytics.listen_plus_by_user.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_h1_source_run: analytics.listen_plus_by_source.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_h1_paired_run: analytics.listen_plus_paired.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_activity_user_run: analytics.activity_by_user.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_activity_source_run: analytics.activity_by_source.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_activity_gap_run: analytics.activity_gap.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_return_first: analytics.track_return_7d.(analysis_run_id, uid, item_id) - analytics.first_listen.(analysis_run_id, uid, item_id) [color: #9AA2AD]
+Ref logical_return_user_run: analytics.return_by_user.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_return_stratum_run: analytics.return_by_stratum.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_return_gap_run: analytics.return_gap.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_depth_run: analytics.first_listen_depth_by_length.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_track_week_run: bi.track_week_kpi.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_track_week_cache: bi.track_week_kpi_cache.(analysis_run_id, item_id, week_key, source) - bi.track_week_kpi.(analysis_run_id, item_id, week_key, source) [color: #9AA2AD]
+Ref logical_kpi_run: bi.h1_kpi.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_dashboard_kpi: bi.h1_dashboard.(analysis_run_id, period_key, length_segment, source) - bi.h1_kpi.(analysis_run_id, period_key, length_segment, source) [color: #9AA2AD]
+Ref logical_dashboard_release: bi.h1_dashboard.analysis_run_id > bi.h1_release.analysis_run_id [color: #9AA2AD]
+Ref logical_weekly_run: bi.h1_weekly.analysis_run_id > analytics.analysis_run.analysis_run_id [color: #9AA2AD]
+Ref logical_weekly_cache: bi.h1_dashboard_weekly.(analysis_run_id, period_key, length_segment, week_index, source) - bi.h1_weekly.(analysis_run_id, period_key, length_segment, week_index, source) [color: #9AA2AD]
+Ref logical_weekly_release: bi.h1_dashboard_weekly.analysis_run_id > bi.h1_release.analysis_run_id [color: #9AA2AD]
+Ref logical_ml_first: ml.h1_training.(analysis_run_id, batch_id, source_row) - analytics.first_listen.(analysis_run_id, batch_id, source_row) [color: #9AA2AD]
+Ref logical_artist_single: research_artist.item_artist.item_id > research_artist.artist_single.item_id [color: #9AA2AD]
+Ref logical_artist_events: research_artist.events.item_id > research_artist.artist_single.item_id [color: #9AA2AD]
+Ref logical_artist_bins: research_artist.listen_bins.item_id > research_artist.artist_single.item_id [color: #9AA2AD]
+
+TableGroup source {
+ core.load_batch
+ core.event
+}
+TableGroup versions {
+ analytics.analysis_run
+ analytics.run_batch
+ bi.h1_release
+}
+TableGroup analytic_views {
+ analytics.event_identity
+ analytics.listen_clean
+ analytics.reaction_clean
+ analytics.listen_bin
+ analytics.first_listen
+ analytics.listen_plus_by_user
+ analytics.listen_plus_by_source
+ analytics.listen_plus_paired
+ analytics.user_listen_history_30d
+ analytics.activity_by_user
+ analytics.activity_by_source
+ analytics.activity_gap
+ analytics.track_return_7d
+ analytics.return_by_user
+ analytics.return_by_stratum
+ analytics.return_gap
+ analytics.pair_listen_counts
+ analytics.first_listen_depth_by_length
+}
+TableGroup dashboard {
+ bi.track_week_kpi
+ bi.track_week_kpi_cache
+ bi.h1_kpi
+ bi.h1_dashboard
+ bi.h1_weekly
+ bi.h1_dashboard_weekly
+}
+TableGroup machine_learning {
+ ml.h1_training
+}
+TableGroup artist_research {
+ research_artist.events
+ research_artist.item_artist
+ research_artist.release
+ research_artist.artist_single
+ research_artist.listen_bins
+}
