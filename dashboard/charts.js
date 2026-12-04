@@ -14,7 +14,7 @@
     return item;
   }
 
-  function renderWeeks(rows, onFocus = () => {}) {
+  function renderWeeks(rows, onFocus = () => {}, flagged = new Set()) {
     const canvas = document.getElementById('weekly-chart');
     const choice = document.getElementById('week-choice');
     const focus = document.getElementById('week-focus');
@@ -29,7 +29,7 @@
     const previous = choice.value;
     const partial = (week) => Object.values(byWeek.get(week)).some((row) => row.is_partial_week);
     choice.replaceChildren(...keys.map((week) => {
-      const option = create('option', `${week + 1}${partial(week) ? ' · неполная' : ''}`);
+      const option = create('option', `${week + 1}${partial(week) ? ' · неполная' : ''}${flagged.has(week) ? ' · точка для разбора' : ''}`);
       option.value = String(week);
       return option;
     }));
@@ -58,6 +58,8 @@
         ctx.beginPath(); ctx.moveTo(left, y(tick)); ctx.lineTo(right, y(tick)); ctx.stroke();
         ctx.fillText(String(tick), left - 8, y(tick));
       }
+      ctx.fillStyle = '#f4d8a4';
+      for (const week of flagged) ctx.fillRect(x(week) - 3, top, 6, bottom - top);
       const focused = Number(choice.value);
       ctx.strokeStyle = '#98b4ae';
       ctx.setLineDash([3, 4]);

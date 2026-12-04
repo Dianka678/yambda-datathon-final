@@ -8,8 +8,8 @@
   const pct = (count, total) => total ? (count * 100 / total).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%' : '—';
   const totalOf = (rows) => rows.reduce((sum, row) => sum + row.n, 0);
   const routes = [
-    ['recommendation', 'Из рекомендаций', '#096b67'], ['organic', 'Самостоятельный выбор', '#b04d31'],
-    ['none', 'Старта за сутки не видно', '#9aa9ae'], ['ambiguous', 'Первый старт неоднозначен', '#596875'],
+    ['recommendation', 'Включили из рекомендаций', '#096b67'], ['organic', 'Выбрали сами', '#b04d31'],
+    ['none', 'Нового старта за сутки нет', '#9aa9ae'], ['ambiguous', 'Порядок стартов неизвестен', '#596875'],
   ];
   const artistRows = [['same_track', 'Тот же трек'], ['same_artist', 'Другой трек того же артиста'],
     ['different_artist', 'Другой артист'], ['unknown', 'Артист неизвестен']];
@@ -29,32 +29,42 @@
     const nDifferent = totalOf(comparable.filter((row) => row.sound === 'different'));
     const nComparable = totalOf(comparable);
     find('journey-highlight').textContent = nComparable
-      ? `Звучание сравнили в ${number(nComparable)} из ${number(otherArtists)} переходов к другому артисту. Среди сопоставимых переходов звук отличался в ${number(nDifferent)} случаях (${pct(nDifferent, nComparable)}).`
+      ? `Для переходов к другому артисту удалось сравнить ${number(nComparable)} из ${number(otherArtists)} пар. Из сопоставимых пар ${number(nDifferent)} звучали по-разному (${pct(nDifferent, nComparable)}).`
       : 'Для выбранного маршрута нет переходов к другому артисту с двумя доступными аудиоэмбеддингами.';
     const selectedTotal = totalOf(detail);
+    find('journey-detail-size').textContent = `Доли среди ${number(selectedTotal)} следующих стартов выбранного источника.`;
+    const audio = [];
     find('journey-detail').replaceChildren(...artistRows.map(([artist, label]) => {
       const group = detail.filter((row) => row.artist === artist);
       const count = totalOf(group);
       const node = element('div', undefined, 'journey-row');
       const title = element('div', undefined, 'journey-row-head');
-      title.append(element('strong', label), element('span', `${number(count)} · ${pct(count, selectedTotal)}`));
-      node.append(title);
+      title.append(element('span', label), element('strong', pct(count, selectedTotal)));
+      const track = element('div', undefined, 'journey-track');
+      const fill = element('i');
+      fill.style.width = selectedTotal ? `${100 * count / selectedTotal}%` : '0%';
+      track.append(fill);
+      node.append(title, track, element('small', number(count)));
       if (artist !== 'same_track' && count) {
+        const audioRow = element('div', undefined, 'journey-row');
+        audioRow.append(element('strong', label));
         const breakdown = element('div', undefined, 'sound-breakdown');
         for (const [sound, soundLabel] of soundRows) {
           const n = totalOf(group.filter((row) => row.sound === sound));
           breakdown.append(element('span', `${soundLabel} · ${number(n)}`, `sound-${sound}`));
         }
-        node.append(breakdown);
+        audioRow.append(breakdown);
+        audio.push(audioRow);
       }
       return node;
     }));
+    find('journey-sound').replaceChildren(...audio);
   }
 
   function render() {
     const rows = data.distribution[find('journey-start').value];
     const total = totalOf(rows);
-    find('journey-size').textContent = `${number(total)} исходных прослушиваний с полными сутками наблюдения.`;
+    find('journey-size').textContent = `Проверили ${number(total)} исходных прослушиваний, после которых в логе есть полные сутки наблюдения.`;
     const bar = find('journey-bar');
     const summary = find('journey-summary');
     bar.replaceChildren();

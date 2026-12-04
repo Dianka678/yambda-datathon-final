@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Как слушатели возвращаются к артистам, которых выбрали самостоятельно">
   <title>Интерес к артисту · Yambda</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="artist.css">
+  <link rel="stylesheet" href="style.css?v=retention">
+  <link rel="stylesheet" href="artist.css?v=retention">
   <script defer src="artists.js"></script>
   <script defer src="artist.js"></script>
   <script defer src="weeks.js"></script>
-  <script defer src="charts.js"></script>
-  <script defer src="weekly-monitor.js"></script>
+  <script defer src="charts.js?v=retention"></script>
+  <script defer src="weekly-monitor.js?v=retention"></script>
   <script defer src="transitions.js"></script>
-  <script defer src="transition-chart.js"></script>
+  <script defer src="transition-chart.js?v=retention"></script>
+  <script defer src="retention-data.js"></script>
+  <script defer src="retention-chart.js"></script>
 </head>
 <body>
   <header class="topbar"><div class="frame topbar-inner">
     <a class="brand" href="#top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Yambda <span>Datathon</span></a>
-    <nav aria-label="Разделы"><a href="#return">Возврат</a><a href="#depth">Глубина</a><a href="#weekly">Недели</a><a href="#transition">За 24 часа</a><a href="#method">Метод</a></nav>
+    <nav aria-label="Разделы"><a href="#return">Возврат</a><a href="#depth">Глубина</a><a href="#weekly">Недели</a><a href="#transition">За 24 часа</a><a href="#ab">Эксперимент</a><a href="#retention">Прогноз</a></nav>
   </div></header>
   <main class="frame" id="top">
     <section class="intro artist-intro" aria-labelledby="title">
@@ -54,36 +56,64 @@
         <div id="week-focus" class="week-focus" aria-live="polite"></div>
         <p class="muted" id="week-note"></p>
         <p id="monitor-summary" class="artist-note monitor-summary" aria-live="polite"></p>
+        <button id="latest-week-signal" class="signal-button" type="button" hidden></button>
         <details class="week-table"><summary>Точные числа по неделям</summary><div id="week-table"></div></details>
       </article>
-      <p class="artist-note">Рост самостоятельных стартов — повод проверить, меняется ли интерес в конкретных сегментах. По общей доле нельзя определить, что переключился каждый конкретный слушатель или что рекомендации ухудшились.</p>
+      <p class="artist-note">Жёлтым отмечены полные недели, когда доля самостоятельных стартов выросла, а доля глубоких стартов из рекомендаций упала. Сравниваем с предыдущей полной неделей. В эти моменты стоит разобрать, какую музыку люди выбирали сами и каким группам могла бы помочь более быстрая адаптация. Доли по неделям описывают выборку в целом. Для переходов отдельных слушателей смотри разбор за 24 часа.</p>
     </section>
     <section id="transition" class="section" aria-labelledby="transition-title" hidden>
       <div class="heading product-heading"><div>
-        <h2 id="transition-title">Куда ушёл слушатель за следующие 24 часа?</h2>
-        <p>Берём первый следующий трек в истории. Смотрим, сам ли человек его включил, сменился ли артист и насколько похож звук.</p>
+        <h2 id="transition-title">Что слушатель включил дальше?</h2>
+        <p>За следующие 24 часа смотрим первый новый старт. Так видно, когда человек продолжил слушать рекомендации, когда сам выбрал музыку и остался ли с тем же артистом. Это помогает выбрать ситуации для теста гибких рекомендаций.</p>
       </div></div>
       <article class="card journey">
         <div class="journey-head">
-          <div><h3>Что включили после первого знакомства с треком</h3><p class="muted" id="journey-size"></p></div>
-          <label>Первый трек слушатель <select id="journey-start">
-            <option value="organic">Включил сам</option><option value="recommendation">Начал из рекомендаций</option>
+          <div><h3>1. Откуда пришёл следующий старт</h3><p class="muted" id="journey-size"></p></div>
+          <label>Как начался исходный трек <select id="journey-start">
+            <option value="organic">Слушатель включил сам</option><option value="recommendation">Из рекомендаций</option>
           </select></label>
         </div>
         <div id="journey-bar" class="journey-bar" aria-hidden="true"></div>
         <div id="journey-summary" class="journey-summary" aria-live="polite"></div>
-        <div class="journey-head journey-detail-head"><div><h3>Тот же трек, тот же артист или новый?</h3><p class="muted">Разбивка внутри выбранного источника следующего старта.</p></div>
-          <label>Следующий трек слушатель <select id="journey-next">
-            <option value="recommendation">Начал из рекомендаций</option><option value="organic">Включил сам</option>
+        <div class="journey-head journey-detail-head"><div><h3>2. Остались ли с тем же артистом</h3><p class="muted" id="journey-detail-size"></p></div>
+          <label>Как начался следующий трек <select id="journey-next">
+            <option value="recommendation">Из рекомендаций</option><option value="organic">Слушатель включил сам</option>
           </select></label>
         </div>
-        <p id="journey-highlight" class="journey-highlight" aria-live="polite"></p>
         <div id="journey-detail" class="journey-detail"></div>
-        <p class="evidence-note">Отдельная выборка, позднее окно. Без аудиоданных звучание остаётся неизвестным. Фильтр артиста выше на эту диаграмму не влияет.</p>
+        <details class="journey-audio"><summary>Насколько похоже звучали треки</summary>
+          <p class="evidence-note">Сравнить звук можно, если у обоих треков есть аудиоэмбеддинг. Поэтому доли похожести относятся только к сопоставимым парам.</p>
+          <p id="journey-highlight" class="journey-highlight" aria-live="polite"></p><div id="journey-sound" class="journey-detail"></div>
+        </details>
+        <p class="evidence-note">Считаем первый старт строго после исходного. Если несколько треков начались в одном 5-секундном интервале, порядок неизвестен. Диаграмма использует все подходящие эпизоды позднего окна.</p>
         <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/next-start-24h.md">Как считали переходы</a>
       </article>
     </section>
-    <section id="ab" class="section card proposal"><p class="eyebrow">ПРОДУКТОВАЯ ГИПОТЕЗА</p><h2>Поможет ли один ранний слот?</h2><p class="ab-intro">После самостоятельного выбора артиста поднимаем один другой его трек в топ‑3 и проверяем, чаще ли слушатель начнёт другой трек этого артиста за сутки. В логе видно, когда началось прослушивание. В A/B дополнительно нужен журнал показов.</p></section>
+    <section id="ab" class="section card proposal"><p class="eyebrow">ПРОДУКТОВАЯ ГИПОТЕЗА · ПЛАН A/B</p><h2>Поможет ли один ранний слот продолжить слушать?</h2>
+      <p class="ab-intro">Если после самостоятельного выбора артиста поднять один другой его трек в топ‑3 рекомендаций, больше слушателей прослушают свыше половины другого трека этого артиста из рекомендаций в течение 24 часов.</p>
+      <div class="ab-evidence">
+        <div><strong>Что увидели в данных</strong><p>За сутки другой рекомендованный трек артиста начался в 6,94% эпизодов у регулярных слушателей и в 3,30% у тех, кто недавно не выбирал артиста и не слушал его глубоко.</p></div>
+        <div><strong>Что получилось офлайн</strong><p>Один слот поднял долю списков со свежим артистом с 8,47% до 22,71%. Прирост глубины в симуляции не установлен.</p></div>
+        <div><strong>Статус гипотезы</strong><p>A/B ещё не проводили. Реальный эффект на глубину и возврат остаётся открытым.</p></div>
+      </div>
+      <div class="metric-table week-table"><table><thead><tr><th scope="col">Что измеряем</th><th scope="col">Зачем это нужно</th></tr></thead><tbody>
+        <tr><th scope="row">Прослушали больше половины другого трека артиста за 24 часа</th><td>Главная метрика. Показывает, стало ли больше удачных продолжений после самостоятельного выбора.</td></tr>
+        <tr><th scope="row">Начали другой трек артиста из рекомендаций за 24 часа</th><td>Помогло ли раннее предложение перейти к следующему треку?</td></tr>
+        <tr><th scope="row">Суммарное время прослушивания за 24 часа, минуты</th><td>Стали ли люди слушать больше музыки или это время перешло от других артистов к выбранному?</td></tr>
+        <tr><th scope="row">Снова включили музыку во вторые сутки</th><td>Сколько участников вернулись к музыке в промежутке 24–48 часов после самостоятельного выбора?</td></tr>
+      </tbody></table></div>
+      <p class="artist-note">В A/B обе группы формируются по одному правилу. В знаменатель входят все участники с подходящим самостоятельным выбором, включая тех, кто дальше ничего не включил. Для оценки эффекта понадобятся случайное распределение пользователей и журнал показов.</p>
+    </section>
+    <section id="retention" class="section" aria-labelledby="retention-title" hidden>
+      <div class="heading"><div><h2 id="retention-title">Предсказываем возврат к музыке</h2><p>В конце активных суток прогнозируем, включит ли слушатель хотя бы один трек в следующие 24 часа. Проверяем, помогает ли знать, что человек выбирал сам за последние 1 и 6 часов.</p></div></div>
+      <article class="card artist-chart">
+        <div id="retention-overall" class="artist-panels" aria-live="polite"></div>
+        <p id="retention-result" class="artist-note"></p>
+        <div class="metric-table week-table"><table id="retention-weeks"></table></div>
+        <p class="artist-note">Для этой офлайн-проверки отсчёт начинается на границе относительных суток Yambda. В A/B вторые сутки отсчитываются от момента самостоятельного выбора. Недельные сигналы помогают выбрать сегменты для разбора, а эффект раннего слота измеряется в A/B.</p>
+        <a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/retention.md">Данные, признаки и воспроизведение</a>
+      </article>
+    </section>
     <footer id="method" class="section method"><h2>Как считали</h2><p>Группы отражают, в сколько разных дней за предыдущие 30 суток человек сам выбирал этого артиста и прослушивал больше половины. На анализ берём один исходный эпизод на пару «слушатель–артист». Длительность звучания рассчитана как длина трека × доля прослушивания.</p><p><a class="evidence-link" href="https://github.com/Dianka678/yambda-datathon-final/blob/main/reports/artist-interest.md">Методика и числа исследования</a> · <a class="evidence-link" href="h1.html">Исходное сравнение рекомендаций и самостоятельных стартов</a></p></footer>
   </main>
 </body>
