@@ -296,14 +296,13 @@ def correlations(pdf, model):
     pdf.showPage()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT/"presentation/yambda-datathon-defense.pdf")
-    args = parser.parse_args()
+TITLE = "Yambda Datathon | Когда рекомендовать другой трек выбранного артиста"
+
+
+def draw_deck(pdf):
     setup_fonts()
     d.use_opening_style()
-    pdf = canvas.Canvas(str(args.output), pagesize=(W, H), pageCompression=1)
-    pdf.setTitle("Yambda Datathon | Когда рекомендовать другой трек выбранного артиста")
+    pdf.setTitle(TITLE)
     d.cover(pdf)
     d.data_and_method(pdf, d.experiment("cleaning-audit"), d.experiment("postgres-artist-research"))
     approach(pdf)
@@ -320,6 +319,14 @@ def main():
     queries(pdf)
     ml_architecture(pdf)
     correlations(pdf, models)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT/"presentation/yambda-datathon-defense.pdf")
+    args = parser.parse_args()
+    pdf = canvas.Canvas(str(args.output), pagesize=(W, H), pageCompression=1)
+    draw_deck(pdf)
     pdf.save()
     print(args.output)
 

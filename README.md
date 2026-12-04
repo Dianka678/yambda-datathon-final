@@ -9,7 +9,7 @@
 | Эксперименты | [Реестр H1–H24](reports/hypotheses-register.md) · [профиль данных и очистка](reports/dataset-profile.md) |
 | Готовность к защите | [Проверка по оригинальным критериям](docs/defense-readiness.md) · [что происходит после смены артиста](reports/switch-followup.md) |
 | Модель | [Архитектура, признаки и метрики](docs/ml.md) · [воспроизведение](ml/README.md) |
-| Презентация | [Защита в стиле открытия дататона](presentation/yambda-datathon-defense.pdf) · [технические материалы](docs/dashboard-defense-technical.md) · [версия в стиле дашборда](presentation/yambda-dashboard-defense.pdf) |
+| Презентация | [PDF для показа](presentation/yambda-datathon-defense.pdf) · [редактируемый PowerPoint](presentation/yambda-datathon-editable.pptx) · [SVG-слайды](presentation/yambda-datathon-svg.zip) · [текст выступления](presentation/yambda-defense-script.md) · [технические материалы](docs/dashboard-defense-technical.md) |
 
 На защите задаём один вопрос: **как быстро слушатель начинает другие треки артиста после самостоятельного выбора?** Показываем недельный спад, переходы и продолжительность интереса. Гипотеза для A/B — **если после самостоятельного выбора артиста поднять другой его трек в топ-3, больше слушателей прослушают свыше половины другого трека этого артиста из рекомендаций за 24 часа**. [Проверка угасания интереса к артисту](reports/artist-bursts.md)
 

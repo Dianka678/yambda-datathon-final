@@ -1,8 +1,12 @@
-# Презентация чекпоинта · сценарий 5–6 слайдов
+# Презентация защиты Yambda Datathon
 
 ## Актуальный PDF защиты
 
 [Защита в стиле открытия дататона](yambda-datathon-defense.pdf) использует тёмную обложку с мотивом открытия, тёплые светлые слайды и графики на исходных агрегатах.
+
+- [PowerPoint](yambda-datathon-editable.pptx) — 25 слайдов и заметки докладчика. Текст, схемы и графики собраны из редактируемых объектов PowerPoint. Столбцы, линии и подписи графиков можно править отдельно.
+- [25 слайдов в SVG](yambda-datathon-svg.zip) — отдельные векторные файлы для вставки или редактирования в векторном редакторе.
+- [Подробный текст выступления](yambda-defense-script.md) — что говорить на каждом слайде, как читать цифры и на какие расчёты ссылаться в ответах жюри.
 
 | Пункт ТЗ | Слайды |
 |---|---:|
@@ -16,6 +20,15 @@
 | SQL дашборда, материализация, триггер и индексы | 21–23 |
 
 Собрать PDF можно командой `python presentation/build_datathon_defense.py`. [Технические материалы и источники](../docs/dashboard-defense-technical.md)
+
+Для пересборки SVG и PowerPoint удобнее использовать тот же исходник:
+
+```text
+python presentation/export_editable_scene.py --scene defense-scene.json
+node presentation/export_powerpoint.mjs defense-scene.json presentation/yambda-defense-script.md presentation/yambda-datathon-editable.pptx
+```
+
+Для второй команды нужен `@oai/artifact-tool`. Если пакет установлен в другом каталоге, укажите путь к его точке входа в `YAMBA_ARTIFACT_TOOL`. Промежуточный файл `defense-scene.json` можно хранить вне репозитория.
 
 ## Ранний сценарий чекпоинта
 

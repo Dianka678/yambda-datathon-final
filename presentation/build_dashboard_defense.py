@@ -43,7 +43,8 @@ def percent(value, digits=1):
 
 
 def draw(pdf, value, x, y, width=842, size=18, color=None, bold=False):
-    return text(pdf, value, x, y, width, size, INK if color is None else color, bold)
+    renderer = getattr(pdf, "record_text", text)
+    return renderer(pdf, value, x, y, width, size, INK if color is None else color, bold)
 
 
 def box(pdf, x, top, width, height, tone=None):
