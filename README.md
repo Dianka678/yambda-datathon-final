@@ -5,7 +5,7 @@
 | Материал | Где открыть |
 |---|---|
 | Дашборд с фильтрами | [Открыть онлайн](https://dianka678.github.io/yambda-datathon-final/) · [локальный запуск](dashboard/README.md) |
-| База данных | [Схема, импорт и запрос](sql/demo/README.md) · [как показать и обосновать устройство](docs/database-defense.md) |
+| База данных | [Полная ER-диаграмма](presentation/database-clear.png) · [схема, импорт и запрос](sql/demo/README.md) · [как показать и обосновать устройство](docs/database-defense.md) |
 | Эксперименты | [Реестр H1–H24](reports/hypotheses-register.md) · [профиль данных и очистка](reports/dataset-profile.md) |
 | Готовность к защите | [Проверка по оригинальным критериям](docs/defense-readiness.md) · [что происходит после смены артиста](reports/switch-followup.md) |
 | Модель | [Архитектура, признаки и метрики](docs/ml.md) · [воспроизведение](ml/README.md) |
