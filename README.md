@@ -1,12 +1,18 @@
 # Yambda Datathon · итоговый проект
 
+## Основная продуктовая гипотеза
+
+**Если после самостоятельного выбора артиста поднять один другой его трек в ближайшую тройку рекомендаций, больше слушателей за 24 часа прослушают больше половины другого рекомендованного трека этого артиста.**
+
+[Полный отчет исследования](reports/full-research-report.md) объединяет проверку данных, очистку, 13 исходных графиков, все H1–H24, последующие исследования артистов, результаты ML и происхождение каждого материала. Наблюдения обосновывают A/B-тест, его продуктовый эффект пока не измерен.
+
 При первом наблюдаемом прослушивании более половины трека прозвучало в **74,29%** начатых рекомендаций и **50,57%** самостоятельных стартов. PostgreSQL воспроизвела этот результат на закреплённой когорте из **590 351 события**. [Отчёт H1](reports/hypothesis.md)
 
 | Материал | Где открыть |
 |---|---|
 | Дашборд с фильтрами | [Открыть онлайн](https://dianka678.github.io/yambda-datathon-final/) · [локальный запуск](dashboard/README.md) |
 | База данных | [Полная ER-диаграмма](presentation/database-clear.png) · [схема, импорт и запрос](sql/demo/README.md) · [как показать и обосновать устройство](docs/database-defense.md) |
-| Эксперименты | [Реестр H1–H24](reports/hypotheses-register.md) · [профиль данных и очистка](reports/dataset-profile.md) |
+| Эксперименты | [Полный отчет исследования](reports/full-research-report.md) · [реестр H1–H24](reports/hypotheses-register.md) · [профиль данных и очистка](reports/dataset-profile.md) |
 | Готовность к защите | [Проверка по оригинальным критериям](docs/defense-readiness.md) · [что происходит после смены артиста](reports/switch-followup.md) |
 | Модель | [Архитектура, признаки и метрики](docs/ml.md) · [воспроизведение](ml/README.md) |
 | Презентация | [PDF для показа](presentation/yambda-datathon-defense.pdf) · [редактируемый PowerPoint](presentation/yambda-datathon-editable.pptx) · [SVG-слайды](presentation/yambda-datathon-svg.zip) · [текст выступления](presentation/yambda-defense-script.md) · [технические материалы](docs/dashboard-defense-technical.md) |

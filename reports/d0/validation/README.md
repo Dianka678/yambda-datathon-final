@@ -73,7 +73,7 @@
 
 ## Команды
 
-Выполните команды из корня репозитория. Для полного прогона скачайте закреплённый Parquet в `data/flat/50m/multi_event.parquet` или передайте свой локальный путь через `--real`. Для прогона на синтетике достаточно файлов в этом каталоге и зависимостей из `requirements-d0.txt`. [Подготовка Parquet](../../d0-data-quality.md#воспроизведение) · [Фикстура](https://github.com/Dianka678/yambda-datathon/blob/main/reports/d0/validation/fixture.csv) · [Код проверки](https://github.com/Dianka678/yambda-datathon/blob/main/reports/d0/validation/verify.py) · [SQL-пересчёт](https://github.com/Dianka678/yambda-datathon/blob/main/reports/d0/validation/oracle.sql) · [Исходный протокол](https://github.com/Dianka678/yambda-datathon/blob/main/reports/d0/validation/checks.csv)
+Выполните команды из корня репозитория. Для полного прогона скачайте закреплённый Parquet в `data/flat/50m/multi_event.parquet` или передайте свой локальный путь через `--real`. Для прогона на синтетике достаточно файлов в этом каталоге и зависимостей из `requirements-d0.txt`. [Подготовка Parquet](../../d0-data-quality.md#воспроизведение) · [Фикстура](fixture.csv) · [Код проверки](verify.py) · [SQL-пересчёт](oracle.sql) · [Исходный протокол](checks.csv)
 
 ```bash
 python3 -m venv .venv

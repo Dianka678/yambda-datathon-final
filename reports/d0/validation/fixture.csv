@@ -1,0 +1,32 @@
+case,uid,item_id,timestamp,event_type,is_organic,played_ratio_pct,track_length_seconds
+later before earliest in file,188,1,12,listen,1,99,120
+strict threshold,188,1,0,listen,0,50,119
+first after reaction,188,2,10,listen,1,51,120
+reaction,188,2,0,like,1,,120
+over 100 and zero length,188,3,20,listen,0,120,0
+same item other user,416,1,29,listen,0,51,240
+organic only user,509,1,9,listen,1,49,
+organic second item,509,2,19,listen,1,100,239
+exact tie first copy,188,4,4,listen,0,80,
+ratio tie,416,4,10,listen,1,60,120
+source tie,509,4,20,listen,0,90,120
+unknown first,188,5,6,listen,7,90,120
+known later,188,5,7,listen,0,90,120
+null source first,416,5,8,listen,,75,240
+null ratio first,509,5,9,listen,1,,240
+known ratio later,509,5,21,listen,1,90,240
+dated with undated history,188,6,25,listen,0,90,120
+only undated,416,6,,listen,1,80,120
+invalid item,509,,2,listen,1,80,120
+missing uid,,1,2,listen,0,80,120
+excluded uid,1,1,2,listen,1,80,120
+cutoff same pair,416,1,30,listen,1,100,120
+only at cutoff,519,1,30,listen,0,100,120
+after cutoff,188,8,31,listen,1,100,120
+unknown event type,188,9,0,,0,,120
+undated contaminates dated,188,6,,listen,1,80,120
+tie second different ratio,416,4,10,listen,1,40,120
+tie second different source,509,4,20,listen,1,90,120
+exact tie second copy,188,4,4,listen,0,80,
+exact duplicate after first,188,1,12,listen,1,99,120
+zero percent on eligible pair,509,3,15,listen,1,0,119

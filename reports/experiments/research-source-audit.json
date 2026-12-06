@@ -1,0 +1,825 @@
+{
+  "source_repository": "Dianka678/yambda-datathon",
+  "source_branch": "codex/research-main-hypothesis",
+  "source_commit": "fb946cb403e71fc49189771852e403eee2513fac",
+  "final_base_commit": "f5ceeb3ef98db7aae95c6039580cdc4e1f4d597b",
+  "audit_date": "2026-12-06",
+  "raw_data_recalculated": false,
+  "source_files": [
+    {
+      "path": "reports/activity-hypothesis.md",
+      "sha": "6c8bf29684502d8a0eab6ca3d2c0b62024ef5238",
+      "bytes": 3429,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "6c8bf29684502d8a0eab6ca3d2c0b62024ef5238",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/activity-hypothesis.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/activity-protocol.md",
+      "sha": "bf328b712c0bae8d37d6447bffa505d10b0a060f",
+      "bytes": 3369,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "bf328b712c0bae8d37d6447bffa505d10b0a060f",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/activity-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/album-signal-protocol.md",
+      "sha": "9d5c819771eb1f5c0438477cf7a9c7cd3015f19e",
+      "bytes": 5245,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "9d5c819771eb1f5c0438477cf7a9c7cd3015f19e",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/album-signal-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/album-signal.md",
+      "sha": "387f02a9ecfc621670c1dd61f8fc5027a85b4bd6",
+      "bytes": 9578,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "387f02a9ecfc621670c1dd61f8fc5027a85b4bd6",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/album-signal.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/artist-rerank-protocol.md",
+      "sha": "06571fb8b151f9d60b7c0ae27c165ca6dcd54ea9",
+      "bytes": 5280,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "06571fb8b151f9d60b7c0ae27c165ca6dcd54ea9",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/artist-rerank-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/artist-rerank.md",
+      "sha": "6d70b2517072a28a3afd0d64a507c4dcdfde5be3",
+      "bytes": 10160,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "6d70b2517072a28a3afd0d64a507c4dcdfde5be3",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/artist-rerank.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/artist-slot-protocol.md",
+      "sha": "c6701f88365a29d33d4325ce49b962be9bb9c047",
+      "bytes": 3147,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "c6701f88365a29d33d4325ce49b962be9bb9c047",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/artist-slot-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/artist-slot.md",
+      "sha": "324cdef6d81a5677c09f04aea5de827c3d80ee94",
+      "bytes": 4842,
+      "status": "Финальная версия с уточнениями",
+      "status_at_audit": "different",
+      "final_git_blob_sha": "7af96960188f35d4c42b835d33db03dd144f8a50",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/artist-slot.md",
+      "final_matches_source": false
+    },
+    {
+      "path": "reports/catalog-analysis.md",
+      "sha": "ba7a84b410b008e191278fe61e9c44be51004bf6",
+      "bytes": 9182,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "ba7a84b410b008e191278fe61e9c44be51004bf6",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/catalog-analysis.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/catalog-protocol.md",
+      "sha": "86663ec1c54412b1b9c6c03ae782a57e6d4f84a6",
+      "bytes": 4315,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "86663ec1c54412b1b9c6c03ae782a57e6d4f84a6",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/catalog-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/context-timing-protocol.md",
+      "sha": "511ee6d15358c533114083a651c86610f56401d2",
+      "bytes": 4251,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "511ee6d15358c533114083a651c86610f56401d2",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/context-timing-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/context-timing.md",
+      "sha": "acdfc52f311f2573a243c481dc7f917e3005761c",
+      "bytes": 9121,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "acdfc52f311f2573a243c481dc7f917e3005761c",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/context-timing.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0-data-quality.md",
+      "sha": "7af0ec8ae54cfaa8138a27e67b4cbd4ec7e748c5",
+      "bytes": 21456,
+      "status": "Финальная версия с уточнениями",
+      "status_at_audit": "different",
+      "final_git_blob_sha": "7af0ec8ae54cfaa8138a27e67b4cbd4ec7e748c5",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0-data-quality.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/exclusions.csv",
+      "sha": "c440036c0c2d1f2a8947b76a2c60a5d9dd25a1f8",
+      "bytes": 9492,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "c440036c0c2d1f2a8947b76a2c60a5d9dd25a1f8",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/exclusions.csv",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/length_segments.csv",
+      "sha": "d74c35f5358bc80a25d957bf027aa6b4b01e002e",
+      "bytes": 893,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "d74c35f5358bc80a25d957bf027aa6b4b01e002e",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/length_segments.csv",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/manifest.json",
+      "sha": "2e1dd0f9e0be582636e567760ee54f2b53f1a1ff",
+      "bytes": 5294,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "2e1dd0f9e0be582636e567760ee54f2b53f1a1ff",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/manifest.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/summary.csv",
+      "sha": "ef0a2456e5631a9e8111349f70425320ca4f0e7e",
+      "bytes": 1164,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "ef0a2456e5631a9e8111349f70425320ca4f0e7e",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/summary.csv",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/time_windows.csv",
+      "sha": "1ea53ead2fdd36f2569618ebf11da0ca2c96e495",
+      "bytes": 1400,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "1ea53ead2fdd36f2569618ebf11da0ca2c96e495",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/time_windows.csv",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/validation/README.md",
+      "sha": "49c8cf653f2436e2f70dbdf6b86de221b3f6a066",
+      "bytes": 14641,
+      "status": "Финальная версия с уточнениями",
+      "status_at_audit": "different",
+      "final_git_blob_sha": "49c8cf653f2436e2f70dbdf6b86de221b3f6a066",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/validation/README.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/validation/checks.csv",
+      "sha": "7262d77e3ae3426ebb91caaf71e2bcccae4f29dc",
+      "bytes": 237451,
+      "status": "Перенесен из исходной ветки",
+      "status_at_audit": "missing",
+      "final_git_blob_sha": "7fb3299ea354c957bb015c789ad7880856a439b2",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/validation/checks.csv",
+      "final_matches_source": false
+    },
+    {
+      "path": "reports/d0/validation/fixture.csv",
+      "sha": "712dfd1eca7a467f52a99060b4d28ab39e8f2bcf",
+      "bytes": 1403,
+      "status": "Перенесен из исходной ветки",
+      "status_at_audit": "missing",
+      "final_git_blob_sha": "712dfd1eca7a467f52a99060b4d28ab39e8f2bcf",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/validation/fixture.csv",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/validation/oracle.sql",
+      "sha": "2d0b2e09f15777061075b04bef2243878c295668",
+      "bytes": 1637,
+      "status": "Перенесен из исходной ветки",
+      "status_at_audit": "missing",
+      "final_git_blob_sha": "2d0b2e09f15777061075b04bef2243878c295668",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/validation/oracle.sql",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/d0/validation/verify.py",
+      "sha": "7aa1c70bec0fff99e08c882d85708c6e29a7de86",
+      "bytes": 15528,
+      "status": "Перенесен из исходной ветки",
+      "status_at_audit": "missing",
+      "final_git_blob_sha": "7aa1c70bec0fff99e08c882d85708c6e29a7de86",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/d0/validation/verify.py",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/data-quality.md",
+      "sha": "b0bb984f83999e7e4df0fb405b6372aa8a21bc7c",
+      "bytes": 1362,
+      "status": "Финальная версия с уточнениями",
+      "status_at_audit": "different",
+      "final_git_blob_sha": "320fd7dd7d3a0bc36abd15f261217b767f2350a9",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/data-quality.md",
+      "final_matches_source": false
+    },
+    {
+      "path": "reports/dataset-profile.md",
+      "sha": "244db5d2e8addc993536b5f67a95abeccddec498",
+      "bytes": 10109,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "244db5d2e8addc993536b5f67a95abeccddec498",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/dataset-profile.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/dislike-diagnostics-protocol.md",
+      "sha": "a3ad47ffb19b0cecfe488b13550d6b9109a2ade2",
+      "bytes": 4179,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "a3ad47ffb19b0cecfe488b13550d6b9109a2ade2",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/dislike-diagnostics-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/dislike-diagnostics.md",
+      "sha": "3c110a15e890612f5b0b3628226ad5445ae8bf2b",
+      "bytes": 10429,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "3c110a15e890612f5b0b3628226ad5445ae8bf2b",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/dislike-diagnostics.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/early_window_comparison.png",
+      "sha": "cb8105854c346da775f237bae2e4a0425632261b",
+      "bytes": 83909,
+      "status": "Перенесен из исходной ветки",
+      "status_at_audit": "missing",
+      "final_git_blob_sha": "cb8105854c346da775f237bae2e4a0425632261b",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/early_window_comparison.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/eda.md",
+      "sha": "6011f51c0f584e4dc02d680013bd4722238fbe9f",
+      "bytes": 9114,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "6011f51c0f584e4dc02d680013bd4722238fbe9f",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/eda.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/activity-hypothesis.json",
+      "sha": "7006b8252545c23d5d0a3bbec4da852b908d1cd2",
+      "bytes": 1361,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "7006b8252545c23d5d0a3bbec4da852b908d1cd2",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/activity-hypothesis.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/activity-hypothesis.png",
+      "sha": "b8c4b5aa180655b8deaaf42962c5fc3c9ff6735c",
+      "bytes": 63252,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "b8c4b5aa180655b8deaaf42962c5fc3c9ff6735c",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/activity-hypothesis.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/activity-tails.png",
+      "sha": "d66937be51d1c0c17f3a3acbfe992f6cd0274882",
+      "bytes": 73415,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "d66937be51d1c0c17f3a3acbfe992f6cd0274882",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/activity-tails.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/album-signal.json",
+      "sha": "32e5f7c59889bb9cb513b8d1a7a1c66a8849a34e",
+      "bytes": 7528,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "32e5f7c59889bb9cb513b8d1a7a1c66a8849a34e",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/album-signal.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/album-signal.png",
+      "sha": "73b5152dec7469fd1e5fef8e36cfe864317072fa",
+      "bytes": 61283,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "73b5152dec7469fd1e5fef8e36cfe864317072fa",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/album-signal.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/artist-rerank.json",
+      "sha": "b73cd13442bf8d1c706bb6afa053186b323e8404",
+      "bytes": 6040,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "b73cd13442bf8d1c706bb6afa053186b323e8404",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/artist-rerank.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/artist-rerank.png",
+      "sha": "2c3a784ef23ffc87238b115c3b4dfb6034c6722d",
+      "bytes": 40871,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "2c3a784ef23ffc87238b115c3b4dfb6034c6722d",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/artist-rerank.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/artist-slot.json",
+      "sha": "485434b175fd675bd25f651996912f0ec8633f42",
+      "bytes": 3165,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "485434b175fd675bd25f651996912f0ec8633f42",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/artist-slot.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/catalog-analysis.json",
+      "sha": "5f1b7805c0d501dd5b8f6bafb3b135c757fdf4f6",
+      "bytes": 8040,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "5f1b7805c0d501dd5b8f6bafb3b135c757fdf4f6",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/catalog-analysis.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/cleaning-audit.json",
+      "sha": "a7f39466e902ed7380d9272de30d85bf65d795db",
+      "bytes": 639,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "a7f39466e902ed7380d9272de30d85bf65d795db",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/cleaning-audit.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/context-timing.json",
+      "sha": "fba5013ad40b5c679f73fff51288dcf1c3e3a1f3",
+      "bytes": 5861,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "fba5013ad40b5c679f73fff51288dcf1c3e3a1f3",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/context-timing.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/context-timing.png",
+      "sha": "c37200658e62ed0173aaaa471e720ffe02fcac6d",
+      "bytes": 96228,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "c37200658e62ed0173aaaa471e720ffe02fcac6d",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/context-timing.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/dislike-diagnostics.json",
+      "sha": "20a816e3f8d9cc4cf980ebe961b71fcb830c0b19",
+      "bytes": 7875,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "20a816e3f8d9cc4cf980ebe961b71fcb830c0b19",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/dislike-diagnostics.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/distributions.png",
+      "sha": "ec090d73444336bd52621c99355f04a4252fb34d",
+      "bytes": 122655,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "ec090d73444336bd52621c99355f04a4252fb34d",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/distributions.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/eda.json",
+      "sha": "6a58229a0816273d41540466cc395f2fca5aa47c",
+      "bytes": 3460,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "6a58229a0816273d41540466cc395f2fca5aa47c",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/eda.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/full-profile.json",
+      "sha": "cb4b88470a080774dc5f8b3ce0652d9dbe409d15",
+      "bytes": 2800,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "cb4b88470a080774dc5f8b3ce0652d9dbe409d15",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/full-profile.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/full-profile.png",
+      "sha": "e135ce930cac20b0f55139ce73649b70397b4913",
+      "bytes": 79500,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "e135ce930cac20b0f55139ce73649b70397b4913",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/full-profile.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/late-comparison.png",
+      "sha": "192909e37b2299e81f82bb0c8743690cd761bcb0",
+      "bytes": 41742,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "192909e37b2299e81f82bb0c8743690cd761bcb0",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/late-comparison.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/late.json",
+      "sha": "604d098f7813cea26c5d506261cde8fd7dac106f",
+      "bytes": 3767,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "604d098f7813cea26c5d506261cde8fd7dac106f",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/late.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/length-feedback.json",
+      "sha": "870e358ff1ccd700b0a802fd8acc4bdb504d8488",
+      "bytes": 10526,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "870e358ff1ccd700b0a802fd8acc4bdb504d8488",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/length-feedback.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/length-feedback.png",
+      "sha": "303dd63aa120accf7e41ad7150313c3b78baa53c",
+      "bytes": 136836,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "303dd63aa120accf7e41ad7150313c3b78baa53c",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/length-feedback.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/postgres-h1-check.json",
+      "sha": "0922e994252e78d46a540ea7aadb18eb98ca8f31",
+      "bytes": 1321,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "0922e994252e78d46a540ea7aadb18eb98ca8f31",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/postgres-h1-check.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/postgres-h23-sample-check.json",
+      "sha": "77b9bb6793b86ae37c27f0fad202ce5097cb135f",
+      "bytes": 3361,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "77b9bb6793b86ae37c27f0fad202ce5097cb135f",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/postgres-h23-sample-check.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/temporary-taste.json",
+      "sha": "df663ce76c2c1948d342a6bd7d3435191c36effe",
+      "bytes": 5945,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "df663ce76c2c1948d342a6bd7d3435191c36effe",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/temporary-taste.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/temporary-taste.png",
+      "sha": "5a37365e09de14dc54b088028fa22cea123928fc",
+      "bytes": 82139,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "5a37365e09de14dc54b088028fa22cea123928fc",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/temporary-taste.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/track-return.json",
+      "sha": "9061f2b2c2e9f5129ec3d57ee34b57ad57ffe77b",
+      "bytes": 5769,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "9061f2b2c2e9f5129ec3d57ee34b57ad57ffe77b",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/track-return.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/track-return.png",
+      "sha": "dedef3be5c27c0bb6a8e6343bed9b9917ad775b5",
+      "bytes": 41148,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "dedef3be5c27c0bb6a8e6343bed9b9917ad775b5",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/track-return.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/weekly-adaptation.json",
+      "sha": "4992f29294a20eace9cbef787426ded54fb46126",
+      "bytes": 12780,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "4992f29294a20eace9cbef787426ded54fb46126",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/weekly-adaptation.json",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/experiments/weekly-adaptation.png",
+      "sha": "15d3940a0ab6deedc737b3beb64ec9b5fef57699",
+      "bytes": 93933,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "15d3940a0ab6deedc737b3beb64ec9b5fef57699",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/experiments/weekly-adaptation.png",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/hypotheses-register.md",
+      "sha": "2b81123128f2213c455aadbb3307366d8c455b56",
+      "bytes": 18831,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "2b81123128f2213c455aadbb3307366d8c455b56",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/hypotheses-register.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/hypothesis-candidates.md",
+      "sha": "204313e6cadbdfd7c6049d763dc8a8bd7af46448",
+      "bytes": 8836,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "204313e6cadbdfd7c6049d763dc8a8bd7af46448",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/hypothesis-candidates.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/hypothesis.md",
+      "sha": "28a03c7e770f6f61cfd6ba42605ab30f51225160",
+      "bytes": 8324,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "28a03c7e770f6f61cfd6ba42605ab30f51225160",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/hypothesis.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/length-feedback-protocol.md",
+      "sha": "bb9af6697565e96c06faf995fc24a19e74c0696d",
+      "bytes": 4433,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "bb9af6697565e96c06faf995fc24a19e74c0696d",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/length-feedback-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/length-feedback.md",
+      "sha": "15426b3ecbae063878ab26af4bac8eee0620be8a",
+      "bytes": 8126,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "15426b3ecbae063878ab26af4bac8eee0620be8a",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/length-feedback.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/r1-protocol.md",
+      "sha": "285c51aabeb1fad69f0946cc1d2e49ff6466782d",
+      "bytes": 5452,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "285c51aabeb1fad69f0946cc1d2e49ff6466782d",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/r1-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/research-summary.md",
+      "sha": "44dbe087edc8e5a5314ada74bbc272e73d3d0351",
+      "bytes": 19320,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "717ea0e67bcba2565ba038672878b89a398f7cda",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/research-summary.md",
+      "final_matches_source": false
+    },
+    {
+      "path": "reports/return-protocol.md",
+      "sha": "4b790ac47cc94579f1b5e20fdbf0de8befb6b431",
+      "bytes": 3865,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "4b790ac47cc94579f1b5e20fdbf0de8befb6b431",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/return-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/temporary-taste-protocol.md",
+      "sha": "fb009ec86a0570b4642da385ee33c25b64888ac9",
+      "bytes": 4331,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "fb009ec86a0570b4642da385ee33c25b64888ac9",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/temporary-taste-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/temporary-taste.md",
+      "sha": "fcbe31e9fcbce2aae1a1b99b100e0d599d935a38",
+      "bytes": 7126,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "fcbe31e9fcbce2aae1a1b99b100e0d599d935a38",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/temporary-taste.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/time-units.md",
+      "sha": "779d4d93b40638181b1fdf830dd3f853cc66fc6b",
+      "bytes": 1713,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "779d4d93b40638181b1fdf830dd3f853cc66fc6b",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/time-units.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/track-return.md",
+      "sha": "2daa9737b714a7b176ccea4fc91659272cd75561",
+      "bytes": 5379,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "2daa9737b714a7b176ccea4fc91659272cd75561",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/track-return.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/weekly-adaptation-protocol.md",
+      "sha": "e735dfef86dce9d2cba214ce642e9528d3a4e6d8",
+      "bytes": 4671,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "e735dfef86dce9d2cba214ce642e9528d3a4e6d8",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/weekly-adaptation-protocol.md",
+      "final_matches_source": true
+    },
+    {
+      "path": "reports/weekly-adaptation.md",
+      "sha": "1af3f77b0bdbc6a08997b2e0e9eb8f071fc8c2e4",
+      "bytes": 9632,
+      "status": "Уже совпадал с исходной веткой",
+      "status_at_audit": "identical",
+      "final_git_blob_sha": "1af3f77b0bdbc6a08997b2e0e9eb8f071fc8c2e4",
+      "source_url": "https://github.com/Dianka678/yambda-datathon/blob/fb946cb403e71fc49189771852e403eee2513fac/reports/weekly-adaptation.md",
+      "final_matches_source": true
+    }
+  ],
+  "final_supplement_files": [
+    {
+      "path": "reports/artist-bursts.md",
+      "git_blob_sha": "7beb64f1eb065b2966f9ef13468d15be2b1cbfdd"
+    },
+    {
+      "path": "reports/artist-interest.md",
+      "git_blob_sha": "dc6e099602479008328d6e976e833f014b1367f7"
+    },
+    {
+      "path": "reports/catboost-artist-depth.md",
+      "git_blob_sha": "5be67431eaa323d38e0a970697168fda5ba8a563"
+    },
+    {
+      "path": "reports/experiments/artist-bursts.json",
+      "git_blob_sha": "56ffb6ca9b68b025f46e8bc6982e99f76452b0f5"
+    },
+    {
+      "path": "reports/experiments/artist-interest.json",
+      "git_blob_sha": "15db990f244870db03883c018dc0a245858a78e3"
+    },
+    {
+      "path": "reports/experiments/catboost-artist-depth.json",
+      "git_blob_sha": "97394b070af73b8daebc52297e24fe2d956e8d0d"
+    },
+    {
+      "path": "reports/experiments/h1-user-reach.json",
+      "git_blob_sha": "d560b41ca0c40bec2cbd279209aa7c56d07211d7"
+    },
+    {
+      "path": "reports/experiments/ml-h1.json",
+      "git_blob_sha": "0bee7df6989f3bb57df4e9ae37c2168690567dee"
+    },
+    {
+      "path": "reports/experiments/next-organic-artist.json",
+      "git_blob_sha": "81ddb4d74d0338b2cfd9e2dc216587a1ab727f61"
+    },
+    {
+      "path": "reports/experiments/next-start-24h.json",
+      "git_blob_sha": "ec9877afe5a78d4bee379653c9374ad53d00fefd"
+    },
+    {
+      "path": "reports/experiments/postgres-artist-research.json",
+      "git_blob_sha": "c6e2cca54d99b6093fbfaa86fc0dcd3279504924"
+    },
+    {
+      "path": "reports/experiments/postgres-demo-h1.json",
+      "git_blob_sha": "1f8861e02b4e2e7962284626706066c939043743"
+    },
+    {
+      "path": "reports/experiments/retention-features.json",
+      "git_blob_sha": "60fdc2fa8f8beaff4d9fe597a185e09e91ba2933"
+    },
+    {
+      "path": "reports/experiments/retention.json",
+      "git_blob_sha": "040ae1e2ddf699b25a9c7c6f0b9a3ac5ad556408"
+    },
+    {
+      "path": "reports/experiments/switch-followup.json",
+      "git_blob_sha": "1b64dd5d7647702b896b7ba697c4f215300b06a7"
+    },
+    {
+      "path": "reports/next-organic-artist.md",
+      "git_blob_sha": "ac4a1107b44bb89a8d67876f891f5f677b5056cb"
+    },
+    {
+      "path": "reports/next-start-24h.md",
+      "git_blob_sha": "da92a9d7e052aab1ec727ab270bf65eda126dd27"
+    },
+    {
+      "path": "reports/retention.md",
+      "git_blob_sha": "fbe7e6d75822b9720be03edb73551bdd95b7cc79"
+    },
+    {
+      "path": "reports/switch-followup.md",
+      "git_blob_sha": "11352af86af7e68aee49fbc53dbe6bd296623761"
+    }
+  ],
+  "source_file_count": 72,
+  "original_source_file_counts": {
+    "identical": 63,
+    "different": 4,
+    "missing": 5
+  },
+  "verification": {
+    "raw_dataset_rerun": false,
+    "synthetic_validation_rerun": true,
+    "synthetic_fixture_pass": 977,
+    "synthetic_reversed_pass": 981,
+    "synthetic_fail": 0,
+    "archived_validation_total": 2873,
+    "archived_validation_fail": 0,
+    "local_link_checks_passed": true,
+    "graph_source": "reports/experiments/artist-slot.json"
+  }
+}
